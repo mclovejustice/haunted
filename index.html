@@ -1884,6 +1884,91 @@ footer a{color:var(--teal);text-decoration:none;}
   .route-actions{flex-direction:column;}
   .route-btn{width:100%;text-align:center;}
 }
+
+/* ── Mobile search input fix ── */
+#homeSearch {
+  background: #fff !important;
+  color: #111 !important;
+  border: none !important;
+}
+#homeSearch::placeholder { color: #888 !important; }
+#homeSearchRegion {
+  background: #fff !important;
+  color: #111 !important;
+}
+@media(max-width:700px){
+  #homeSearch, #homeSearchRegion {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
+
+/* ── Mobile journal fixes ── */
+@media(max-width:700px){
+  .inv-hero {
+    padding: 1.2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .inv-stats {
+    gap: 12px;
+    width: 100%;
+    justify-content: space-around;
+  }
+  .inv-stat-val { font-size: 24px; }
+  .inv-stat-key { font-size: 11px; }
+  .bl-item {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+  }
+  .bl-info { width: 100%; }
+  .bl-actions { width: 100%; display: flex; gap: 6px; flex-wrap: wrap; }
+  .bl-action-btn { flex: 1; min-width: 80px; font-size: 12px; padding: 6px 4px; }
+  #journalContent { padding: 0 8px; }
+  .inv-section-title { font-size: 13px; }
+  .inv-hero > div:last-child { width: 100%; }
+  .inv-hero > div:last-child button { width: 100% !important; margin-bottom: 6px; }
+}
+
+/* ── Mobile quick filter bar in directory ── */
+.mobile-quick-filters {
+  display: none;
+}
+@media(max-width:700px){
+  .mobile-quick-filters {
+    display: flex;
+    gap: 8px;
+    padding: 8px 0 4px;
+    align-items: center;
+  }
+}
+
+/* ── Scroll to top button ── */
+#scrollTopBtn {
+  display: none;
+  position: fixed;
+  bottom: 140px;
+  right: 16px;
+  z-index: 8000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+@media(min-width:701px){
+  #scrollTopBtn { display: none !important; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -3627,11 +3712,15 @@ footer a{color:var(--teal);text-decoration:none;}
 // ── SUPABASE AUTH ─────────────────────────────────────────────────────────────
 const SUPABASE_URL = 'https://mthpnyjztheaoqfgkdiq.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aHBueWp6dGhlYW9xZmdrZGlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczMjg2MTgsImV4cCI6MjA5MjkwNDYxOH0.O8XhgD3uFQVYFwZCPk0cl4M7by-fTJwbB4wb8oPHGik';
-const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let _supabase = null;
+try { _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+catch(e) { console.warn('Auth unavailable:', e && e.message); }
 
 let currentUser = null;
 
 async function initAuth() {
+  if(!_supabase) return;
+  try {
   const isOAuthRedirect = window.location.hash.includes('access_token') || 
                           window.location.search.includes('code=');
 
@@ -3672,6 +3761,8 @@ async function initAuth() {
     // Existing session on normal page load — restore quietly
     setUserQuiet(session.user);
   }
+
+  } catch(e) { console.warn('Auth init failed:', e && e.message); }
 }
 
 // Silent restore — no welcome screen, just update UI
@@ -3724,15 +3815,24 @@ function clearUser() {
 }
 
 async function signInWithGoogle() {
+  const authDown = () => { sessionStorage.removeItem('veil_just_logged_in');
+    showToast('Sign-in unavailable', 'Google sign-in is down right now — use guest mode, your journal saves on this device.'); };
+  if(!_supabase) { authDown(); return; }
+  try {
+    // Check the auth server is up before sending the user away to Google
+    const r = await fetch(SUPABASE_URL + '/auth/v1/health', { headers: { apikey: SUPABASE_ANON_KEY } });
+    if(!r.ok) { authDown(); return; }
+  } catch(e) { authDown(); return; }
   sessionStorage.setItem('veil_just_logged_in', '1');
-  await _supabase.auth.signInWithOAuth({
+  const { error } = await _supabase.auth.signInWithOAuth({
     provider: 'google',
     options: { redirectTo: window.location.origin + window.location.pathname }
   });
+  if(error) authDown();
 }
 
 async function signOut() {
-  await _supabase.auth.signOut();
+  try { if(_supabase) await _supabase.auth.signOut(); } catch(e) {}
   clearUser();
   showJournalAuth();
 }
@@ -6830,7 +6930,7 @@ const LOCATIONS = [
     price:"£35–£55pp", priceNote:"Ghost events via various operators · Restoration ongoing",
     bookingUrl:"https://www.hauntedrooms.co.uk/?s=Morecambe+Winter+Gardens",
     mapsUrl:"https://maps.google.com/?q=Morecambe+Winter+Gardens+Lancashire",
-    img:"/images/locations/Morecambe Winter Gardens.jpeg",
+    img:null,
     desc:"A magnificent Victorian theatre in Morecambe that opened in 1897, fell into disrepair and is now undergoing restoration. The combination of theatrical history, decades of abandonment and Victorian grandeur creates an investigation environment of unusual intensity. A female apparition in period dress is reported in the auditorium, and the backstage areas produce consistent cold spots and the sound of an orchestra tuning up in an empty building.",
     tags:["Victorian theatre","Abandoned","Restoration","Female apparition","Orchestra sounds","Morecambe","Lancashire","1897"],
     lat:54.0742, lng:-2.8650,
@@ -12811,90 +12911,6 @@ function generateReport(){
     .footer{margin-top:3rem;font-size:12px;color:#a8a49c;border-top:1px solid #e2e0da;padding-top:12px;}
     .stars{color:#f0a500;font-size:20px;}
   
-/* ── Mobile search input fix ── */
-#homeSearch {
-  background: #fff !important;
-  color: #111 !important;
-  border: none !important;
-}
-#homeSearch::placeholder { color: #888 !important; }
-#homeSearchRegion {
-  background: #fff !important;
-  color: #111 !important;
-}
-@media(max-width:700px){
-  #homeSearch, #homeSearchRegion {
-    background: #fff !important;
-    color: #111 !important;
-  }
-}
-
-/* ── Mobile journal fixes ── */
-@media(max-width:700px){
-  .inv-hero {
-    padding: 1.2rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
-  }
-  .inv-stats {
-    gap: 12px;
-    width: 100%;
-    justify-content: space-around;
-  }
-  .inv-stat-val { font-size: 24px; }
-  .inv-stat-key { font-size: 11px; }
-  .bl-item {
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px;
-  }
-  .bl-info { width: 100%; }
-  .bl-actions { width: 100%; display: flex; gap: 6px; flex-wrap: wrap; }
-  .bl-action-btn { flex: 1; min-width: 80px; font-size: 12px; padding: 6px 4px; }
-  #journalContent { padding: 0 8px; }
-  .inv-section-title { font-size: 13px; }
-  .inv-hero > div:last-child { width: 100%; }
-  .inv-hero > div:last-child button { width: 100% !important; margin-bottom: 6px; }
-}
-
-/* ── Mobile quick filter bar in directory ── */
-.mobile-quick-filters {
-  display: none;
-}
-@media(max-width:700px){
-  .mobile-quick-filters {
-    display: flex;
-    gap: 8px;
-    padding: 8px 0 4px;
-    align-items: center;
-  }
-}
-
-/* ── Scroll to top button ── */
-#scrollTopBtn {
-  display: none;
-  position: fixed;
-  bottom: 140px;
-  right: 16px;
-  z-index: 8000;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--teal);
-  color: #fff;
-  border: none;
-  font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.35);
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-@media(min-width:701px){
-  #scrollTopBtn { display: none !important; }
-}
 </style></head><body>
   <h1>👻 Investigation Report</h1>
   <p style="font-size:18px;font-weight:700;margin-bottom:0;">${l?l.name:locId||'Unknown Location'}</p>
@@ -13064,7 +13080,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="welcome-name" id="welcomeName"></div>
   <div class="welcome-sub">Welcome to Ghost Planner</div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
 
 // Scroll to top — mobile only
 (function(){
