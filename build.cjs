@@ -64,6 +64,7 @@ ${schema.map(s => `<script type="application/ld+json">${json(s)}</script>\n`).jo
   <nav class="site-nav" aria-label="Main">${nav.map(([u, n, opt]) => `<a class="nav-link${opt ? ' opt' : ''}${n === active ? ' active' : ''}" href="${u}">${n}</a>`).join('')}</nav>
 </header>
 ${body}
+<a class="home-btn" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h13V9.800M10 20v-5.500h4V20"/></svg></a>
 <footer class="site-foot">
   <p><a href="/locations/">All ${N} places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
@@ -86,7 +87,9 @@ const cities = [...byCity].filter(([, list]) => list.length >= 5).map(([c]) => c
 const byScare = list => [...list].sort((a, b) => b.scare - a.scare || b.rating - a.rating || a.name.localeCompare(b.name));
 const inCity = l => byCity.get(l.city).length >= 5;
 const poster = l => `/images/posters/${l.id}.webp`;
-const card = l => `<a class="p-card" href="${placePath(l)}"><img src="${poster(l)}" width="600" height="400" loading="lazy" alt="${e(l.name)}, drawn as a poster"><b>${e(l.name)}</b><span>${e(l.city)}</span><i>${e(short(l.desc, 110))}</i></a>`;
+// the real photo leads, with the poster small in the corner
+const shot = l => l.img ? `<span class="shot"><img src="${e(encodeURI(l.img))}" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="${e(l.name)}" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="${poster(l)}" width="600" height="400" loading="lazy" alt=""></span>` : `<span class="shot one"><img class="small" src="${poster(l)}" width="600" height="400" loading="lazy" alt="${e(l.name)}, drawn as a poster"></span>`;
+const card = l => `<a class="p-card" href="${placePath(l)}">${shot(l)}<b>${e(l.name)}</b><span>${e(l.city)}</span><i>${e(short(l.desc, 110))}</i></a>`;
 function miles(a, b){
   const r = Math.PI / 180, x = Math.sin((b.lat-a.lat)*r/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;
   return 7918 * Math.asin(Math.sqrt(x));
@@ -306,7 +309,7 @@ if(/^[\\d-]+$/.test(stops || '')) location.replace('/?route=' + stops);
 <h2>How it works</h2>
 <ol class="steps"><li>Press "Add to route" on any place. You can have up to 10.</li><li>Put them in the order you want. You will see the road miles and driving time between each stop.</li><li>Press "Share route" to copy a link. Your friends see the same stops and can change their own copy.</li><li>Open it in Google Maps when you are ready to go, or print it.</li></ol>
 <h2>Try one of these</h2>
-${TRIPS.map(([name, text, ids], i) => `<section class="trip"><h3>${e(name)}</h3><p>${e(text)}</p><ul class="stops">${tripStops[i].map(l => `<li><img src="${poster(l)}" width="600" height="400" loading="lazy" alt=""><a href="${placePath(l)}">${e(l.name)}</a></li>`).join('')}</ul><a class="btn" rel="nofollow" href="/?route=${ids.join('-')}">Open this route</a></section>`).join('\n')}</main>`);
+${TRIPS.map(([name, text, ids], i) => `<section class="trip"><h3>${e(name)}</h3><p>${e(text)}</p><ul class="stops">${tripStops[i].map(l => `<li>${shot(l)}<a href="${placePath(l)}">${e(l.name)}</a></li>`).join('')}</ul><a class="btn" rel="nofollow" href="/?route=${ids.join('-')}">Open this route</a></section>`).join('\n')}</main>`);
 
 // ── contact, privacy, credits, 404 ──
 const simple = (o, h1, sub, body) => page(o, `<main class="page"><h1>${h1}</h1><p class="place-sub">${sub}</p>${body}</main>`);
