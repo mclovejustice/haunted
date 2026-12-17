@@ -54,14 +54,14 @@
   "description": "A curated directory of verified haunted locations across the United Kingdom",
   "numberOfItems": 509,
   "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"30 East Drive, Pontefract","url":"https://ghostplanner.app/#location-1"},
-    {"@type":"ListItem","position":2,"name":"Edinburgh Castle","url":"https://ghostplanner.app/#location-2"},
-    {"@type":"ListItem","position":3,"name":"The Ancient Ram Inn","url":"https://ghostplanner.app/#location-3"},
-    {"@type":"ListItem","position":4,"name":"Chillingham Castle","url":"https://ghostplanner.app/#location-4"},
-    {"@type":"ListItem","position":5,"name":"The Tower of London","url":"https://ghostplanner.app/#location-5"},
-    {"@type":"ListItem","position":6,"name":"Glamis Castle","url":"https://ghostplanner.app/#location-10"},
-    {"@type":"ListItem","position":7,"name":"Bodmin Jail","url":"https://ghostplanner.app/#location-15"},
-    {"@type":"ListItem","position":8,"name":"Hampton Court Palace","url":"https://ghostplanner.app/#location-17"}
+    {"@type":"ListItem","position":1,"name":"30 East Drive, Pontefract","url":"https://ghostplanner.app/locations/30-east-drive-pontefract/"},
+    {"@type":"ListItem","position":2,"name":"Edinburgh Castle","url":"https://ghostplanner.app/locations/edinburgh-castle/"},
+    {"@type":"ListItem","position":3,"name":"The Ancient Ram Inn","url":"https://ghostplanner.app/locations/the-ancient-ram-inn-wotton-under-edge/"},
+    {"@type":"ListItem","position":4,"name":"Chillingham Castle","url":"https://ghostplanner.app/locations/chillingham-castle/"},
+    {"@type":"ListItem","position":5,"name":"The Tower of London","url":"https://ghostplanner.app/locations/the-tower-of-london/"},
+    {"@type":"ListItem","position":6,"name":"Glamis Castle","url":"https://ghostplanner.app/locations/glamis-castle/"},
+    {"@type":"ListItem","position":7,"name":"Bodmin Jail","url":"https://ghostplanner.app/locations/bodmin-jail/"},
+    {"@type":"ListItem","position":8,"name":"Hampton Court Palace","url":"https://ghostplanner.app/locations/hampton-court-palace-richmond/"}
   ]
 }
 </script>
@@ -1240,6 +1240,8 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
   .band{padding-top:56px;padding-bottom:60px}.weekend-text{padding:56px 20px 60px}.also{gap:0 22px;font-size:19px}
   .kit li button{display:block;padding:15px 0}.kit li b{display:block;font-size:22px}.kit li span{font-size:17px}
 }
+.bot{position:absolute;left:-9999px}.form-note{font-size:16px;margin-top:12px}.share-page{display:block;width:fit-content;margin-top:12px;font-size:17px;text-underline-offset:4px}
+.foot-browse a{margin-right:20px}
 </style>
 
 <script type="application/ld+json">
@@ -1322,7 +1324,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
     "@type": "TouristAttraction",
     "name": "Edinburgh Castle",
     "description": "One of Scotland's most haunted fortresses with paranormal reports spanning centuries including a headless drummer boy and phantom piper.",
-    "url": "https://ghostplanner.app/#location-2",
+    "url": "https://ghostplanner.app/locations/edinburgh-castle/",
     "address": {"@type": "PostalAddress", "addressLocality": "Edinburgh", "addressCountry": "GB"},
     "geo": {"@type": "GeoCoordinates", "latitude": 55.9486, "longitude": -3.1999},
     "touristType": "Paranormal investigator, Ghost hunting enthusiast"
@@ -1332,7 +1334,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
     "@type": "TouristAttraction",
     "name": "30 East Drive",
     "description": "Home of the Black Monk of Pontefract — Europe's most violent poltergeist. Available for private ghost hunting hire.",
-    "url": "https://ghostplanner.app/#location-1",
+    "url": "https://ghostplanner.app/locations/30-east-drive-pontefract/",
     "address": {"@type": "PostalAddress", "addressLocality": "Pontefract", "addressCountry": "GB"},
     "geo": {"@type": "GeoCoordinates", "latitude": 53.6925, "longitude": -1.3093},
     "touristType": "Paranormal investigator, Ghost hunting enthusiast"
@@ -1342,7 +1344,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
     "@type": "TouristAttraction",
     "name": "The Tower of London",
     "description": "One of England's most haunted royal palaces with centuries of paranormal reports including Anne Boleyn and the Princes in the Tower.",
-    "url": "https://ghostplanner.app/#location-5",
+    "url": "https://ghostplanner.app/locations/the-tower-of-london/",
     "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"},
     "geo": {"@type": "GeoCoordinates", "latitude": 51.5081, "longitude": -0.0759},
     "touristType": "Paranormal investigator, Ghost hunting enthusiast"
@@ -1352,7 +1354,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
     "@type": "TouristAttraction",
     "name": "Chillingham Castle",
     "description": "One of England's most haunted castles, home to the Blue Boy ghost and open for overnight ghost hunting events.",
-    "url": "https://ghostplanner.app/#location-4",
+    "url": "https://ghostplanner.app/locations/chillingham-castle/",
     "address": {"@type": "PostalAddress", "addressLocality": "Chillingham", "addressCountry": "GB"},
     "geo": {"@type": "GeoCoordinates", "latitude": 55.5167, "longitude": -1.9167},
     "touristType": "Paranormal investigator, Ghost hunting enthusiast"
@@ -1401,25 +1403,6 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 
 <!-- TOP UTILITY BAR -->
 
-<!-- Static SEO content for crawlers -->
-<div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;" aria-hidden="true">
-  <p>UK Haunted Locations Directory: Ghost Hunting Guide</p>
-  <h2>Most Haunted Places in the UK</h2>
-  <p>Ghost Planner is the UK's most comprehensive haunted locations directory. Browse 509 haunted places across England, Scotland, Wales, Northern Ireland and Ireland. Each location includes historical background, paranormal phenomena, visitor testimonies, scare ratings, pricing and booking information.</p>
-  <h2>Ghost Hunting Equipment Guides</h2>
-  <p>In-depth guides to EMF meters, EVP recorders, thermal cameras, spirit boxes, REM pods, laser grids, cat balls, dowsing rods and more — with price comparisons, reliability ratings, and expert investigator tips.</p>
-  <h2>Featured Haunted Locations</h2>
-  <ul>
-    <li>Edinburgh Castle — Scotland's most haunted fortress with reports of a headless drummer and phantom piper</li>
-    <li>30 East Drive Pontefract — home of the Black Monk, Europe's most violent poltergeist</li>
-    <li>The Tower of London — centuries of hauntings including Anne Boleyn and the Princes in the Tower</li>
-    <li>Chillingham Castle — one of England's most haunted castles with the ghost of the Blue Boy</li>
-    <li>The Ancient Ram Inn — Wotton-under-Edge's most terrifying haunted house</li>
-    <li>Bodmin Jail — Cornwall's most haunted prison open for ghost hunting events</li>
-    <li>Hampton Court Palace — haunted by Catherine Howard and Jane Seymour</li>
-    <li>Glamis Castle — Scotland's most haunted royal castle</li>
-  </ul>
-</div>
 <header class="site-head">
   <a class="site-logo" href="/" onclick="showHome();window.scrollTo(0,0);return false;">GhostPlanner</a>
   <nav class="site-nav" aria-label="Main">
@@ -1507,12 +1490,12 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
       <h2>Now departing (this life)</h2>
       <p class="band-sub">Six of our <span class="total">509</span> haunted places. Each poster opens the story, prices, the map and ghost hunts nearby.</p>
       <div class="posters">
-      <a class="poster" href="/?location=2" onclick="openLocation(2);return false;"><img src="/images/home/edinburgh.webp" width="720" height="900" loading="lazy" alt="Edinburgh Castle, Scotland"><b>Edinburgh</b><span>A piper went into the tunnels. Listen for him.</span></a>
-      <a class="poster" href="/?location=17" onclick="openLocation(17);return false;"><img src="/images/home/hampton.webp" width="720" height="900" loading="lazy" alt="Hampton Court Palace, London"><b>Hampton Court</b><span>Catherine Howard will see you in the gallery</span></a>
-      <a class="poster" href="/?location=9" onclick="openLocation(9);return false;"><img src="/images/home/berry.webp" width="720" height="900" loading="lazy" alt="Berry Pomeroy Castle, Devon"><b>Berry Pomeroy</b><span>The White Lady is expecting you</span></a>
-      <a class="poster" href="/?location=5" onclick="openLocation(5);return false;"><img src="/images/home/tower.webp" width="720" height="900" loading="lazy" alt="The Tower of London"><b>The Tower</b><span>Lose your head in London</span></a>
-      <a class="poster" href="/?location=8" onclick="openLocation(8);return false;"><img src="/images/home/skirrid.webp" width="720" height="900" loading="lazy" alt="The Skirrid Inn, Wales"><b>The Skirrid</b><span>Hang around after last orders</span></a>
-      <a class="poster" href="/?location=27" onclick="openLocation(27);return false;"><img src="/images/home/ballygally.webp" width="720" height="900" loading="lazy" alt="Ballygally Castle, Northern Ireland"><b>Ballygally</b><span>Rooms with a knock at the door</span></a>
+      <a class="poster" href="/locations/edinburgh-castle/" onclick="openLocation(2);return false;"><img src="/images/home/edinburgh.webp" width="720" height="900" loading="lazy" alt="Edinburgh Castle, Scotland"><b>Edinburgh</b><span>A piper went into the tunnels. Listen for him.</span></a>
+      <a class="poster" href="/locations/hampton-court-palace-richmond/" onclick="openLocation(17);return false;"><img src="/images/home/hampton.webp" width="720" height="900" loading="lazy" alt="Hampton Court Palace, London"><b>Hampton Court</b><span>Catherine Howard will see you in the gallery</span></a>
+      <a class="poster" href="/locations/berry-pomeroy-castle-totnes/" onclick="openLocation(9);return false;"><img src="/images/home/berry.webp" width="720" height="900" loading="lazy" alt="Berry Pomeroy Castle, Devon"><b>Berry Pomeroy</b><span>The White Lady is expecting you</span></a>
+      <a class="poster" href="/locations/the-tower-of-london/" onclick="openLocation(5);return false;"><img src="/images/home/tower.webp" width="720" height="900" loading="lazy" alt="The Tower of London"><b>The Tower</b><span>Lose your head in London</span></a>
+      <a class="poster" href="/locations/the-skirrid-mountain-inn-abergavenny/" onclick="openLocation(8);return false;"><img src="/images/home/skirrid.webp" width="720" height="900" loading="lazy" alt="The Skirrid Inn, Wales"><b>The Skirrid</b><span>Hang around after last orders</span></a>
+      <a class="poster" href="/locations/ballygally-castle/" onclick="openLocation(27);return false;"><img src="/images/home/ballygally.webp" width="720" height="900" loading="lazy" alt="Ballygally Castle, Northern Ireland"><b>Ballygally</b><span>Rooms with a knock at the door</span></a>
       </div>
       <button class="btn btn-gold" onclick="clearFilters();showDirectory()">See all <span class="total">509</span> places</button>
     </div>
@@ -2625,31 +2608,34 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 <div class="modal-overlay" id="submitModal">
   <div class="submit-modal">
     <div class="submit-modal-header">
-      <div class="submit-modal-title">Submit a haunted location</div>
+      <div class="submit-modal-title">Add a haunted place</div>
       <button class="modal-close" style="position:static;background:rgba(255,255,255,0.1);color:white;" onclick="closeModal('submitModal')">✕</button>
     </div>
-    <div class="submit-modal-body">
-      <div class="form-row"><label class="form-label">Location name *</label><input type="text" id="sub_name" placeholder="e.g. Borley Rectory"></div>
+    <form class="submit-modal-body" name="add-a-place" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitLocation(event)">
+      <input type="hidden" name="form-name" value="add-a-place"><p class="bot" aria-hidden="true"><label>Leave this empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="form-row"><label class="form-label" for="sub_name">Location name *</label><input type="text" id="sub_name" name="place" required placeholder="e.g. Borley Rectory"></div>
       <div class="form-grid">
-        <div class="form-row"><label class="form-label">Town / City *</label><input type="text" id="sub_city" placeholder="e.g. Sudbury"></div>
-        <div class="form-row"><label class="form-label">Region *</label>
-          <select id="sub_region"><option value="">Select…</option><option value="England">England</option><option value="Scotland">Scotland</option><option value="Wales">Wales</option><option value="Northern Ireland">Northern Ireland</option><option value="Ireland">Ireland</option></select>
+        <div class="form-row"><label class="form-label" for="sub_city">Town / City *</label><input type="text" id="sub_city" name="town" required placeholder="e.g. Sudbury"></div>
+        <div class="form-row"><label class="form-label" for="sub_region">Region *</label>
+          <select id="sub_region" name="region" required><option value="">Select…</option><option value="England">England</option><option value="Scotland">Scotland</option><option value="Wales">Wales</option><option value="Northern Ireland">Northern Ireland</option><option value="Ireland">Ireland</option></select>
         </div>
       </div>
       <div class="form-grid">
-        <div class="form-row"><label class="form-label">Type</label>
-          <select id="sub_type"><option>Castle</option><option>House</option><option>Prison</option><option>Church</option><option>Hospital</option><option>Inn / Pub</option><option>Woodland</option><option>Other</option></select>
+        <div class="form-row"><label class="form-label" for="sub_type">Type</label>
+          <select id="sub_type" name="type"><option>Castle</option><option>House</option><option>Prison</option><option>Church</option><option>Hospital</option><option>Inn / Pub</option><option>Woodland</option><option>Other</option></select>
         </div>
-        <div class="form-row"><label class="form-label">Scare level</label>
-          <select id="sub_scare"><option value="1">1 — Mild</option><option value="2">2 — Unsettling</option><option value="3">3 — Frightening</option><option value="4">4 — Terrifying</option><option value="5">5 — Extreme</option></select>
+        <div class="form-row"><label class="form-label" for="sub_scare">Scare level</label>
+          <select id="sub_scare" name="scare level"><option value="1">1 — Mild</option><option value="2">2 — Unsettling</option><option value="3">3 — Frightening</option><option value="4">4 — Terrifying</option><option value="5">5 — Extreme</option></select>
         </div>
       </div>
-      <div class="form-row"><label class="form-label">Description *</label><textarea id="sub_desc" style="height:90px;resize:none;" placeholder="History, phenomena, notable incidents…"></textarea></div>
-      <div class="form-row"><label class="form-label">Known phenomena</label><input type="text" id="sub_tags" placeholder="e.g. Apparitions, Cold spots, EVP"></div>
-      <div class="form-row"><label class="form-label">Approximate price to visit</label><input type="text" id="sub_price" placeholder="e.g. Free, £15pp, Hotel rates"></div>
-      <div class="form-row"><label class="form-label">Your name (optional)</label><input type="text" id="sub_author" placeholder="Anonymous"></div>
-      <button class="submit-form-btn" onclick="submitLocation()">Submit for review</button>
-    </div>
+      <div class="form-row"><label class="form-label" for="sub_desc">Description *</label><textarea id="sub_desc" name="description" required style="height:90px;resize:none;" placeholder="History, phenomena, notable incidents…"></textarea></div>
+      <div class="form-row"><label class="form-label" for="sub_tags">Known phenomena</label><input type="text" id="sub_tags" name="phenomena" placeholder="e.g. Apparitions, Cold spots, EVP"></div>
+      <div class="form-row"><label class="form-label" for="sub_price">Approximate price to visit</label><input type="text" id="sub_price" name="price" placeholder="e.g. Free, £15pp, Hotel rates"></div>
+      <div class="form-row"><label class="form-label" for="sub_author">Your name (optional)</label><input type="text" id="sub_author" name="your name" placeholder="Anonymous"></div>
+      <div class="form-row"><label class="form-label" for="sub_email">Email (optional, in case we have a question)</label><input type="email" id="sub_email" name="email" autocomplete="email"></div>
+      <button class="submit-form-btn">Send it to us</button>
+      <p class="form-note">We check every place before it goes on the site. <a href="/privacy/">Privacy</a></p>
+    </form>
   </div>
 </div>
 
@@ -2803,7 +2789,8 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 </div>
 
 <footer class="site-foot">
-  <p><a href="#" onclick="clearFilters();showDirectory();return false;">All <span class="total">509</span> places</a><a href="/articles/">Articles</a><a href="#" onclick="showEquipmentLanding();return false;">Equipment guides</a><a href="/credits.html">Artwork credits</a></p>
+  <p><a href="/locations/">All <span class="total">509</span> places</a><a href="/articles/">Articles</a><a href="#equipment" onclick="showEquipmentLanding();return false;">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
+  <p class="foot-browse">Haunted places: <a href="/locations/region/england/">England</a><a href="/locations/region/scotland/">Scotland</a><a href="/locations/region/wales/">Wales</a><a href="/locations/region/northern-ireland/">Northern Ireland</a><a href="/locations/region/ireland/">Ireland</a><a href="/locations/type/castles/">Castles</a><a href="/locations/type/pubs-and-inns/">Pubs and inns</a><a href="/locations/type/prisons/">Prisons</a><a href="/locations/type/houses/">Houses</a><a href="/locations/city/london/">London</a><a href="/locations/city/edinburgh/">Edinburgh</a><a href="/locations/city/liverpool/">Liverpool</a><a href="/locations/city/manchester/">Manchester</a><a href="/locations/city/bristol/">Bristol</a><a href="/locations/city/birmingham/">Birmingham</a><a href="/locations/city/glasgow/">Glasgow</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
 
@@ -3207,7 +3194,7 @@ const LOCATIONS = [
   {
     id:16, name:"284 Green Street (Enfield Poltergeist)", city:"Enfield", region:"England", type:"House", scare:5,
     rating:4.9, reviews:0, featured:true,
-    price:"Private residence", priceNote:"This is a private home — not open to the public. Visit respectfully from the street only.",
+    price:"Private residence", priceNote:"This is a private home and is not open to visitors. Please leave the people who live there in peace.",
     bookingUrl:null,
     mapsUrl:"https://maps.google.com/?q=284+Green+Street,+Enfield,+London",
     img:"/images/locations/284 Green Street (Enfield Poltergeist).jpeg",
@@ -7777,7 +7764,7 @@ const LOCATIONS = [
     bookingUrl:null,
     mapsUrl:"https://maps.google.com/?q=The+Friary+Derby",
     img:"/images/locations/The Friary.jpeg",
-    desc:"A pub in Derby built on the site of the original Friary of the Friars Minor, dissolved by Henry VIII in 1538. The building retains sections of the original medieval stonework. A robed monk is reported in the older sections of the building — consistent with the Franciscan friars who occupied the site before the dissolution. Cold spots near the medieval stonework and the sound of Gregorian chanting in empty rooms are documented by staff.",
+    desc:"A pub in Derby built on the site of a Dominican friary, dissolved by Henry VIII in 1538. The building retains sections of the original medieval stonework. A robed monk is reported in the older sections of the building — consistent with the Dominican friars, known as Black Friars, who occupied the site before the dissolution. Cold spots near the medieval stonework and the sound of Gregorian chanting in empty rooms are documented by staff.",
     tags:["Franciscan friary","Henry VIII","Dissolution","Robed monk","Medieval stonework","Derby","Gregorian chanting","1538"],
     lat:52.9214, lng:-1.4764,
     source:"higgypop.com/hauntings/east-midlands, Derby Ghost Guide",
@@ -10387,6 +10374,12 @@ const LOCATIONS = [
 // The same place entered twice: [repeat id]: id that is shown. Delete a line here to bring a repeat back.
 const REPEATS = {552:8, 572:8, 277:13, 570:16, 448:22, 303:25, 460:35, 461:36, 289:37, 583:41, 449:48, 297:54, 238:56, 549:214, 541:275, 542:190};
 for(let i = LOCATIONS.length - 1; i >= 0; i--) if(!LOCATIONS[i] || REPEATS[LOCATIONS[i].id]) LOCATIONS.splice(i, 1);
+// The address of a place's own page. Changing a name or city changes its address.
+function placePath(l){
+  const tidy = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const name = tidy(l.name), city = tidy(l.city);
+  return `/locations/${name.includes(city) ? name : name + '-' + city}/`;
+}
 // Saved lists may still hold a repeat: point it at the one that is shown
 function withoutRepeats(list){
   const seen = new Map();
@@ -10743,7 +10736,7 @@ function renderGrid(data){
     <div class="loc-card">
       <div class="loc-open" onclick="openLocation(${l.id})">
         ${poster(l)}
-        <h3 class="card-name"><a href="/?location=${l.id}" onclick="event.preventDefault()">${l.name}</a></h3>
+        <h3 class="card-name"><a href="${placePath(l)}" onclick="event.preventDefault()">${l.name}</a></h3>
         <div class="card-loc">${l.city}</div>
         <div class="card-type">${l.type}, scare level ${l.scare} of 5${l.price ? `<br>${isFree(l.price) ? 'Free to visit' : l.price}` : ''}</div>
       </div>
@@ -11034,6 +11027,7 @@ function openLocation(id){
           <div class="modal-loc">${l.city}, ${l.region}</div>
           <div class="modal-type">${l.type}, scare level ${l.scare} of 5 (${SCARE_LABELS[l.scare].toLowerCase()})${l.rating>0?`<br>Rated ${l.rating.toFixed(1)} out of 5`:''}</div>
           <span class="access-badge access-${accessClass}">${accessLabel}</span>
+          <a class="share-page" href="${placePath(l)}">Full page and link to share</a>
         </div>
         <div class="small-poster">${poster(l)}</div>
       </div>
@@ -11089,15 +11083,18 @@ function openLocation(id){
             <div class="test-header"><span class="test-author">${r.author}</span><span class="test-source">${r.source||''}</span></div>
             <div class="test-text">"${r.text}"</div>
           </div>`).join('')
-        : `<p style="font-size:18px;color:var(--text3);font-style:italic;">No testimonies yet — be the first to share your experience below.</p>`}
+        : `<p style="font-size:18px;color:var(--text3);font-style:italic;">No stories yet. Yours could be the first.</p>`}
       ${renderNearby(l)}
 
       <div class="add-testimony">
-        <div class="modal-section-title">Share your experience</div>
-        <div class="star-pick" id="starPick_${id}">${[1,2,3,4,5].map(n=>`<button class="star-pick-btn" onclick="pickStar(${id},${n})">★</button>`).join('')}</div>
-        <input type="text" id="rev_author_${id}" placeholder="Your name (or Anonymous)" style="margin-bottom:8px;">
-        <textarea id="rev_text_${id}" style="height:80px;resize:none;margin-bottom:0;" placeholder="Describe what you experienced…"></textarea>
-        <button class="submit-test-btn" onclick="submitReview(${id})">Submit testimony</button>
+        <div class="modal-section-title">Been there? Tell us what happened</div>
+        <p class="bot" aria-hidden="true"><input type="text" name="bot-field" tabindex="-1" autocomplete="off"></p>
+        <textarea id="rev_text_${id}" aria-label="What happened" style="height:110px;margin-bottom:8px;" placeholder="What did you see, hear or feel?"></textarea>
+        <input type="text" id="rev_author_${id}" aria-label="Your name" placeholder="Your name (or leave empty)" style="margin-bottom:8px;">
+        <input type="email" id="rev_email_${id}" aria-label="Email" placeholder="Email (optional, never shown)" autocomplete="email">
+        <div class="star-pick" id="starPick_${id}">${[1,2,3,4,5].map(n=>`<button class="star-pick-btn" aria-label="${n} of 5 stars" onclick="pickStar(${id},${n})">★</button>`).join('')}</div>
+        <button class="submit-test-btn" onclick="submitReview(${id})">Send my story</button>
+        <p class="form-note">We read every story before it goes on the site. <a href="/privacy/">Privacy</a></p>
       </div>
     </div>`;
 
@@ -11140,26 +11137,20 @@ function pickStar(locId,n){
   selectedStars=n;
   document.querySelectorAll(`#starPick_${locId} .star-pick-btn`).forEach((b,i)=>b.classList.toggle('lit',i<n));
 }
-function submitReview(locId){
-  const author=document.getElementById(`rev_author_${locId}`).value||'Anonymous';
-  const text=document.getElementById(`rev_text_${locId}`).value.trim();
-  if(!text){showToast('Missing','Please describe your experience');return;}
-  if(!selectedStars){showToast('Missing','Please select a star rating');return;}
-  const loc=LOCATIONS.find(l=>l&&l.id===locId);
-  loc.testimonies.unshift({author,source:'Added by visitor',stars:selectedStars,text});
-  loc.reviews++;
-  showToast('Testimony recorded','Your account has been added');
-  closeModal('detailModal');
-  setTimeout(()=>openLocation(locId),300);
-  // Also save to community feed store
-  try{
-    const feedStore = JSON.parse(localStorage.getItem('veil_testimonies')||'[]');
-    const l2 = LOCATIONS.find(x=>x&&x.id===locId);
-    feedStore.push({text:reviewText, author:authorName||'Anonymous', stars:rating,
-      source:'Visitor submission', locName:l2?l2.name:'', locId:locId, locCity:l2?l2.city:''});
-    localStorage.setItem('veil_testimonies', JSON.stringify(feedStore));
-    renderCommunityFeed();
-  } catch(e){}
+async function submitReview(locId){
+  const l = LOCATIONS.find(x => x.id === locId), box = document.querySelector('.add-testimony');
+  const story = document.getElementById(`rev_text_${locId}`).value.trim();
+  if(!story){ showToast('Nothing to send yet', 'Tell us what happened first'); return; }
+  const button = box.querySelector('.submit-test-btn');
+  button.disabled = true;
+  try {
+    await sendForm({'form-name':'visitor-story', 'bot-field':box.querySelector('[name=bot-field]').value, place:`${l.name}, ${l.city}`, page:'https://ghostplanner.app' + placePath(l),
+      'your name':document.getElementById(`rev_author_${locId}`).value || 'Anonymous', email:document.getElementById(`rev_email_${locId}`).value, stars:selectedStars || '', story});
+    box.innerHTML = '<div class="modal-section-title">Sent, thank you</div><p>We read every story before it goes on the site.</p>';
+  } catch(e){
+    showToast('Not sent', 'Check your connection and try again. Your text is still here.');
+    button.disabled = false;
+  }
 }
 
 // ── INVESTIGATOR ─────────────────────────────────────────────────────────────
@@ -11660,20 +11651,23 @@ function exportCSV(){
 
 // ── SUBMIT ────────────────────────────────────────────────────────────────────
 function openSubmit(){document.getElementById('submitModal').classList.add('open');}
-function submitLocation(){
-  const name=document.getElementById('sub_name').value.trim();
-  const city=document.getElementById('sub_city').value.trim();
-  const region=document.getElementById('sub_region').value;
-  const desc=document.getElementById('sub_desc').value.trim();
-  if(!name||!city||!region||!desc){showToast('Incomplete','Please fill in all required fields');return;}
-  const tags=document.getElementById('sub_tags').value.split(',').map(t=>t.trim()).filter(Boolean);
-  const price=document.getElementById('sub_price').value.trim();
-  LOCATIONS.unshift({id:Date.now(),name,city,region,type:document.getElementById('sub_type').value,scare:parseInt(document.getElementById('sub_scare').value),rating:0,reviews:0,featured:false,desc,tags,lat:0,lng:0,testimonies:[],img:null,price:price||null,bookingUrl:null,mapsUrl:null});
-  closeModal('submitModal');
-  showToast('Submitted',`"${name}" added to the directory`);
-  ['sub_name','sub_city','sub_desc','sub_tags','sub_author','sub_price'].forEach(id=>document.getElementById(id).value='');
-  if(document.getElementById('directoryPage').style.display!=='none') applyFilters();
-  renderCatCounts();
+async function sendForm(fields){
+  const reply = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(fields)});
+  if(!reply.ok) throw new Error('Form refused: ' + reply.status);
+}
+async function submitLocation(event){
+  event.preventDefault();
+  const form = event.target, button = form.querySelector('.submit-form-btn');
+  button.disabled = true;
+  try {
+    await sendForm(new FormData(form));
+    form.reset();
+    closeModal('submitModal');
+    showToast('Sent, thank you', 'We check every place before it goes on the site');
+  } catch(e){
+    showToast('Not sent', 'Check your connection and try again. Your text is still here.');
+  }
+  button.disabled = false;
 }
 
 // ── MODAL / TOAST ─────────────────────────────────────────────────────────────
@@ -12095,6 +12089,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(params.has('search')){ document.getElementById('searchInput').value = params.get('search'); showDirectory(); }
   const id = Number(params.get('location') || (hash.match(/^#location-(\d+)$/) || [])[1]);
   if(id) openLocation(REPEATS[id] || id);
+  if(id && params.has('story')) setTimeout(() => document.querySelector('.add-testimony')?.scrollIntoView(), 300);
+  const plan = LOCATIONS.find(l => l.id === Number(params.get('plan')));
+  if(plan){
+    if(routeStops.length < 10 && !routeStops.some(stop => stop.id === plan.id)) routeStops.push({id:plan.id, name:plan.name, city:plan.city, lat:plan.lat, lng:plan.lng, type:plan.type, scare:plan.scare});
+    saveRoute();
+    openRouteModal();
+    history.replaceState(null, '', '/');
+  }
   if(hash === '#map') showMap();
   if(hash === '#directory') showDirectory();
   if(hash === '#equipment') showEquipmentLanding();
@@ -12105,6 +12107,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 </script>
+
+<!-- Netlify reads this when the site is updated, so that it accepts stories sent from the place cards -->
+<form name="visitor-story" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="place"><input name="page"><input name="your name"><input name="email"><input name="stars"><textarea name="story"></textarea></form>
 
 <!-- WELCOME OVERLAY -->
 <div class="welcome-overlay" id="welcomeOverlay">
