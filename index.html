@@ -77,7 +77,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/images/home/hero.webp" as="image">
+<link rel="preload" href="/images/home/hero.webp" as="image" media="(min-width:601px)">
+<link rel="preload" href="/images/home/hero-phone.webp" as="image" media="(max-width:600px)">
 <style>
 /* ══ BASE ══ colours, type, header, buttons */
 @font-face{font-family:Cabin;src:url(/fonts/cabin-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -984,7 +985,8 @@ main{min-width:0;}
 
 /* home */
 .cover{padding:0 max(2vw,14px);text-align:center}
-.cover-art{height:min(64vw,740px,calc(100vh - 330px));min-height:330px;background:url(/images/home/hero.webp) 50% 30%/cover}
+/* the wide art is 3.9 times as wide as it is tall: these heights keep the whole abbey and moon in view */
+.cover-art{height:clamp(25vw,calc(100vh - 330px),min(52vw,900px));background:url(/images/home/hero.webp) 50% 50%/cover}
 .cover h1{font:700 min(11vw,158px)/.95 var(--sans);white-space:nowrap;text-transform:uppercase;padding-top:30px}
 .cover p{font:700 min(38px,6.6vw)/1.2 var(--sans);color:var(--red);padding:16px 0 40px}
 .on-green{background:var(--green);color:var(--cream)}
@@ -1206,11 +1208,11 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 .article-title{color:var(--cream)}.article-meta-val{font-weight:700}
 .verdict-box{background:var(--green)}.verdict-box-title,.verdict-box-text{color:var(--cream)}
 .filter-fab{position:fixed;z-index:150;border:0;background:var(--gold);color:var(--navy);box-shadow:0 0 0 2px var(--navy);cursor:pointer}
-.scroll-top,#scrollTopBtn{position:fixed;left:18px;bottom:18px;z-index:140;border:2px solid var(--navy);background:var(--cream);color:var(--navy);font:700 17px/1 var(--sans);padding:14px 16px;cursor:pointer}
+.scroll-top,#scrollTopBtn{position:fixed;left:18px;bottom:18px;z-index:140;border:2px solid var(--navy);background:var(--cream);color:var(--navy);font:700 17px/1 var(--sans);padding:14px 16px;cursor:pointer;display:none}
 @media(max-width:1180px){.hamburger{display:flex}}
 @media(max-width:768px){
-  .ticket{padding:24px 26px}.ticket .btn{flex:1 1 100%}.cover-art{height:min(112vw,52vh)}
-  .btn-line{margin:12px 0 0}.weekend-text{padding:64px 20px 70px}
+  .ticket{padding:24px 26px}.ticket .btn{flex:1 1 100%}
+  .btn-line{margin:0}.weekend-text .btn{margin:0 10px 10px 0}.weekend-text{padding:64px 20px 70px}
   .loc-list-item{grid-template-columns:72px 1fr auto}.loc-list-item .art{width:72px}
   .near-me-search-btn{flex:1 1 100%}.bl-item{flex-wrap:wrap}.bl-info{flex:1 1 calc(100% - 50px)}.inv-hero{padding:26px 22px;align-items:flex-start}
   .legend{padding:8px}.legend span{font-size:0;display:inline-flex;margin-right:2px}
@@ -1219,6 +1221,17 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 .filter-heading{color:var(--navy)}
 @media(max-width:768px){.modal-action-row{display:grid;grid-template-columns:1fr 1fr}.modal-action-btn{justify-content:center;text-align:center}.main-tabs{margin-top:14px}}
 @media(max-width:768px){.bl-item,.bl-item.want-item,.bl-item.visited-item{flex-direction:row;align-items:flex-start;gap:12px}.bl-actions{width:auto;margin-left:40px}}
+@media(max-width:600px){
+  .cover-art{height:auto;aspect-ratio:690/815;max-height:none;background-image:url(/images/home/hero-phone.webp)}
+  .cover h1{font-size:10.6vw;padding-top:22px}.cover p{padding:10px 0 26px}
+  .ticket{transform:translateY(28px)}.ticket+.band{padding-top:86px}.ticket label{flex-basis:100%}
+  .posters{grid-template-columns:1fr 1fr;gap:16px 14px;margin-bottom:36px}
+  .poster{padding:8px 8px 14px}.poster b{font-size:4.9vw;letter-spacing:0;margin:12px 0 6px}.poster span{font-size:16px;line-height:1.25}
+  .kinds{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:26px}.kind:first-child{grid-column:1/-1}.kind{align-self:start}.kind img{height:40vw}.kind:first-child img{height:50vw}.kind.low img{object-position:50% 30%}
+  .kind b{font-size:21px;margin-top:10px}.kind b span{font-size:17px}
+  .band{padding-top:56px;padding-bottom:60px}.weekend-text{padding:56px 20px 60px}.also{gap:0 22px;font-size:19px}
+  .kit li button{display:block;padding:15px 0}.kit li b{display:block;font-size:22px}.kit li span{font-size:17px}
+}
 </style>
 
 <script type="application/ld+json">
