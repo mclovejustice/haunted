@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haunted Road Trip Planner: Build and Share a Route | Ghost Planner</title>
+<meta name="description" content="Plan a haunted road trip across the UK and Ireland. Pick from 509 places, see the real drive between them, and share the route with friends. Free, no…">
+<link rel="canonical" href="https://ghostplanner.app/route-planner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ghost Planner">
+<meta property="og:title" content="Haunted Road Trip Planner: Build and Share a Route | Ghost Planner">
+<meta property="og:description" content="Plan a haunted road trip across the UK and Ireland. Pick from 509 places, see the real drive between them, and share the route with friends. Free, no…">
+<meta property="og:url" content="https://ghostplanner.app/route-planner/">
+<meta property="og:image" content="https://ghostplanner.app/images/posters/9.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// A shared route (/route-planner/?stops=9-8-67) opens in the planner
+const stops = new URLSearchParams(location.search).get('stops');
+if(/^[\d-]+$/.test(stops || '')) location.replace('/?route=' + stops);
+</script>
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ghostplanner.app/"},{"@type":"ListItem","position":2,"name":"Route planner","item":"https://ghostplanner.app/route-planner/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8Q3GDTXMWE');</script>
+</head>
+<body>
+<header class="site-head">
+  <a class="site-logo" href="/">GhostPlanner</a>
+  <nav class="site-nav" aria-label="Main"><a class="nav-link" href="/locations/">Directory</a><a class="nav-link" href="/haunted-places-map/">Map</a><a class="nav-link opt active" href="/route-planner/">Route planner</a><a class="nav-link opt" href="/equipment/">Equipment</a><a class="nav-link" href="/articles/">Articles</a><a class="nav-link opt" href="/#journal">My journal</a></nav>
+</header>
+<main class="page"><h1>Haunted road trip planner</h1>
+<p class="place-sub">Pick your haunts, see how long the drive is, and send the route to whoever is brave enough to come.</p>
+<p class="btns"><a class="btn" href="/#route">Open my route</a><a class="btn btn-navy" href="/#directory">Find places to add</a></p>
+<h2>How it works</h2>
+<ol class="steps"><li>Press "Add to route" on any place. You can have up to 10.</li><li>Put them in the order you want. You will see the road miles and driving time between each stop.</li><li>Press "Share route" to copy a link. Your friends see the same stops and can change their own copy.</li><li>Open it in Google Maps when you are ready to go, or print it.</li></ol>
+<h2>Try one of these</h2>
+<section class="trip"><h3>A weekend from Devon to Edinburgh</h3><p>The long one. A White Lady, a hanging beam, a Gothic abbey and a piper who never came back.</p><ul class="stops"><li><img src="/images/posters/9.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/berry-pomeroy-castle-totnes/">Berry Pomeroy Castle</a></li><li><img src="/images/posters/8.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/the-skirrid-mountain-inn-abergavenny/">The Skirrid Mountain Inn</a></li><li><img src="/images/posters/67.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/whitby-abbey-and-st-marys-church/">Whitby Abbey &amp; St Mary&#39;s Church</a></li><li><img src="/images/posters/2.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/edinburgh-castle/">Edinburgh Castle</a></li></ul><a class="btn" rel="nofollow" href="/?route=9-8-67-2">Open this route</a></section>
+<section class="trip"><h3>An evening in old York</h3><p>All within a short walk of each other.</p><ul class="stops"><li><img src="/images/posters/44.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/the-golden-fleece-york/">The Golden Fleece</a></li><li><img src="/images/posters/154.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/treasurers-house-york/">Treasurer&#39;s House</a></li><li><img src="/images/posters/62.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/york-minster/">York Minster</a></li></ul><a class="btn" rel="nofollow" href="/?route=44-154-62">Open this route</a></section>
+<section class="trip"><h3>Edinburgh after dark</h3><p>Underground streets, vaults and the kirkyard.</p><ul class="stops"><li><img src="/images/posters/88.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/mary-kings-close-edinburgh/">Mary King&#39;s Close</a></li><li><img src="/images/posters/125.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/edinburgh-vaults/">Edinburgh Vaults</a></li><li><img src="/images/posters/66.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/greyfriars-kirk-and-kirkyard-edinburgh/">Greyfriars Kirk &amp; Kirkyard</a></li><li><img src="/images/posters/2.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/edinburgh-castle/">Edinburgh Castle</a></li></ul><a class="btn" rel="nofollow" href="/?route=88-125-66-2">Open this route</a></section>
+<section class="trip"><h3>London ghosts</h3><p>From the Tower to a haunted hotel and a cemetery on a hill.</p><ul class="stops"><li><img src="/images/posters/5.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/the-tower-of-london/">The Tower of London</a></li><li><img src="/images/posters/50.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/the-ten-bells-london/">The Ten Bells</a></li><li><img src="/images/posters/107.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/the-langham-hotel-london/">The Langham Hotel</a></li><li><img src="/images/posters/103.webp" width="600" height="400" loading="lazy" alt=""><a href="/locations/highgate-cemetery-london/">Highgate Cemetery</a></li></ul><a class="btn" rel="nofollow" href="/?route=5-50-107-103">Open this route</a></section></main>
+<footer class="site-foot">
+  <p><a href="/locations/">All 509 places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
+  <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
+</footer>
+</body>
+</html>
