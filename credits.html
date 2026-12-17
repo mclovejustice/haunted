@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artwork credits | Ghost Planner</title>
+<meta name="description" content="Photographers behind the poster artwork on Ghost Planner.">
+<link rel="canonical" href="https://ghostplanner.app/credits.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ══ BASE ══ colours, type, header, buttons */
+@font-face{font-family:Cabin;src:url(/fonts/cabin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cabin;src:url(/fonts/cabin-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --navy:#15283b;--navy2:#24405c;--night:#1b2c52;--green:#1d4a3c;--cream:#f7ecd0;--paper:#fff8e6;--gold:#e8b04a;--red:#a8331f;
+  --teal:#a8331f;--teal2:#86261a;--teal-pale:#efe0bb;
+  --white:#fff8e6;--off-white:#f7ecd0;--grey1:#efe0bb;--grey2:#d9c798;--grey3:#665b3e;--grey4:#4d5257;
+  --text:#15283b;--text2:#15283b;--text3:#4a4f52;
+  --serif:Cabin,"Gill Sans","Trebuchet MS",sans-serif;--sans:Cabin,"Gill Sans","Trebuchet MS",sans-serif;--r:0;--r2:0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--navy);font:400 18px/1.55 var(--sans);overflow-x:hidden}
+button,input,select,textarea{font-family:inherit;border-radius:0}
+a{color:var(--navy)}a:hover{color:var(--red)}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;font:700 20px/1 var(--sans);padding:18px 26px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--teal2);color:#fff}
+.btn-gold{background:#f0b45c;color:var(--navy)}.btn-gold:hover{background:var(--paper);color:var(--navy)}
+.btn-navy{background:var(--navy)}.btn-navy:hover{background:var(--navy2)}
+.btn-line{background:none;box-shadow:inset 0 0 0 2px currentColor;margin-left:12px}.btn-line:hover{background:var(--paper);color:var(--navy)}
+
+.site-head{position:sticky;top:0;z-index:200;background:var(--cream);display:flex;align-items:center;gap:20px;min-height:68px;padding:0 max(2vw,20px);border-bottom:2px solid var(--navy)}
+.site-logo{font:700 25px/1 var(--sans);color:var(--navy);text-decoration:none;margin-right:auto}
+.site-nav{display:flex;align-items:center}
+.nav-link{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--navy);font:700 17px/1 var(--sans);padding:25px 11px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.nav-link:hover{color:var(--red)}.nav-link.active{box-shadow:inset 0 -5px 0 var(--red)}
+
+/* ══ ARTICLES ══ */
+.hamburger,.nav-link[hidden]{display:none}
+.articles-hero{background:var(--green);color:var(--cream);padding:76px max(28px,calc((100vw - 1300px)/2)) 70px}
+.articles-hero-title{font:700 min(9.4vw,72px)/1 var(--sans);margin-bottom:18px}
+.articles-hero-sub{font-size:22px;line-height:1.5;max-width:34em}
+.filter-bar{border-bottom:2px solid var(--navy);overflow-x:auto;padding:0 max(18px,calc((100vw - 1320px)/2))}
+.filter-bar-inner{display:flex}
+.ftab{font:700 18px/1 var(--sans);padding:22px 14px;border:0;background:none;color:var(--navy);cursor:pointer;white-space:nowrap}
+.ftab:hover{color:var(--red)}.ftab.active{box-shadow:inset 0 -5px 0 var(--red)}
+.articles-wrap{padding:40px max(28px,calc((100vw - 1300px)/2)) 90px}
+.articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:0 48px}
+.art-card{display:flex;flex-direction:column;border-top:2px solid var(--navy);padding:24px 0 38px;text-decoration:none;color:var(--navy)}
+.art-card-title{font:700 26px/1.15 var(--sans);margin-bottom:10px}.art-card:hover .art-card-title{color:var(--red)}
+.art-card-desc{font-size:18px;line-height:1.5}.art-card-meta{font-size:17px;color:var(--text3);margin-top:12px}
+.article-page{display:none;max-width:820px;margin:0 auto;padding:34px 24px 90px}.article-page.active{display:block}
+.art-back{background:none;border:0;font:700 18px/1 var(--sans);color:var(--navy);text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:12px 0;margin-bottom:22px}.art-back:hover{color:var(--red)}
+.art-hero{border-bottom:2px solid var(--navy);padding-bottom:34px;margin-bottom:36px}
+.art-hero-title{font:700 min(8.4vw,54px)/1.05 var(--sans);margin-bottom:18px}.art-hero-desc{font-size:22px;line-height:1.5}
+.art-body{font-size:19px;line-height:1.7}
+.art-body h2{font:700 32px/1.15 var(--sans);margin:54px 0 16px}.art-body h3{font:700 25px/1.2 var(--sans);margin:36px 0 12px}
+.art-body p{margin-bottom:20px}.art-body ul,.art-body ol{margin:16px 0 22px 26px}.art-body li{margin-bottom:8px}
+.art-body a{color:var(--red);font-weight:700}
+.art-callout{background:var(--gold);padding:24px 26px 22px;margin:30px 0}.art-callout-title{font-weight:700;font-size:21px;margin-bottom:6px}.art-callout p{margin:0}
+.art-verdict{background:var(--green);color:var(--cream);padding:26px 28px;margin:36px 0}.art-verdict-label{font-weight:700;font-size:21px;margin-bottom:6px}.art-verdict p{margin:0}.art-verdict a{color:#f0b45c}
+.art-location-card{background:var(--paper);border:2px solid var(--navy);padding:20px 22px;margin:22px 0;cursor:pointer}.art-location-card:hover{background:var(--gold)}
+.art-location-card-name{font-weight:700;font-size:23px;line-height:1.2}.art-location-card-link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.art-table-wrapper{overflow-x:auto}
+.art-table{width:100%;border-collapse:collapse;margin:28px 0;border:2px solid var(--navy)}.art-table th{background:var(--navy);color:var(--cream);padding:13px 14px;text-align:left}.art-table td{padding:13px 14px;border-bottom:1px solid var(--grey2)}.art-table td:first-child{font-weight:700}
+.art-related{border-top:2px solid var(--navy);padding-top:28px;margin-top:60px}.art-related-title{font:700 28px/1.1 var(--sans);margin-bottom:12px}
+.art-related-links{display:flex;flex-direction:column}.art-related-link{font-size:20px;padding:10px 0;text-underline-offset:5px}
+.grid-page.hidden{display:none}
+.site-foot{background:var(--navy);color:#e9e3d0;padding:36px max(28px,calc((100vw - 1300px)/2)) 44px}.site-foot a{color:inherit;margin-right:28px;display:inline-block;padding:6px 0}.site-foot p+p{margin-top:12px}
+@media(max-width:820px){.site-nav .opt{display:none}.site-nav .nav-link{padding:25px 8px}.art-table{display:block;overflow-x:auto}.articles-hero{padding:54px 24px 50px}}
+.article-page li{padding:12px 0}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="site-logo" href="/">GhostPlanner</a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="nav-link" href="/#directory">Directory</a>
+    <a class="nav-link" href="/#map">Map</a>
+    <a class="nav-link opt" href="/#route">Route planner</a>
+    <a class="nav-link opt" href="/#equipment">Equipment</a>
+    <a class="nav-link" href="/articles/">Articles</a>
+    <a class="nav-link opt" href="/#journal">My journal</a>
+  </nav>
+</header>
+<main class="article-page active">
+  <div class="art-hero"><h1 class="art-hero-title">Artwork credits</h1><p class="art-hero-desc">The posters on the home page are drawn from photographs on Wikimedia Commons. Each one was cropped and recoloured, and some have a new sky and moon.</p></div>
+  <div class="art-body"><ul><li><b>Whitby Abbey</b>, by Juliet220, <a href="https://commons.wikimedia.org/wiki/File%3AWhitby_Abbey_ruins%2C_Yorkshire.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><b>Edinburgh Castle</b>, by Peulle, <a href="https://commons.wikimedia.org/wiki/File%3AEdinburgh_Castle_dec.23_%283%29.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li><li><b>Hampton Court Palace</b>, by Stephen Craven, <a href="https://commons.wikimedia.org/wiki/File%3AHampton_Court_Palace%2C_west_front_-_geograph.org.uk_-_7636187.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li><li><b>Berry Pomeroy Castle</b>, by Richard Croft, <a href="https://commons.wikimedia.org/wiki/File%3ABerry_Pomeroy_Castle_-_geograph.org.uk_-_4661269.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li><li><b>The Tower of London</b>, by Robert Lamb, <a href="https://commons.wikimedia.org/wiki/File%3AView_of_the_Tower_of_London_from_a_Thames_Clipper_boat_-_geograph.org.uk_-_5097464.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li><li><b>The Skirrid Inn</b>, by John Lord, <a href="https://commons.wikimedia.org/wiki/File%3AThe_Skirrid_Inn%2C_Llanvihangel_Crucorney_-_geograph.org.uk_-_6585256.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li><li><b>Ballygally Castle</b>, by Z thomas, <a href="https://commons.wikimedia.org/wiki/File%3ANorthern_Ireland_-_Ballygally_Castle%2C_274_Coast_Road_Ballygalley_Larne_Co_Antrim_Bt40_2qz_-_20230525104329.jpg">photo</a> and <a href="https://commons.wikimedia.org/wiki/File%3ANorthern_Ireland_-_Ballygally_Castle%2C_274_Coast_Road_Ballygalley_Larne_Co_Antrim_Bt40_2qz_-_20230525104239.jpg">second photo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><b>Glamis Castle</b>, by Oliver Dixon, <a href="https://commons.wikimedia.org/wiki/File%3AFront_elevation_of_Glamis_Castle_-_geograph.org.uk_-_7770523.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li><li><b>Pendle Hill</b>, by Alan James, <a href="https://commons.wikimedia.org/wiki/File%3AThis_Way_To_Pendle_Hill_%28geograph_2134686%29.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li><li><b>Chillingham Castle</b>, by TSP, <a href="https://commons.wikimedia.org/wiki/File%3AChillingham_Castle_north_front.jpg">photo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li></ul><p>Each poster is shared under the same licence as the photograph it came from. The typeface is <a href="/fonts/LICENSE.txt">Cabin</a>, under the SIL Open Font License.</p></div>
+</main>
+<footer class="site-foot">
+  <p><a href="/#directory">All 509 places</a><a href="/articles/">Articles</a><a href="/#equipment">Equipment guides</a><a href="/credits.html">Artwork credits</a></p>
+  <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
+</footer>
+</body>
+</html>

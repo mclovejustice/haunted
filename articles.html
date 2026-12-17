@@ -10,11 +10,11 @@
 <meta property="og:site_name" content="Ghost Planner">
 <meta property="og:title" content="Ghost Hunting & Haunted Places Articles | Ghost Planner">
 <meta property="og:description" content="In-depth guides to haunted places, ghost hunting, paranormal investigation and Britain's most terrifying locations.">
-<meta property="og:image" content="https://ghostplanner.app/images/castles.png">
+<meta property="og:image" content="https://ghostplanner.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -28,165 +28,70 @@
 </script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
+/* ══ BASE ══ colours, type, header, buttons */
+@font-face{font-family:Cabin;src:url(/fonts/cabin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cabin;src:url(/fonts/cabin-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
-  --navy:#1a1a2e; --navy2:#2d2d4e;
-  --teal:#3dbfad; --teal2:#2ea898; --teal-pale:#e8f8f6;
-  --white:#ffffff; --off-white:#f8f7f4;
-  --grey1:#f0efeb; --grey2:#e2e0da; --grey3:#a8a49c; --grey4:#6b6760;
-  --text:#1a1a2e; --text2:#4a4a5a; --text3:#787885;
-  --red:#c0392b;
-  --serif:'Source Serif 4',Georgia,serif;
-  --sans:'Inter',system-ui,sans-serif;
-  --r:4px; --r2:8px;
+  --navy:#15283b;--navy2:#24405c;--night:#1b2c52;--green:#1d4a3c;--cream:#f7ecd0;--paper:#fff8e6;--gold:#e8b04a;--red:#a8331f;
+  --teal:#a8331f;--teal2:#86261a;--teal-pale:#efe0bb;
+  --white:#fff8e6;--off-white:#f7ecd0;--grey1:#efe0bb;--grey2:#d9c798;--grey3:#665b3e;--grey4:#4d5257;
+  --text:#15283b;--text2:#15283b;--text3:#4a4f52;
+  --serif:Cabin,"Gill Sans","Trebuchet MS",sans-serif;--sans:Cabin,"Gill Sans","Trebuchet MS",sans-serif;--r:0;--r2:0;
 }
-body{font-family:var(--sans);font-size:16px;color:var(--text);background:var(--off-white);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--navy);font:400 18px/1.55 var(--sans);overflow-x:hidden}
+button,input,select,textarea{font-family:inherit;border-radius:0}
+a{color:var(--navy)}a:hover{color:var(--red)}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* NAV */
-header{background:var(--white);border-bottom:1px solid var(--grey2);position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
-.header-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;gap:1.5rem;}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.logo-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);background:transparent;}
-.logo-name{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--navy);}
-.logo-sub{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--teal2);display:block;line-height:1;}
-nav{display:flex;gap:4px;align-items:center;}
-.nav-a{font-size:14px;font-weight:600;color:var(--text2);text-decoration:none;padding:6px 12px;border-radius:var(--r);transition:all 0.12s;}
-.nav-a:hover,.nav-a.active{background:var(--grey1);color:var(--navy);}
-.nav-a.active{border-bottom:2px solid var(--teal);}
-.nav-cta{font-size:13px;font-weight:700;padding:8px 16px;background:var(--teal);color:white;border-radius:var(--r);text-decoration:none;transition:background 0.12s;white-space:nowrap;}
-.nav-cta:hover{background:var(--teal2);}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;font:700 20px/1 var(--sans);padding:18px 26px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--teal2);color:#fff}
+.btn-gold{background:#f0b45c;color:var(--navy)}.btn-gold:hover{background:var(--paper);color:var(--navy)}
+.btn-navy{background:var(--navy)}.btn-navy:hover{background:var(--navy2)}
+.btn-line{background:none;box-shadow:inset 0 0 0 2px currentColor;margin-left:12px}.btn-line:hover{background:var(--paper);color:var(--navy)}
 
-/* HERO */
-.articles-hero{background:var(--navy);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;}
-.articles-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(61,191,173,0.15) 0%,transparent 65%);}
-.articles-hero-inner{max-width:700px;margin:0 auto;position:relative;}
-.articles-hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:12px;}
-.articles-hero-title{font-family:var(--serif);font-size:clamp(32px,5vw,54px);font-weight:700;color:white;line-height:1.1;margin-bottom:12px;}
-.articles-hero-title em{color:var(--teal);font-style:normal;}
-.articles-hero-sub{font-size:17px;color:rgba(255,255,255,0.65);line-height:1.6;}
+.site-head{position:sticky;top:0;z-index:200;background:var(--cream);display:flex;align-items:center;gap:20px;min-height:68px;padding:0 max(2vw,20px);border-bottom:2px solid var(--navy)}
+.site-logo{font:700 25px/1 var(--sans);color:var(--navy);text-decoration:none;margin-right:auto}
+.site-nav{display:flex;align-items:center}
+.nav-link{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--navy);font:700 17px/1 var(--sans);padding:25px 11px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.nav-link:hover{color:var(--red)}.nav-link.active{box-shadow:inset 0 -5px 0 var(--red)}
 
-/* FILTER TABS */
-.filter-bar{background:var(--white);border-bottom:1px solid var(--grey2);padding:0 2rem;overflow-x:auto;}
-.filter-bar-inner{max-width:1200px;margin:0 auto;display:flex;gap:0;}
-.ftab{font-size:13px;font-weight:600;padding:14px 18px;border:none;background:none;color:var(--text3);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all 0.12s;font-family:var(--sans);}
-.ftab:hover{color:var(--navy);}
-.ftab.active{color:var(--navy);border-bottom-color:var(--teal);}
-
-/* ARTICLE GRID */
-.articles-wrap{max-width:1200px;margin:0 auto;padding:3rem 2rem;}
-.articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;}
-
-/* ARTICLE CARD */
-.art-card{background:var(--white);border:1px solid var(--grey2);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:box-shadow 0.2s,transform 0.2s;text-decoration:none;display:flex;flex-direction:column;}
-.art-card:hover{box-shadow:0 8px 28px rgba(0,0,0,0.1);transform:translateY(-3px);}
-.art-card-banner{height:8px;background:var(--teal);}
-.art-card-banner.cat-listicle{background:linear-gradient(90deg,#3dbfad,#2ea898);}
-.art-card-banner.cat-transactional{background:linear-gradient(90deg,#9c27b0,#673ab7);}
-.art-card-banner.cat-beginner{background:linear-gradient(90deg,#1565c0,#0d47a1);}
-.art-card-banner.cat-geo{background:linear-gradient(90deg,#e65100,#bf360c);}
-.art-card-banner.cat-seasonal{background:linear-gradient(90deg,#b71c1c,#880e4f);}
-.art-card-banner.cat-history{background:linear-gradient(90deg,#4e342e,#3e2723);}
-.art-card-banner.cat-niche{background:linear-gradient(90deg,#1b5e20,#33691e);}
-.art-card-banner.cat-topical{background:linear-gradient(90deg,#f57f17,#e65100);}
-.art-card-body{padding:20px 22px;flex:1;display:flex;flex-direction:column;}
-.art-card-cat{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal2);margin-bottom:8px;}
-.art-card-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:10px;}
-.art-card-desc{font-size:13px;color:var(--text2);line-height:1.6;flex:1;}
-.art-card-meta{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--grey1);}
-.art-card-read{font-size:12px;color:var(--grey3);}
-.art-card-link{font-size:12px;font-weight:700;color:var(--teal2);margin-left:auto;}
-
-/* SINGLE ARTICLE PAGE */
-.article-page{display:none;max-width:820px;margin:0 auto;padding:2rem;}
-.article-page.active{display:block;}
-.art-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--text3);text-decoration:none;margin-bottom:2rem;padding:0;border:none;background:none;cursor:pointer;font-family:var(--sans);transition:color 0.12s;}
-.art-back:hover{color:var(--navy);}
-.art-hero{background:var(--navy);border-radius:var(--r2);padding:2.5rem 3rem;margin-bottom:2.5rem;position:relative;overflow:hidden;}
-.art-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 85% 15%,rgba(61,191,173,0.2) 0%,transparent 60%);}
-.art-hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;position:relative;}
-.art-hero-title{font-family:var(--serif);font-size:clamp(24px,3.5vw,38px);font-weight:700;color:white;line-height:1.15;margin-bottom:10px;position:relative;}
-.art-hero-desc{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.6;position:relative;max-width:560px;}
-.art-hero-icon{position:absolute;right:2.5rem;bottom:1.5rem;font-size:72px;opacity:0.12;}
-
-.art-body{font-size:16.5px;line-height:1.8;color:var(--text2);}
-.art-body h2{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--navy);margin:2.5rem 0 1rem;padding-bottom:8px;border-bottom:2px solid var(--grey2);}
-.art-body h3{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);margin:1.8rem 0 0.75rem;}
-.art-body p{margin-bottom:1.2rem;}
-.art-body ul,.art-body ol{margin:1rem 0 1.2rem 1.5rem;}
-.art-body li{margin-bottom:0.5rem;line-height:1.7;}
-.art-body strong{color:var(--navy);font-weight:600;}
-.art-body a{color:var(--teal2);text-decoration:none;font-weight:500;}
-.art-body a:hover{text-decoration:underline;}
-
-.art-callout{background:var(--teal-pale);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:1rem 1.25rem;margin:1.5rem 0;}
-.art-callout-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal2);margin-bottom:4px;}
-.art-callout p{font-size:14px;color:var(--text2);margin:0;line-height:1.55;}
-
-.art-verdict{background:var(--navy);border-radius:var(--r2);padding:1.5rem 1.75rem;margin:2rem 0;}
-.art-verdict-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
-.art-verdict p{font-size:15px;color:rgba(255,255,255,0.88);line-height:1.65;margin:0;}
-
-.art-location-card{background:var(--white);border:1px solid var(--grey2);border-left:4px solid var(--teal);border-radius:var(--r2);padding:1rem 1.25rem;margin:1rem 0;cursor:pointer;transition:box-shadow 0.15s;}
-.art-location-card:hover{box-shadow:0 4px 14px rgba(0,0,0,0.08);}
-.art-location-card-name{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:2px;}
-.art-location-card-meta{font-size:12px;color:var(--text3);}
-.art-location-card-link{font-size:12px;font-weight:700;color:var(--teal2);}
-
-.art-table{width:100%;border-collapse:collapse;margin:1.5rem 0;border-radius:var(--r2);overflow:hidden;border:1px solid var(--grey2);}
-.art-table th{background:var(--navy);color:white;font-size:12px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:11px 14px;text-align:left;}
-.art-table td{padding:11px 14px;font-size:14px;border-bottom:1px solid var(--grey1);color:var(--text2);}
-.art-table tr:last-child td{border-bottom:none;}
-.art-table tr:nth-child(even) td{background:var(--grey1);}
-.art-table td:first-child{font-weight:600;color:var(--navy);}
-
-.art-related{background:var(--grey1);border-radius:var(--r2);padding:1.5rem;margin-top:3rem;}
-.art-related-title{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey3);margin-bottom:1rem;}
-.art-related-links{display:flex;flex-direction:column;gap:8px;}
-.art-related-link{font-size:14px;font-weight:600;color:var(--teal2);text-decoration:none;}
-.art-related-link:hover{text-decoration:underline;}
-
-/* GRID INDEX */
-.grid-page{display:block;}
-.grid-page.hidden{display:none;}
-
-/* FOOTER */
-footer{background:var(--navy);color:rgba(255,255,255,0.65);padding:2rem;text-align:center;margin-top:4rem;}
-footer a{color:var(--teal);}
-footer strong{color:white;}
-
-/* DARK MODE */
-@media(prefers-color-scheme:dark){
-  :root{
-    --navy:#e8e8f8; --white:#1a1b2e; --off-white:#13141f;
-    --grey1:#1e2035; --grey2:#2a2c45; --grey3:#6b6d8a; --grey4:#9090b0;
-    --text:#e8e8f8; --text2:#c0c0d8; --text3:#8080a0; --teal-pale:#0d2a27;
-  }
-  body{background:#13141f;}
-  header{background:#1e2035;border-color:var(--grey2);}
-  .logo-name{color:var(--navy);}
-  .filter-bar{background:#1e2035;border-color:var(--grey2);}
-  .art-card{background:#1e2035;border-color:var(--grey2);}
-  .art-card-title{color:var(--text);}
-  .art-hero{background:#1a1b2e;}
-  .art-body h2,.art-body h3{color:var(--text);}
-  .art-table th{background:#13141f;}
-  .art-table td{border-color:var(--grey2);color:var(--text2);}
-  .art-table tr:nth-child(even) td{background:#13141f;}
-  .art-related{background:#1e2035;}
-  .art-location-card{background:#1e2035;border-color:var(--grey2);}
-  .art-location-card-name{color:var(--text);}
-  .articles-hero{background:#0d0e1a;}
-  .ftab.active{color:var(--text);}
-  .ftab:hover{color:var(--text);}
-}
-
-@media(max-width:768px){
-  .articles-grid{grid-template-columns:1fr;}
-  .art-hero{padding:1.75rem;}
-  .article-page{padding:1rem;}
-  nav .nav-a:not(.nav-cta){display:none;}
-}
+/* ══ ARTICLES ══ */
+.hamburger,.nav-link[hidden]{display:none}
+.articles-hero{background:var(--green);color:var(--cream);padding:76px max(28px,calc((100vw - 1300px)/2)) 70px}
+.articles-hero-title{font:700 min(9.4vw,72px)/1 var(--sans);margin-bottom:18px}
+.articles-hero-sub{font-size:22px;line-height:1.5;max-width:34em}
+.filter-bar{border-bottom:2px solid var(--navy);overflow-x:auto;padding:0 max(18px,calc((100vw - 1320px)/2))}
+.filter-bar-inner{display:flex}
+.ftab{font:700 18px/1 var(--sans);padding:22px 14px;border:0;background:none;color:var(--navy);cursor:pointer;white-space:nowrap}
+.ftab:hover{color:var(--red)}.ftab.active{box-shadow:inset 0 -5px 0 var(--red)}
+.articles-wrap{padding:40px max(28px,calc((100vw - 1300px)/2)) 90px}
+.articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:0 48px}
+.art-card{display:flex;flex-direction:column;border-top:2px solid var(--navy);padding:24px 0 38px;text-decoration:none;color:var(--navy)}
+.art-card-title{font:700 26px/1.15 var(--sans);margin-bottom:10px}.art-card:hover .art-card-title{color:var(--red)}
+.art-card-desc{font-size:18px;line-height:1.5}.art-card-meta{font-size:17px;color:var(--text3);margin-top:12px}
+.article-page{display:none;max-width:820px;margin:0 auto;padding:34px 24px 90px}.article-page.active{display:block}
+.art-back{background:none;border:0;font:700 18px/1 var(--sans);color:var(--navy);text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:12px 0;margin-bottom:22px}.art-back:hover{color:var(--red)}
+.art-hero{border-bottom:2px solid var(--navy);padding-bottom:34px;margin-bottom:36px}
+.art-hero-title{font:700 min(8.4vw,54px)/1.05 var(--sans);margin-bottom:18px}.art-hero-desc{font-size:22px;line-height:1.5}
+.art-body{font-size:19px;line-height:1.7}
+.art-body h2{font:700 32px/1.15 var(--sans);margin:54px 0 16px}.art-body h3{font:700 25px/1.2 var(--sans);margin:36px 0 12px}
+.art-body p{margin-bottom:20px}.art-body ul,.art-body ol{margin:16px 0 22px 26px}.art-body li{margin-bottom:8px}
+.art-body a{color:var(--red);font-weight:700}
+.art-callout{background:var(--gold);padding:24px 26px 22px;margin:30px 0}.art-callout-title{font-weight:700;font-size:21px;margin-bottom:6px}.art-callout p{margin:0}
+.art-verdict{background:var(--green);color:var(--cream);padding:26px 28px;margin:36px 0}.art-verdict-label{font-weight:700;font-size:21px;margin-bottom:6px}.art-verdict p{margin:0}.art-verdict a{color:#f0b45c}
+.art-location-card{background:var(--paper);border:2px solid var(--navy);padding:20px 22px;margin:22px 0;cursor:pointer}.art-location-card:hover{background:var(--gold)}
+.art-location-card-name{font-weight:700;font-size:23px;line-height:1.2}.art-location-card-link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.art-table-wrapper{overflow-x:auto}
+.art-table{width:100%;border-collapse:collapse;margin:28px 0;border:2px solid var(--navy)}.art-table th{background:var(--navy);color:var(--cream);padding:13px 14px;text-align:left}.art-table td{padding:13px 14px;border-bottom:1px solid var(--grey2)}.art-table td:first-child{font-weight:700}
+.art-related{border-top:2px solid var(--navy);padding-top:28px;margin-top:60px}.art-related-title{font:700 28px/1.1 var(--sans);margin-bottom:12px}
+.art-related-links{display:flex;flex-direction:column}.art-related-link{font-size:20px;padding:10px 0;text-underline-offset:5px}
+.grid-page.hidden{display:none}
+.site-foot{background:var(--navy);color:#e9e3d0;padding:36px max(28px,calc((100vw - 1300px)/2)) 44px}.site-foot a{color:inherit;margin-right:28px;display:inline-block;padding:6px 0}.site-foot p+p{margin-top:12px}
+@media(max-width:820px){.site-nav .opt{display:none}.site-nav .nav-link{padding:25px 8px}.art-table{display:block;overflow-x:auto}.articles-hero{padding:54px 24px 50px}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
@@ -199,29 +104,23 @@ footer strong{color:white;}
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <a class="logo" href="/">
-      <div>
-        <span class="logo-name">Ghost Planner</span>
-        <span class="logo-sub">UK Haunted Locations</span>
-      </div>
-    </a>
-    <nav>
-      <a class="nav-a" href="/">Directory</a>
-      <a class="nav-a" href="/#map">Map</a>
-      <a class="nav-a active" href="/articles/">Articles</a>
-      <a class="nav-cta" href="/">Explore locations →</a>
-    </nav>
-  </div>
+<header class="site-head">
+  <a class="site-logo" href="/">GhostPlanner</a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="nav-link" href="/#directory">Directory</a>
+    <a class="nav-link" href="/#map">Map</a>
+    <a class="nav-link opt" href="/#route">Route planner</a>
+    <a class="nav-link opt" href="/#equipment">Equipment</a>
+    <a class="nav-link active" href="/articles/" aria-current="page">Articles</a>
+    <a class="nav-link opt" href="/#journal">My journal</a>
+  </nav>
 </header>
 
 <!-- ARTICLES INDEX -->
 <div id="gridPage" class="grid-page">
   <div class="articles-hero">
     <div class="articles-hero-inner">
-      <div class="articles-hero-eyebrow">Ghost Planner — Knowledge Base</div>
-      <h1 class="articles-hero-title">Ghost Hunting &amp; <em>Haunted Places</em> Guides</h1>
+      <h1 class="articles-hero-title">Ghost hunting guides</h1>
       <p class="articles-hero-sub">In-depth articles on Britain's most haunted locations, paranormal investigation techniques, and everything you need to plan a ghost hunt.</p>
     </div>
   </div>
@@ -247,8 +146,9 @@ footer strong{color:white;}
 <!-- INDIVIDUAL ARTICLE PAGES -->
 <div id="articlePages"></div>
 
-<footer>
-  <p><strong>Ghost Planner</strong> — UK Haunted Locations Directory · <a href="/">Browse all locations</a> · For research and entertainment purposes</p>
+<footer class="site-foot">
+  <p><a href="/#directory">All 509 places</a><a href="/articles/">Articles</a><a href="/#equipment">Equipment guides</a><a href="/credits.html">Artwork credits</a></p>
+  <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
 
 <script>
@@ -272,8 +172,8 @@ const ARTICLES = [
 
 <div class="art-location-card" onclick="window.location.href='/?location=1'">
   <div class="art-location-card-name">30 East Drive, Pontefract</div>
-  <div class="art-location-card-meta">West Yorkshire · House · 💀💀💀💀💀 Extreme · £55–£350pp</div>
-  <div class="art-location-card-link">View in directory →</div>
+  <div class="art-location-card-meta">West Yorkshire · House · Extreme · £55–£350pp</div>
+  <div class="art-location-card-link">View in directory</div>
 </div>
 
 <h2>2. Edinburgh Castle</h2>
@@ -417,8 +317,8 @@ const ARTICLES = [
 
 <div class="art-location-card" onclick="window.location.href='/?location=153'">
   <div class="art-location-card-name">The Golden Fleece, York</div>
-  <div class="art-location-card-meta">North Yorkshire · Inn/Pub · 💀💀💀💀 · Overnight from £60pp</div>
-  <div class="art-location-card-link">View in directory →</div>
+  <div class="art-location-card-meta">North Yorkshire · Inn/Pub · · Overnight from £60pp</div>
+  <div class="art-location-card-link">View in directory</div>
 </div>
 
 <h2>The Grenadier, London — Cedric's September Haunting</h2>
@@ -464,7 +364,7 @@ const ARTICLES = [
     seoDesc: 'Find haunted places near you across the UK. Use Ghost Planner\'s location search to discover nearby castles, pubs, prisons and woodland with paranormal activity.',
     related: ['free-haunted-places','ghost-hunting-beginners','most-haunted-places-uk'],
     body: `
-<p>One of the most common questions we receive is simply: what's haunted near me? The answer, wherever you are in Britain, is probably more than you think. Our directory of 140+ verified locations is just the beginning — the UK has thousands of documented haunted sites, and even small market towns typically have at least one building or stretch of road with a well-established ghost story.</p>
+<p>One of the most common questions we receive is simply: what's haunted near me? The answer, wherever you are in Britain, is probably more than you think. Our directory of 509 locations is just the beginning — the UK has thousands of documented haunted sites, and even small market towns typically have at least one building or stretch of road with a well-established ghost story.</p>
 
 <h2>Using Ghost Planner's Location Search</h2>
 <p>The easiest way to find haunted places near you is to use our built-in Near Me tool on the <a href="/">directory page</a>. Enter your town or postcode, set a search radius, and it'll show you every location in our database within range, sorted by distance. You can filter by type (castle, pub, woodland), scare level, and price.</p>
@@ -567,16 +467,16 @@ const ARTICLES = [
 <div class="art-table-wrapper">
 <table class="art-table">
   <tr><th>Castle</th><th>Scare level</th><th>Overnight?</th><th>From</th></tr>
-  <tr><td>Chillingham</td><td>💀💀💀💀💀</td><td>Yes</td><td>£15pp</td></tr>
-  <tr><td>Edinburgh Castle</td><td>💀💀💀💀</td><td>No</td><td>£18pp</td></tr>
-  <tr><td>Glamis</td><td>💀💀💀💀</td><td>No</td><td>Day only</td></tr>
-  <tr><td>Dover</td><td>💀💀💀</td><td>No</td><td>£22pp</td></tr>
-  <tr><td>Windsor</td><td>💀💀💀</td><td>No</td><td>£26pp</td></tr>
-  <tr><td>Warwick</td><td>💀💀💀</td><td>No</td><td>£25pp</td></tr>
-  <tr><td>Dunnottar</td><td>💀💀💀</td><td>No</td><td>£8pp</td></tr>
-  <tr><td>Borthwick</td><td>💀💀💀</td><td>Yes (hotel)</td><td>£200+</td></tr>
-  <tr><td>Tutbury</td><td>💀💀💀</td><td>Events only</td><td>£7pp</td></tr>
-  <tr><td>Berry Pomeroy</td><td>💀💀💀</td><td>No</td><td>£7pp</td></tr>
+  <tr><td>Chillingham</td><td></td><td>Yes</td><td>£15pp</td></tr>
+  <tr><td>Edinburgh Castle</td><td></td><td>No</td><td>£18pp</td></tr>
+  <tr><td>Glamis</td><td></td><td>No</td><td>Day only</td></tr>
+  <tr><td>Dover</td><td></td><td>No</td><td>£22pp</td></tr>
+  <tr><td>Windsor</td><td></td><td>No</td><td>£26pp</td></tr>
+  <tr><td>Warwick</td><td></td><td>No</td><td>£25pp</td></tr>
+  <tr><td>Dunnottar</td><td></td><td>No</td><td>£8pp</td></tr>
+  <tr><td>Borthwick</td><td></td><td>Yes (hotel)</td><td>£200+</td></tr>
+  <tr><td>Tutbury</td><td></td><td>Events only</td><td>£7pp</td></tr>
+  <tr><td>Berry Pomeroy</td><td></td><td>No</td><td>£7pp</td></tr>
 </table>
 </div>
 
@@ -1885,34 +1785,34 @@ const ARTICLES = [
 <h2>The Ranking Criteria</h2>
 <p>We've weighted: frequency and intensity of physical phenomena, consistency of phenomena across unconnected investigator accounts, incidents that affected even experienced sceptics, and the number of investigators who report not wanting to return. Atmospheric experience and historical intensity count, but physical phenomena rank higher.</p>
 
-<h2>1. 30 East Drive, Pontefract — 💀💀💀💀💀</h2>
+<h2>1. 30 East Drive, Pontefract — </h2>
 <p>Uncontested. The Black Monk is the most physically aggressive paranormal entity in British investigation history. Reports span 60 years and thousands of independent investigators. Investigators who have visited dozens of other five-skull venues consistently rate this differently — as something categorically more intense. The owner warns you not to come. Take the warning seriously. Private hire only, from £350, two-year waiting list.</p>
 
-<h2>2. The Ancient Ram Inn, Wotton-under-Edge — 💀💀💀💀💀</h2>
+<h2>2. The Ancient Ram Inn, Wotton-under-Edge — </h2>
 <p>Built on a pagan burial ground, child skeletons beneath the floorboards, a succubus in the Bishop's Room, and documented physical attacks on investigators over 50+ years. Multiple experienced investigators rank the Bishop's Room as the most disturbing space they have encountered. Ghost hunts from £45pp.</p>
 
-<h2>3. Newsham Park Hospital, Liverpool — 💀💀💀💀💀</h2>
+<h2>3. Newsham Park Hospital, Liverpool — </h2>
 <p>The Black Shadow entity, children's voices in empty wards, and physical pushing reported by investigators from multiple independent companies. The combination of orphanage and psychiatric hospital history creates a layered atmosphere that investigators consistently find overwhelming. Ghost hunts from £45pp.</p>
 
-<h2>4. Greyfriars Kirkyard, Edinburgh — 💀💀💀💀💀</h2>
+<h2>4. Greyfriars Kirkyard, Edinburgh — </h2>
 <p>Over 500 documented physical attacks in or near the Black Mausoleum since 1999. The most documented aggressive haunting in the world. The specificity of the attacks — scratches on covered skin, people losing consciousness — elevates this beyond atmospheric experience. City of the Dead tours from £15pp.</p>
 
-<h2>5. Chillingham Castle, Northumberland — 💀💀💀💀💀</h2>
+<h2>5. Chillingham Castle, Northumberland — </h2>
 <p>The torture chamber consistently produces the strongest investigator responses of any castle location in Britain. The Blue Boy discovery — bones behind the wall — provides unusual physical corroboration. Karl Beattie of Most Haunted: "the most frightening location we ever visited." Ghost weekends from £85pp.</p>
 
-<h2>6. Shepton Mallet Prison — 💀💀💀💀</h2>
+<h2>6. Shepton Mallet Prison — </h2>
 <p>The execution chamber produces phenomena that investigators consistently describe as overwhelming rather than merely unsettling. The WWII military prison section adds a layer to the Victorian history that most prison venues lack. From £45pp.</p>
 
-<h2>7. Woodchester Mansion, Gloucestershire — 💀💀💀💀</h2>
+<h2>7. Woodchester Mansion, Gloucestershire — </h2>
 <p>An unfinished building — construction tools still in place — creates an atmosphere unlike any completed haunted venue. The cellar and main staircase produce consistent reports. The building's incompleteness seems to concentrate rather than diffuse paranormal activity. From £35pp.</p>
 
-<h2>8. Leap Castle, County Offaly, Ireland — 💀💀💀💀💀</h2>
+<h2>8. Leap Castle, County Offaly, Ireland — </h2>
 <p>The Elemental — described consistently as the size of a sheep with a decomposing human face — puts Leap in a category of its own among Irish haunted sites. The oubliette containing three cartloads of human remains provides historical grounding. Limited access, private investigation only.</p>
 
-<h2>9. The Edinburgh Vaults — 💀💀💀💀</h2>
+<h2>9. The Edinburgh Vaults — </h2>
 <p>Mr Boots, the scratches appearing on covered skin, the small boy apparition in a separate chamber — the Vaults produce consistent physical phenomena across thousands of independent tour accounts. More accessible than most high-intensity venues. Tours from £15pp.</p>
 
-<h2>10. Muncaster Castle Tapestry Room — 💀💀💀💀</h2>
+<h2>10. Muncaster Castle Tapestry Room — </h2>
 <p>Tom Fool's malevolent reputation — based on a real historical figure who caused multiple deaths — distinguishes the Tapestry Room from other castle hauntings. The room can be booked for overnight stays. From £13pp day visits, overnight packages available.</p>
 
 <div class="art-verdict">
@@ -1992,16 +1892,9 @@ function renderGrid(filter='all'){
   const arts = filter === 'all' ? ARTICLES : ARTICLES.filter(a => a.cat === filter);
   grid.innerHTML = arts.map(a => `
     <a class="art-card" href="/articles/#${a.slug}" onclick="openArticle('${a.slug}');return false;">
-      <div class="art-card-banner cat-${a.cat}"></div>
-      <div class="art-card-body">
-        <div class="art-card-cat">${catLabel(a.cat)}</div>
-        <h2 class="art-card-title">${a.icon} ${a.title}</h2>
-        <p class="art-card-desc">${a.desc}</p>
-        <div class="art-card-meta">
-          <span class="art-card-read">⏱ ${a.readTime} read</span>
-          <span class="art-card-link">Read article →</span>
-        </div>
-      </div>
+      <h2 class="art-card-title">${a.title}</h2>
+      <p class="art-card-desc">${a.desc}</p>
+      <div class="art-card-meta">${catLabel(a.cat)}, ${a.readTime} read</div>
     </a>
   `).join('');
 }
@@ -2049,8 +1942,10 @@ function openArticle(slug){
   // Build related links
   const relatedLinks = a.related.map(slug => {
     const rel = ARTICLES.find(x=>x.slug===slug);
-    return rel ? `<a class="art-related-link" href="/articles/#${slug}" onclick="openArticle('${slug}');return false;">${rel.icon} ${rel.title}</a>` : '';
+    return rel ? `<a class="art-related-link" href="/articles/#${slug}" onclick="openArticle('${slug}');return false;">${rel.title}</a>` : '';
   }).filter(Boolean).join('');
+
+  document.querySelectorAll('.article-page').forEach(p=>p.classList.remove('active'));
 
   // Render article page
   let page = document.getElementById(`art-${slug}`);
@@ -2061,12 +1956,10 @@ function openArticle(slug){
     document.getElementById('articlePages').appendChild(page);
   }
   page.innerHTML = `
-    <button class="art-back" onclick="goBack()">← Back to all articles</button>
+    <button class="art-back" onclick="goBack()">All articles</button>
     <div class="art-hero">
-      <div class="art-hero-eyebrow">${catLabel(a.cat)}</div>
       <h1 class="art-hero-title">${a.title}</h1>
       <p class="art-hero-desc">${a.desc}</p>
-      <div class="art-hero-icon">${a.icon}</div>
     </div>
     <div class="art-body">${a.body}</div>
     ${relatedLinks ? `<div class="art-related"><div class="art-related-title">Related articles</div><div class="art-related-links">${relatedLinks}</div></div>` : ''}
