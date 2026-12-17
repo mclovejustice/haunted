@@ -2,12 +2,6 @@
   command = "node build.cjs"
   publish = "."
 
-# The old articles page
-[[redirects]]
-  from = "/articles.html"
-  to = "/articles/"
-  status = 301
-
 # Where the location photos came from is not known, so keep them out of Google Images
 [[headers]]
   for = "/images/locations/*"
