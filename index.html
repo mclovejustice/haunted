@@ -73,7 +73,6 @@
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -1126,7 +1125,8 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
   .band{padding-top:56px;padding-bottom:60px}.weekend-text{padding:56px 20px 60px}.also{gap:0 22px;font-size:19px}
   .kit li a{text-decoration:none;display:block;padding:15px 0}.kit li b{display:block;font-size:22px}.kit li span{font-size:17px}
 }
-.bot{position:absolute;left:-9999px}.form-note{font-size:16px;margin-top:12px}.share-page{display:block;width:fit-content;margin-top:12px;font-size:17px;text-underline-offset:4px}
+.bot{position:absolute;left:-9999px}.form-note{font-size:16px;margin-top:12px}.share-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}.share-line a{text-underline-offset:4px}
+.share-btn{display:inline-flex;align-items:center;gap:9px;background:var(--paper);border:2px solid var(--navy);color:var(--navy);font:700 17px/1 var(--sans);padding:11px 14px;cursor:pointer}.share-btn:hover{background:var(--gold)}
 .foot-browse a{margin-right:20px}
 </style>
 
@@ -1258,7 +1258,6 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
   "sameAs": []
 }
 </script>
-<link rel="dns-prefetch" href="https://mthpnyjztheaoqfgkdiq.supabase.co">
 <link rel="dns-prefetch" href="https://upload.wikimedia.org">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
@@ -1312,7 +1311,6 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
         <div class="dropdown-divider"></div><a href="/equipment/">All equipment</a></div></div>
     <a class="nav-link" href="/articles/">Articles</a>
     <button class="nav-link" id="navInvestigator" onclick="switchToInvestigator()">My journal <span class="count-dot" id="headerBadge" style="display:none;"></span></button>
-    <span id="navAuthBtn"><button class="nav-link" id="navLoginBtn" onclick="signInWithGoogle()">Sign in</button></span>
   </nav>
   <button class="btn head-cta" onclick="openSubmit()">Add a place</button>
   <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -1568,28 +1566,11 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 <div id="investigatorPanel">
   <div style="max-width:1400px;margin:0 auto;padding:2rem;">
 
-    <!-- NOT LOGGED IN -->
-    <div id="journalAuthWall" style="display:none;">
-      <div class="auth-wall">
-        <div class="auth-wall-title">Investigator's Journal</div>
-        <div class="auth-wall-sub">Sign in to sync your journal across devices — or continue as a guest and we'll save everything to this browser.</div>
-        <button class="google-btn" onclick="signInWithGoogle()">
-          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
-          Sign in with Google
-        </button>
-        <div style="margin-top:16px;">
-          <button onclick="continueAsGuest()" style="background:none;border:none;font-size:18px;color:var(--text3);cursor:pointer;text-decoration:underline;">Continue as guest — save to this browser only</button>
-        </div>
-        <div style="margin-top:12px;font-size:16px;color:var(--grey3);">Guest data is stored locally and won't sync across devices.</div>
-      </div>
-    </div>
-
-    <!-- LOGGED IN -->
-    <div id="journalContent" style="display:none;">
+    <div id="journalContent">
       <div class="inv-hero">
         <div>
           <h2 class="inv-hero-title">Investigator's Journal</h2>
-          <div class="inv-hero-sub" id="journalUserSub">Track locations, log notes, sync across devices</div>
+          <div class="inv-hero-sub" id="journalUserSub">Saved in this browser only. Download the PDF or CSV to keep a copy.</div>
         </div>
         <div class="inv-stats">
           <div class="inv-stat"><span class="inv-stat-val" id="invStatWant">0</span><span class="inv-stat-key">Want to visit</span></div>
@@ -1604,7 +1585,6 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
             </div>
             <span class="auth-user-name" id="journalUserName"></span>
             <span style="font-size:16px;color:var(--teal2);">✎ edit</span>
-            <button class="auth-signout" onclick="event.stopPropagation();signOut()">Sign out</button>
           </div>
           <div id="profileEditor" style="display:none;background:var(--white);border:1px solid var(--grey2);border-radius:var(--r2);padding:14px;width:280px;margin-top:4px;">
             <div style="font-size:16px;font-weight:700;color:var(--grey3);margin-bottom:10px;">Edit profile</div>
@@ -1662,7 +1642,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
       </div>
     </div>
     </div><!-- end journalContent -->
-  </div><!-- end journalAuthWall wrapper -->
+  </div>
 </div><!-- end investigatorPanel -->
 
 <!-- EQUIPMENT PAGE -->
@@ -1862,166 +1842,10 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 
 
 <script>
-// ── SUPABASE AUTH ─────────────────────────────────────────────────────────────
-const SUPABASE_URL = 'https://mthpnyjztheaoqfgkdiq.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aHBueWp6dGhlYW9xZmdrZGlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczMjg2MTgsImV4cCI6MjA5MjkwNDYxOH0.O8XhgD3uFQVYFwZCPk0cl4M7by-fTJwbB4wb8oPHGik';
-let _supabase = null;
-try { _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
-catch(e) { console.warn('Auth unavailable:', e && e.message); }
-
-let currentUser = null;
-
-async function initAuth() {
-  if(!_supabase) return;
-  try {
-  const isOAuthRedirect = window.location.hash.includes('access_token') || 
-                          window.location.search.includes('code=');
-
-  // IMPORTANT: Do NOT clean the URL before getSession() on PKCE flow.
-  // Supabase needs the code= parameter to exchange for a session token.
-  // We clean it after the session is established.
-
-  // Listen for auth state changes FIRST before getSession
-  // This ensures we catch the SIGNED_IN event from PKCE code exchange
-  _supabase.auth.onAuthStateChange((_event, session) => {
-    if (_event === 'SIGNED_IN' && session) {
-      setUserQuiet(session.user);
-      if (isOAuthRedirect) {
-        // Clean URL now that session is established
-        if (window.history.replaceState) {
-          window.history.replaceState({}, document.title, window.location.pathname);
-        }
-        // Only show welcome on actual fresh OAuth login, not session restores
-        const justLoggedIn = sessionStorage.getItem('veil_just_logged_in');
-        if (justLoggedIn) {
-          sessionStorage.removeItem('veil_just_logged_in');
-          showWelcome(session.user.user_metadata?.full_name || session.user.email,
-                      session.user.user_metadata?.avatar_url || '');
-        }
-      }
-    } else if (_event === 'TOKEN_REFRESHED' && session) {
-      setUserQuiet(session.user);
-    } else if (_event === 'SIGNED_OUT') {
-      clearUser();
-    }
-  });
-
-  // Now get session — on PKCE redirect this triggers the code exchange
-  // and fires SIGNED_IN via onAuthStateChange above
-  const { data: { session } } = await _supabase.auth.getSession();
-  
-  if (session && !isOAuthRedirect) {
-    // Existing session on normal page load — restore quietly
-    setUserQuiet(session.user);
-  }
-
-  } catch(e) { console.warn('Auth init failed:', e && e.message); }
-}
-
-// Silent restore — no welcome screen, just update UI
-function setUserQuiet(user) {
-  currentUser = user;
-  const googleName = user.user_metadata?.full_name || user.email;
-  const customName = localStorage.getItem('veil_profile_name') || '';
-  const displayName = customName || googleName;
-  const navBtn = document.getElementById('navLoginBtn');
-  if (navBtn) { navBtn.textContent = displayName.split(' ')[0]; navBtn.onclick = switchToInvestigator; }
-  applyProfile();
-  // Load cloud-saved journal data
-  loadBucketFromCloud();
-}
-
-function setUser(user) {
-  currentUser = user;
-  const googleName = user.user_metadata?.full_name || user.email;
-  const googleAvatar = user.user_metadata?.avatar_url || '';
-  const customName = localStorage.getItem('veil_profile_name') || '';
-  const displayName = customName || googleName;
-  const navBtn = document.getElementById('navLoginBtn');
-  if (navBtn) { navBtn.textContent = displayName.split(' ')[0]; navBtn.onclick = switchToInvestigator; }
-  applyProfile();
-  showWelcome(displayName, googleAvatar);
-}
-
-function showWelcome(name, avatar) {
-  const overlay = document.getElementById('welcomeOverlay');
-  const wName = document.getElementById('welcomeName');
-  const wAvatar = document.getElementById('welcomeAvatar');
-  if(!overlay) { switchToInvestigator(); return; }
-  wName.textContent = 'Welcome, ' + name.split(' ')[0];
-  if(avatar) { wAvatar.src = avatar; wAvatar.style.display = 'block'; }
-  else { wAvatar.style.display = 'none'; }
-  overlay.classList.add('show');
-  setTimeout(() => {
-    overlay.classList.add('fade-out');
-    setTimeout(() => {
-      overlay.classList.remove('show','fade-out');
-      switchToInvestigator();
-    }, 400);
-  }, 1800);
-}
-
-function clearUser() {
-  currentUser = null;
-  const navBtn = document.getElementById('navLoginBtn');
-  if (navBtn) { navBtn.textContent = 'Sign in'; navBtn.onclick = signInWithGoogle; }
-}
-
-async function signInWithGoogle() {
-  const authDown = () => { sessionStorage.removeItem('veil_just_logged_in');
-    showToast('Sign-in unavailable', 'Google sign-in is down right now — use guest mode, your journal saves on this device.'); };
-  if(!_supabase) { authDown(); return; }
-  try {
-    // Check the auth server is up before sending the user away to Google
-    const r = await fetch(SUPABASE_URL + '/auth/v1/health', { headers: { apikey: SUPABASE_ANON_KEY } });
-    if(!r.ok) { authDown(); return; }
-  } catch(e) { authDown(); return; }
-  sessionStorage.setItem('veil_just_logged_in', '1');
-  const { error } = await _supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: window.location.origin + window.location.pathname }
-  });
-  if(error) authDown();
-}
-
-async function signOut() {
-  try { if(_supabase) await _supabase.auth.signOut(); } catch(e) {}
-  clearUser();
-  showJournalAuth();
-}
-
-let guestMode = false;
-
-function continueAsGuest() {
-  guestMode = true;
-  localStorage.setItem('veil_guest_mode', '1');
-  showJournalContent();
-  // Update hero sub to clarify guest mode
-  const sub = document.getElementById('journalUserSub');
-  if(sub) sub.textContent = 'Guest mode — data saved to this browser only';
-  // Hide avatar bar, show simple guest indicator
-  const bar = document.getElementById('journalUserBar');
-  if(bar) bar.innerHTML = '<span style="font-size:17px;color:var(--text3);">Guest</span><button class="auth-signout" onclick="signInWithGoogle()">Sign in to sync</button>';
-}
-
 function showJournalContent() {
-  document.getElementById('journalAuthWall').style.display = 'none';
-  document.getElementById('journalContent').style.display = 'block';
+  applyProfile();
   renderInvestigator();
-  const saved = localStorage.getItem('veil_notes')||'';
-  const notesEl = document.getElementById('invNotes');
-  if(notesEl) notesEl.value = saved;
-}
-
-function showJournalAuth() {
-  // If already in guest mode, go straight to content
-  if(guestMode || localStorage.getItem('veil_guest_mode') === '1') {
-    guestMode = true;
-    showJournalContent();
-    return;
-  }
-  document.getElementById('journalAuthWall').style.display = 'block';
-  document.getElementById('journalContent').style.display = 'none';
+  document.getElementById('invNotes').value = localStorage.getItem('veil_notes') || '';
 }
 
 // ── DATA ─────────────────────────────────────────────────────────────────────
@@ -9475,55 +9299,8 @@ let activeTab = 'all';
 let selectedStars = 0;
 let nearFilter = null; // {lat, lng, miles} when the directory is limited to a distance
 let bucketList = withoutRepeats(JSON.parse(localStorage.getItem('veil_bucket') || '[]'));
-let bucketSyncTimer = null;
-
 function saveBucket(){
   localStorage.setItem('veil_bucket', JSON.stringify(bucketList));
-  // Debounced cloud sync if logged in
-  if(currentUser){
-    clearTimeout(bucketSyncTimer);
-    bucketSyncTimer = setTimeout(syncBucketToCloud, 1500);
-  }
-}
-
-async function syncBucketToCloud(){
-  if(!currentUser || !_supabase) return;
-  try{
-    const payload = {
-      user_id: currentUser.id,
-      bucket: JSON.stringify(bucketList),
-      notes: document.getElementById('invNotes')?.value || '',
-      updated_at: new Date().toISOString()
-    };
-    await _supabase.from('investigator_journals').upsert(payload, { onConflict: 'user_id' });
-  }catch(e){ console.log('Sync skipped:', e.message); }
-}
-
-async function loadBucketFromCloud(){
-  if(!currentUser || !_supabase) return;
-  try{
-    const { data, error } = await _supabase
-      .from('investigator_journals')
-      .select('bucket,notes')
-      .eq('user_id', currentUser.id)
-      .maybeSingle();
-    if(error || !data) return;
-    if(data.bucket){
-      const cloudBucket = withoutRepeats(JSON.parse(data.bucket));
-      // Merge: cloud wins for visited status, local wins for new items
-      const merged = [...cloudBucket];
-      bucketList.filter(b=>b&&b.id).forEach(local => {
-        if(!merged.find(c => c&&c.id === local.id)) merged.push(local);
-      });
-      bucketList = merged;
-      localStorage.setItem('veil_bucket', JSON.stringify(bucketList));
-    }
-    if(data.notes){
-      const notesEl = document.getElementById('invNotes');
-      if(notesEl && !notesEl.value) notesEl.value = data.notes;
-    }
-    renderInvestigator();
-  }catch(e){ console.log('Load skipped:', e.message); }
 }
 
 const SCARE_LABELS = ['','Mild unease','Unsettling','Frightening','Terrifying','Extreme'];
@@ -9572,15 +9349,7 @@ function switchToInvestigator(){
   window.scrollTo(0,0);
   document.getElementById("investigatorPanel").classList.add("active");
   setActiveNav("navInvestigator");
-  if(localStorage.getItem("veil_guest_mode")==="1"){ guestMode=true; }
-  if(currentUser||guestMode){
-    showJournalContent();
-    const saved=localStorage.getItem("veil_notes")||"";
-    const notesEl=document.getElementById("invNotes");
-    if(notesEl) notesEl.value=saved;
-  } else {
-    showJournalAuth();
-  }
+  showJournalContent();
 }
 
 function setActiveNav(id){
@@ -10074,7 +9843,7 @@ function openLocation(id){
           <div class="modal-loc">${l.city}, ${l.region}</div>
           <div class="modal-type">${l.type}, scare level ${l.scare} of 5 (${SCARE_LABELS[l.scare].toLowerCase()})${l.rating>0?`<br>Rated ${l.rating.toFixed(1)} out of 5`:''}</div>
           <span class="access-badge access-${accessClass}">${accessLabel}</span>
-          <a class="share-page" href="${placePath(l)}">Full page and link to share</a>
+          <div class="share-line"><button class="share-btn" data-share="${placePath(l)}" data-title="${String(l.name).replace(/"/g,'&quot;')}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.700 10.600l6.600-4.100M8.700 13.400l6.600 4.100"/></svg><span>Share</span></button><a href="${placePath(l)}">Open the full page</a></div>
         </div>
         <div class="small-poster">${poster(l)}</div>
       </div>
@@ -10370,12 +10139,9 @@ function applyProfile(){
   const emojiEl = document.getElementById('journalAvatarEmoji');
   const avatarImg = document.getElementById('journalAvatar');
   if(nameEl){
-    const googleName = currentUser?.user_metadata?.full_name || currentUser?.email || '';
-    nameEl.textContent = profileUsername || googleName;
+    nameEl.textContent = profileUsername || 'Your name';
   }
-  // Priority: custom uploaded photo > Google avatar > emoji
-  const googleAvatar = currentUser?.user_metadata?.avatar_url || '';
-  const showSrc = customAvatarData || googleAvatar;
+  const showSrc = customAvatarData;
   if(avatarImg && showSrc){
     avatarImg.src = showSrc;
     avatarImg.style.display = 'block';
@@ -10400,7 +10166,7 @@ function exportPDF(){
   const lightGrey = [240, 239, 235];
   const white = [255, 255, 255];
 
-  const investigatorName = profileUsername || currentUser?.user_metadata?.full_name || currentUser?.email || 'Investigator';
+  const investigatorName = profileUsername || 'Investigator';
   const dateStr = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
   const want = bucketList.filter(b => !b.visited);
   const visited = bucketList.filter(b => b.visited);
@@ -11157,7 +10923,6 @@ function closeModal(id){
 // Show home immediately, auth runs in background
 // initTheme removed — dark mode via OS preference
 showHome();
-initAuth();
 checkShareParam();
 renderCommunityFeed();
 saveRoute(); // update badge
@@ -11195,13 +10960,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <!-- Netlify reads this when the site is updated, so that it accepts stories sent from the place cards -->
 <form name="visitor-story" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="place"><input name="page"><input name="your name"><input name="email"><input name="stars"><textarea name="story"></textarea></form>
 
-<!-- WELCOME OVERLAY -->
-<div class="welcome-overlay" id="welcomeOverlay">
-  <div class="welcome-icon">👻</div>
-  <img class="welcome-avatar" id="welcomeAvatar" src="" alt="">
-  <div class="welcome-name" id="welcomeName"></div>
-  <div class="welcome-sub">Welcome to Ghost Planner</div>
-</div>
+<script src="/share.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 

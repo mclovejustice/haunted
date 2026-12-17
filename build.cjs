@@ -148,6 +148,7 @@ for(const l of LOCATIONS){
 ${crumbs(trail)}
 <h1>${e(l.name)}</h1>
 <p class="place-sub">${inCity(l) ? `<a href="${cityUrl(l.city)}">${e(l.city)}</a>` : e(l.city)}, <a href="${regionUrl(l.region)}">${e(l.region)}</a></p>
+<button class="share-btn" data-share="${url}" data-title="${e(l.name)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.700 10.600l6.600-4.100M8.700 13.400l6.600 4.100"/></svg><span>Share</span></button>
 <div class="pics${l.img ? '' : ' one'}">${l.img ? `<img src="${e(encodeURI(l.img))}" referrerpolicy="no-referrer" alt="${e(l.name)}" onerror="this.parentNode.classList.add('one');this.remove()">` : ''}<img src="${poster(l)}" alt="${e(l.name)}, drawn as a poster"></div>
 <div class="place">
 <div>
@@ -177,7 +178,8 @@ ${home ? '' : `<a class="btn btn-navy" rel="nofollow" href="/?location=${l.id}&a
 </div>
 <h2>Haunted places nearby</h2>
 <div class="poster-grid">${near.map(({x, d}) => card(x).replace(/<i>.*?<\/i>/, `<i>${d < 1 ? 'Under a mile away' : `About ${Math.round(d)} ${Math.round(d) === 1 ? 'mile' : 'miles'} away`}</i>`)).join('\n')}</div>
-</main>`);
+</main>
+<script src="/share.js"></script>`);
 }
 
 // ── lists: by region, type and city ──
@@ -315,7 +317,7 @@ simple({title:'Contact | Ghost Planner', description:'Send Ghost Planner a corre
 simple({title:'Message sent | Ghost Planner', description:'Your message was sent.', url:'/thanks/', noindex:true}, 'Message sent', 'Thanks. We read every one.', '<a class="btn" href="/">Back to Ghost Planner</a>');
 simple({title:'Privacy | Ghost Planner', description:'What Ghost Planner does with the information you give it.', url:'/privacy/'}, 'Privacy', 'Last updated 17 December 2026', `<div class="sheet">
 <h2>What you send us</h2><p>When you use "Add a place", "Tell us" or the contact form, we receive what you type, including your name and email if you give them. Netlify, which hosts this site, processes the forms and records your IP address with them to catch spam. We use them to read, check and answer what you send. We may publish a story with the name you gave, but never your email. Ask through the <a href="/contact/">contact page</a> to have anything removed.</p>
-<h2>What stays on your device</h2><p>Your list, route, notes and journal are kept in your own browser. If you sign in with Google, your journal is also saved to your account with Supabase, our database provider, so you can see it on other devices. We receive your name, email address and profile picture from Google.</p>
+<h2>What stays on your device</h2><p>Your list, route, notes and journal are kept in your own browser. They are not sent to us. Clearing your browser data removes them.</p>
 <h2>Services we use</h2><ul><li>Google Analytics counts visits using cookies. You can block it in your browser or with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out tool</a>.</li><li>Netlify keeps standard server logs.</li><li>The near me search sends the place or postcode you type to OpenStreetMap's Nominatim service.</li><li>The route planner sends the coordinates of the places on your route to OpenStreetMap's routing service to work out the drive.</li><li>Opening a place sends its coordinates to Open-Meteo to fetch the weather.</li><li>Map tiles and code libraries load from OpenStreetMap, Cloudflare and jsDelivr, which can see your IP address.</li></ul>
 <h2>Your choices</h2><p>You can ask what information we hold about you, or ask us to correct or delete it, through the <a href="/contact/">contact page</a>. You can also complain to the Information Commissioner's Office at ico.org.uk.</p></div>`);
 const CREDITS = fs.readFileSync(path.join(__dirname, 'credits-list.html'), 'utf8');
