@@ -1191,10 +1191,14 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 #leafletMap{isolation:isolate}
 .leaflet-tile-pane{filter:sepia(.3) saturate(.75)}
 .modal,.submit-modal{background:var(--cream)}
-.modal>.art,#modalContent>.art{border:14px solid var(--cream);border-bottom:0;aspect-ratio:16/9}
+/* the real photo is the big picture; the poster sits beside it, or by the name on phones */
+.modal-pics{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;padding:14px 14px 0;height:300px}
+.modal-pics>*{width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover}
+.modal-pics.no-photo{display:block;height:auto}.modal-pics.no-photo>.art{aspect-ratio:16/9;height:auto}
+.small-poster{display:none}
 .modal-top{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
 .modal-title{font-size:min(40px,8vw);text-transform:uppercase;letter-spacing:.01em}
-.modal-loc{color:var(--navy);font-weight:400}.real-photo{max-width:min(220px,36%);height:auto;max-height:190px;object-fit:contain;border:6px solid var(--paper);outline:1px solid var(--navy)}
+.modal-loc{color:var(--navy);font-weight:400}
 .access-badge{margin:4px 0 0;display:inline-block;padding:5px 10px}
 .card-tags{display:flex;flex-wrap:wrap;gap:8px}.ctag{padding:6px 10px}
 .book-strip{flex-direction:column;align-items:flex-start;gap:16px}.book-strip-btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -1216,11 +1220,15 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
   .loc-list-item{grid-template-columns:72px 1fr auto}.loc-list-item .art{width:72px}
   .near-me-search-btn{flex:1 1 100%}.bl-item{flex-wrap:wrap}.bl-info{flex:1 1 calc(100% - 50px)}.inv-hero{padding:26px 22px;align-items:flex-start}
   .legend{padding:8px}.legend span{font-size:0;display:inline-flex;margin-right:2px}
-  .share-row{flex-wrap:wrap}.share-row>*{flex:1 1 100%}.real-photo{max-width:34%}
+  .share-row{flex-wrap:wrap}.share-row>*{flex:1 1 100%}
 }
 .filter-heading{color:var(--navy)}
 @media(max-width:768px){.modal-action-row{display:grid;grid-template-columns:1fr 1fr}.modal-action-btn{justify-content:center;text-align:center}.main-tabs{margin-top:14px}}
 @media(max-width:768px){.bl-item,.bl-item.want-item,.bl-item.visited-item{flex-direction:row;align-items:flex-start;gap:12px}.bl-actions{width:auto;margin-left:40px}}
+@media(max-width:600px){
+  .modal-pics{display:block;height:auto}.modal-pics .photo{aspect-ratio:3/2;height:auto;display:block}.modal-pics:not(.no-photo)>.art{display:none}
+  .modal-pics:not(.no-photo)~.modal-body .small-poster{display:block;flex:0 0 34%;border:6px solid var(--paper);outline:1px solid var(--navy)}
+}
 @media(max-width:600px){
   .cover-art{height:auto;aspect-ratio:690/815;max-height:none;background-image:url(/images/home/hero-phone.webp)}
   .cover h1{font-size:10.6vw;padding-top:22px}.cover p{padding:10px 0 26px}
@@ -11017,7 +11025,8 @@ function openLocation(id){
   const inRoute = routeStops.some(r=>r&&r.id===id);
 
   document.getElementById('modalContent').innerHTML=`
-    ${poster(l)}
+    ${l.img?`<div class="modal-pics"><img class="photo" src="${l.img}" referrerpolicy="no-referrer" alt="Photo of ${String(l.name).replace(/"/g,'&quot;')}" onerror="this.parentNode.classList.add('no-photo');this.remove()">${poster(l)}</div>`
+      :`<div class="modal-pics no-photo">${poster(l)}</div>`}
     <div class="modal-body">
       <div class="modal-top">
         <div>
@@ -11026,7 +11035,7 @@ function openLocation(id){
           <div class="modal-type">${l.type}, scare level ${l.scare} of 5 (${SCARE_LABELS[l.scare].toLowerCase()})${l.rating>0?`<br>Rated ${l.rating.toFixed(1)} out of 5`:''}</div>
           <span class="access-badge access-${accessClass}">${accessLabel}</span>
         </div>
-        ${l.img?`<img class="real-photo" src="${l.img}" referrerpolicy="no-referrer" alt="Photo of ${String(l.name).replace(/"/g,'&quot;')}" onerror="this.remove()">`:''}
+        <div class="small-poster">${poster(l)}</div>
       </div>
 
       <div id="weatherStrip_${id}" class="weather-strip"><span class="weather-loading">Loading weather…</span></div>
