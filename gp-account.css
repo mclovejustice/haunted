@@ -39,6 +39,8 @@
 .gp-field input,.gp-field textarea,.gp-email input{font:400 17px/1.45 var(--gp-font);padding:11px 13px;border:2px solid var(--gp-line);background:#fff;color:var(--gp-ink);width:100%;border-radius:var(--gp-radius)}
 .gp-field.inline input{width:auto}
 .gp-field input:focus,.gp-field textarea:focus,.gp-email input:focus{border-color:var(--gp-ink);outline:none}
+.gp-dialog .gp-toast{z-index:1}
+.gp-share-targets[hidden]{display:none}
 .gp-toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,140%);z-index:2147483000;background:var(--gp-ink);color:#fff;padding:14px 20px;display:flex;flex-direction:column;gap:2px;font:16px/1.4 var(--gp-font);transition:transform .25s;max-width:min(92vw,460px)}
 .gp-toast.show{transform:translate(-50%,0)}
 
@@ -188,6 +190,6 @@
 
 /* share card */
 .gp-card-preview{margin:12px 0;background:#222;display:flex;justify-content:center;min-height:120px;align-items:center}
-.gp-card-preview canvas{max-width:100%;max-height:60vh;width:auto!important;height:auto;display:block}
+.gp-card-preview canvas{max-width:100%;max-height:42vh;width:auto!important;height:auto;display:block}
 .gp-card-preview p{color:#ddd}
 .shared-list{margin:12px 0 18px 22px;font-size:18px;line-height:1.7}

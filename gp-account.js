@@ -40,10 +40,11 @@
     return ROOT + '?' + (SITE === 'uk' ? 'location=' : 'venue=') + l.id;
   }
   function toast(title, msg){
-    const a = APP();
-    if(a && a.toast) return a.toast(title, msg);
+    const a = APP(), open = document.querySelector('dialog.gp-dialog[open]');
+    if(a && a.toast && !open) return a.toast(title, msg);
     let t = $('#gpToast');
-    if(!t){ t = h('div', {id:'gpToast', class:'gp-toast', role:'status', 'aria-live':'polite'}); document.body.append(t); }
+    if(!t){ t = h('div', {id:'gpToast', class:'gp-toast', role:'status', 'aria-live':'polite'}); }
+    (open || document.body).append(t); // inside an open dialog, or it would sit behind it
     t.replaceChildren(h('b', {text:title}), msg ? h('span', {text:msg}) : '');
     t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 4200);
   }
@@ -856,20 +857,36 @@
       name.oninput = () => { clearTimeout(name._t); name._t = setTimeout(draw, 250); };
       const png = () => new Promise(res => canvas ? canvas.toBlob(res, 'image/png') : res(null));
       const fileName = () => (name.value.trim() || 'haunted-road-trip').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
+      const out = h('p', {class:'gp-note', role:'status', 'aria-live':'polite'});
+      const say = (text, ok = true) => { out.className = 'gp-note ' + (ok ? 'ok' : 'bad'); out.textContent = text; };
+      const shareText = () => `${name.value.trim() || 'A haunted road trip'}: ${stops.length} haunted ${stops.length === 1 ? 'stop' : 'stops'}`;
+      const copy = async () => { const url = linkFor(); try { await navigator.clipboard.writeText(url); say('Link copied. Paste it anywhere. People see the stops, not your notes.'); } catch(e){ window.prompt('Copy this link', url); } };
+      const targets = h('div', {class:'gp-row gp-share-targets', hidden:true});
+      const showTargets = () => {
+        const url = encodeURIComponent(linkFor()), text = encodeURIComponent(shareText());
+        targets.replaceChildren(...[
+          ['WhatsApp', `https://wa.me/?text=${text}%20${url}`], ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${url}`],
+          ['X', `https://twitter.com/intent/tweet?text=${text}&url=${url}`], ['Email', `mailto:?subject=${text}&body=${text}%0A${url}`]
+        ].map(([n, u]) => h('a', {class:'gp-btn ghost small', href:u, target:n === 'Email' ? null : '_blank', rel:'noopener'}, n)));
+        targets.hidden = false;
+        copy().then(() => out.scrollIntoView({block:'nearest', behavior:'smooth'}));
+      };
+      const phone = matchMedia('(pointer:coarse)').matches && !!navigator.share;
       body.append(h('p', {class:'gp-fine', text:'Only the place names and the title you type are shared. Your notes, dates, visited marks and account stay private.'}),
         h('label', {class:'gp-field'}, 'Title on the card', name), canvasWrap,
         h('div', {class:'gp-row'},
           h('button', {class:'gp-btn', type:'button', onclick:async () => {
-            const blob = await png(), url = linkFor(), text = `${name.value.trim() || 'A haunted road trip'}: ${stops.length} ${stops.length === 1 ? 'stop' : 'stops'}`;
+            if(!phone) return showTargets(); // computers: share buttons and the link, no system share sheet
+            const blob = await png(), url = linkFor(), text = shareText();
             const file = blob && typeof File !== 'undefined' ? new File([blob], fileName(), {type:'image/png'}) : null;
             try {
               if(file && navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], title:text, text:text + ' ' + url});
-              else if(navigator.share) await navigator.share({title:text, text, url});
-              else { await navigator.clipboard.writeText(url); toast('Link copied', 'Paste it anywhere.'); }
-            } catch(e){ if(e.name !== 'AbortError') toast('Could not share', 'Copy the link instead.'); }
+              else await navigator.share({title:text, text, url});
+            } catch(e){ if(e.name !== 'AbortError') showTargets(); }
           }}, 'Share'),
-          h('button', {class:'gp-btn ghost', type:'button', onclick:async () => { const b = await png(); if(!b) return; const u = URL.createObjectURL(b); const a = h('a', {href:u, download:fileName()}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); }}, 'Download picture'),
-          h('button', {class:'gp-btn ghost', type:'button', onclick:async () => { const url = linkFor(); try { await navigator.clipboard.writeText(url); toast('Link copied', 'Anyone with the link sees the stops, not your notes.'); } catch(e){ window.prompt('Copy this link', url); } }}, 'Copy link')),
+          h('button', {class:'gp-btn ghost', type:'button', onclick:async () => { const b = await png(); if(!b) return; const u = URL.createObjectURL(b); const a = h('a', {href:u, download:fileName()}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); say('Picture saved to your downloads.'); }}, 'Download picture'),
+          h('button', {class:'gp-btn ghost', type:'button', onclick:copy}, 'Copy link')),
+        targets, out,
         stops.length > 10 ? h('p', {class:'gp-fine', text:'The link holds the first 10 stops, which is all the route planner shows.'}) : '');
       draw();
     }, {wide:true});

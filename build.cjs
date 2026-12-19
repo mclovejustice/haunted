@@ -43,7 +43,11 @@ const TYPES = {Castle:['Haunted castles','castles'], House:['Haunted houses','ho
 const regionUrl = r => `/locations/region/${slug(r)}/`, typeUrl = t => `/locations/type/${TYPES[t][1]}/`, cityUrl = c => `/locations/city/${slug(c)}/`;
 const crumbList = list => ({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:list.map(([name, url], i) => ({'@type':'ListItem',position:i + 1,name,item:SITE + url}))});
 const crumbs = list => `<p class="crumbs">${list.slice(0, -1).map(([n, u]) => `<a href="${u}">${e(n)}</a>`).join(' / ')} / ${e(list[list.length - 1][0])}</p>`;
-function page({title, description, url, image = '/og-image.png', schema = [], type = 'website', noindex, active = '', green, extraHead = ''}, body){
+// Link previews: Facebook and LinkedIn want JPEG or PNG, so place pages use a JPEG copy of the poster when there is one
+const OG_SIZE = {'/og-image.png':[1200, 630]};
+const ogImage = l => fs.existsSync(path.join(__dirname, `images/og/places/${l.id}.jpg`)) ? `/images/og/places/${l.id}.jpg` : poster(l);
+function page({title, description, url, image = '/og-image.png', imageAlt, schema = [], type = 'website', noindex, active = '', green, extraHead = ''}, body){
+  const size = OG_SIZE[image] || (image.startsWith('/images/og/places/') || image.startsWith('/images/posters/') ? [600, 400] : null);
   if(!noindex) urls.push(url);
   const nav = [['/locations/','Directory'],['/haunted-places-map/','Map'],['/route-planner/','Route planner',1],['/equipment/','Equipment',1],['/articles/','Articles'],['/#journal','My journal',1]];
   write(url, `<!DOCTYPE html>
@@ -60,6 +64,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:description" content="${e(short(description))}">
 <meta property="og:url" content="${SITE}${url}">
 <meta property="og:image" content="${SITE}${image}">
+${size ? `<meta property="og:image:width" content="${size[0]}">\n<meta property="og:image:height" content="${size[1]}">\n` : ''}<meta property="og:image:alt" content="${e(imageAlt || title)}">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -160,7 +166,7 @@ for(const l of LOCATIONS){
   const read = [...(mentions.get(l.id) || [])].slice(0, 5);
   const place = {'@context':'https://schema.org','@type':'Place',name:l.name,description:l.desc,url:SITE + url,image:SITE + poster(l),address:{'@type':'PostalAddress',addressLocality:l.city,addressRegion:l.region,addressCountry:l.region === 'Ireland' ? 'IE' : 'GB'},geo:{'@type':'GeoCoordinates',latitude:l.lat,longitude:l.lng}};
   const q = encodeURIComponent(l.name), city = l.name.includes(l.city) ? '' : `, ${l.city}`;
-  page({title:home || gone ? `${l.name}${city}: the haunting | Ghost Planner` : `${l.name}${city}: ghosts and ghost hunts | Ghost Planner`, description:l.desc, url, image:poster(l), schema:[place, crumbList(trail)], active:'Directory'}, `<main class="page">
+  page({title:home || gone ? `${l.name}${city}: the haunting | Ghost Planner` : `${l.name}${city}: ghosts and ghost hunts | Ghost Planner`, description:l.desc, url, image:ogImage(l), imageAlt:`${l.name}, drawn as a vintage travel poster`, schema:[place, crumbList(trail)], active:'Directory'}, `<main class="page">
 ${crumbs(trail)}
 <h1>${e(l.name)}</h1>
 <p class="place-sub">${inCity(l) ? `<a href="${cityUrl(l.city)}">${e(l.city)}</a>` : e(l.city)}, <a href="${regionUrl(l.region)}">${e(l.region)}</a></p>
@@ -312,7 +318,7 @@ const TRIPS = [ // place ids, in order
   ['London ghosts', 'From the Tower to a haunted hotel and a cemetery on a hill.', [5, 50, 107, 103]],
 ];
 const tripStops = TRIPS.map(([, , ids]) => ids.map(id => { const l = LOCATIONS.find(x => x.id === id); if(!l) throw new Error('Route planner page: no place ' + id); return l; }));
-page({title:'Haunted Road Trip Planner: Build and Share a Route | Ghost Planner', description:`Plan a haunted road trip across the UK and Ireland. Pick from ${N} places, see the real drive between them, and share the route with friends. Free, no sign-up.`, url:'/route-planner/', active:'Route planner', image:poster(tripStops[0][0]), schema:[crumbList([['Home','/'],['Route planner','/route-planner/']])],
+page({title:'Haunted Road Trip Planner: Build and Share a Route | Ghost Planner', description:`Plan a haunted road trip across the UK and Ireland. Pick from ${N} places, see the real drive between them, and share the route with friends. Free, no sign-up.`, url:'/route-planner/', active:'Route planner', image:ogImage(tripStops[0][0]), schema:[crumbList([['Home','/'],['Route planner','/route-planner/']])],
   extraHead:`<script>
 // A shared route (/route-planner/?stops=9-8-67) opens in the planner
 const q = new URLSearchParams(location.search), stops = q.get('stops'), t = (q.get('t') || '').slice(0, 60);
