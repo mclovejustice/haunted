@@ -376,8 +376,8 @@ if(problems.length) throw new Error('Not published:\n' + [...new Set(problems)].
 // ── link previews for shared road trips: the edge function looks place names up here ──
 const tripData = Object.fromEntries(LOCATIONS.map(l => [l.id, [l.name, l.city, l.region]]));
 Object.assign(tripData, Object.fromEntries(Object.entries(REPEATS_FOR_LINKS).map(([from, to]) => [from, tripData[to]])));
-fs.mkdirSync(path.join(__dirname, 'netlify/edge-functions'), {recursive:true});
-fs.writeFileSync(path.join(__dirname, 'netlify/edge-functions/trip-data.js'), `// Written by build.cjs. Place number: [name, city, region]\nexport const SITE = ${JSON.stringify({site:'uk', brand:'Ghost Planner', origin:SITE})};\nexport const VENUES = ${JSON.stringify(tripData)};\n`);
+fs.mkdirSync(path.join(__dirname, 'netlify/edge-functions/trip-preview'), {recursive:true});
+fs.writeFileSync(path.join(__dirname, 'netlify/edge-functions/trip-preview/trip-data.js'), `// Written by build.cjs. Place number: [name, city, region]\nexport const SITE = ${JSON.stringify({site:'uk', brand:'Ghost Planner', origin:SITE})};\nexport const VENUES = ${JSON.stringify(tripData)};\n`);
 
 // ── accounts: every place on the site must already exist in the database, or saving it would fail ──
 // New places need an additive migration adding (site 'uk', venue_id) to public.gp_venues before they go live.
