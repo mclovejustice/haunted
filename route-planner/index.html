@@ -18,10 +18,14 @@
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 // A shared route (/route-planner/?stops=9-8-67) opens in the planner
-const stops = new URLSearchParams(location.search).get('stops');
-if(/^[\d-]+$/.test(stops || '')) location.replace('/?route=' + stops);
+const q = new URLSearchParams(location.search), stops = q.get('stops'), t = (q.get('t') || '').slice(0, 60);
+if(/^[\d-]+$/.test(stops || '')) location.replace('/?route=' + stops + (t ? '&t=' + encodeURIComponent(t) : ''));
 </script>
 <link rel="stylesheet" href="/pages.css">
+<script src="/gp-config.js"></script>
+<script src="/gp-store.js"></script>
+<link rel="stylesheet" href="/gp-account.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ghostplanner.app/"},{"@type":"ListItem","position":2,"name":"Route planner","item":"https://ghostplanner.app/route-planner/"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8Q3GDTXMWE');</script>
@@ -30,12 +34,13 @@ if(/^[\d-]+$/.test(stops || '')) location.replace('/?route=' + stops);
 <header class="site-head">
   <a class="site-logo" href="/">GhostPlanner</a>
   <nav class="site-nav" aria-label="Main"><a class="nav-link" href="/locations/">Directory</a><a class="nav-link" href="/haunted-places-map/">Map</a><a class="nav-link opt active" href="/route-planner/">Route planner</a><a class="nav-link opt" href="/equipment/">Equipment</a><a class="nav-link" href="/articles/">Articles</a><a class="nav-link opt" href="/#journal">My journal</a></nav>
+  <span class="gp-acct-slot"></span>
 </header>
 <main class="page"><h1>Haunted road trip planner</h1>
 <p class="place-sub">Pick your haunts, see how long the drive is, and send the route to whoever is brave enough to come.</p>
 <p class="btns"><a class="btn" href="/#route">Open my route</a><a class="btn btn-navy" href="/#directory">Find places to add</a></p>
 <h2>How it works</h2>
-<ol class="steps"><li>Press "Add to route" on any place. You can have up to 10.</li><li>Put them in the order you want. You will see the road miles and driving time between each stop.</li><li>Press "Share route" to copy a link. Your friends see the same stops and can change their own copy.</li><li>Open it in Google Maps when you are ready to go, or print it.</li></ol>
+<ol class="steps"><li>Press "Add to route" on any place. You can have up to 10.</li><li>Put them in the order you want. You will see the road miles and driving time between each stop.</li><li>Press "Share route" to copy a link or make a poster card. Your friends see the same stops and can change their own copy. Your notes and dates are never shared.</li><li>Sign in to keep your road trips in your account and open them on any device.</li><li>Open it in Google Maps when you are ready to go, or print it.</li></ol>
 <h2>Try one of these</h2>
 <section class="trip"><h3>A weekend from Devon to Edinburgh</h3><p>The long one. A White Lady, a hanging beam, a Gothic abbey and a piper who never came back.</p><ul class="stops"><li><span class="shot"><img src="/images/locations/Berry%20Pomeroy%20Castle.jpg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Berry Pomeroy Castle" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/9.webp" width="600" height="400" loading="lazy" alt=""></span><a href="/locations/berry-pomeroy-castle-totnes/">Berry Pomeroy Castle</a></li><li><span class="shot"><img src="/images/locations/Skirrid%20Inn.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="The Skirrid Mountain Inn" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/8.webp" width="600" height="400" loading="lazy" alt=""></span><a href="/locations/the-skirrid-mountain-inn-abergavenny/">The Skirrid Mountain Inn</a></li><li><span class="shot"><img src="/images/locations/Whitby%20Abbey%20&amp;%20St%20Mary&#39;s%20Church.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Whitby Abbey &amp; St Mary&#39;s Church" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/67.webp" width="600" height="400" loading="lazy" alt=""></span><a href="/locations/whitby-abbey-and-st-marys-church/">Whitby Abbey &amp; St Mary&#39;s Church</a></li><li><span class="shot"><img src="/images/locations/Edinburgh%20Castle.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Edinburgh Castle" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/2.webp" width="600" height="400" loading="lazy" alt=""></span><a href="/locations/edinburgh-castle/">Edinburgh Castle</a></li></ul><a class="btn" rel="nofollow" href="/?route=9-8-67-2">Open this route</a></section>
 <section class="trip"><h3>An evening in old York</h3><p>All within a short walk of each other.</p><ul class="stops"><li><span class="shot"><img src="/images/locations/The%20Golden%20Fleece.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="The Golden Fleece" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/44.webp" width="600" height="400" loading="lazy" alt=""></span><a href="/locations/the-golden-fleece-york/">The Golden Fleece</a></li><li><span class="shot"><img src="/images/locations/Treasurer&#39;s%20House.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Treasurer&#39;s House" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/154.webp" width="600" height="400" loading="lazy" alt=""></span><a href="/locations/treasurers-house-york/">Treasurer&#39;s House</a></li><li><span class="shot"><img src="/images/locations/York%20Minster.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="York Minster" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/62.webp" width="600" height="400" loading="lazy" alt=""></span><a href="/locations/york-minster/">York Minster</a></li></ul><a class="btn" rel="nofollow" href="/?route=44-154-62">Open this route</a></section>
@@ -46,5 +51,6 @@ if(/^[\d-]+$/.test(stops || '')) location.replace('/?route=' + stops);
   <p><a href="/locations/">All 509 places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
+<script src="/gp-account.js" defer></script>
 </body>
 </html>

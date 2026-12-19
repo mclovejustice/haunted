@@ -17,6 +17,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css">
+<script src="/gp-config.js"></script>
+<script src="/gp-store.js"></script>
+<link rel="stylesheet" href="/gp-account.css">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8Q3GDTXMWE');</script>
 </head>
@@ -24,16 +28,21 @@
 <header class="site-head">
   <a class="site-logo" href="/">GhostPlanner</a>
   <nav class="site-nav" aria-label="Main"><a class="nav-link" href="/locations/">Directory</a><a class="nav-link" href="/haunted-places-map/">Map</a><a class="nav-link opt" href="/route-planner/">Route planner</a><a class="nav-link opt" href="/equipment/">Equipment</a><a class="nav-link" href="/articles/">Articles</a><a class="nav-link opt" href="/#journal">My journal</a></nav>
+  <span class="gp-acct-slot"></span>
 </header>
-<main class="page"><h1>Privacy</h1><p class="place-sub">Last updated 17 December 2026</p><div class="sheet">
+<main class="page"><h1>Privacy</h1><p class="place-sub">Last updated 19 December 2026</p><div class="sheet">
 <h2>What you send us</h2><p>When you use "Add a place", "Tell us" or the contact form, we receive what you type, including your name and email if you give them. Netlify, which hosts this site, processes the forms and records your IP address with them to catch spam. We use them to read, check and answer what you send. We may publish a story with the name you gave, but never your email. Ask through the <a href="/contact/">contact page</a> to have anything removed.</p>
-<h2>What stays on your device</h2><p>Your list, route, notes and journal are kept in your own browser. They are not sent to us. Clearing your browser data removes them.</p>
-<h2>Services we use</h2><ul><li>Google Analytics counts visits using cookies. You can block it in your browser or with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out tool</a>.</li><li>Netlify keeps standard server logs.</li><li>The near me search sends the place or postcode you type to OpenStreetMap's Nominatim service.</li><li>The route planner sends the coordinates of the places on your route to OpenStreetMap's routing service to work out the drive.</li><li>Opening a place sends its coordinates to Open-Meteo to fetch the weather.</li><li>Map tiles and code libraries load from OpenStreetMap, Cloudflare and jsDelivr, which can see your IP address.</li></ul>
+<h2>What stays on your device</h2><p>If you do not sign in, your list, route, notes and journal are kept in your own browser. They are not sent to us. Clearing your browser data removes them.</p>
+<h2>If you sign in</h2><p>You can sign in with Google or with a link sent to your email. Accounts are run on Supabase (servers in London). We store your email address, the name and picture Google shares, and what you save: places you want to visit or have been to, planned dates, private notes, road trips and your journal. Only you can see these. The same account works on US Ghost Planner. When you sign in, we only bring this browser's saved list into your account if you choose to.</p>
+<h2>Ghost reviews</h2><p>A ghost review is published only after we have read it, under the name you choose, with your rating, what happened and your story. Your email, account and private notes are never shown. You can edit or delete your reviews at any time; an edited review is taken down until it is checked again. If you report a review, only we see the report.</p>
+<h2>Your account</h2><p>Download everything you saved from your dashboard. To delete your account and everything in it, ask through the <a href="/contact/">contact page</a>.</p>
+<h2>Services we use</h2><ul><li>Supabase runs sign-in and stores account data. Google handles "Continue with Google".</li><li>Google Analytics counts visits using cookies. You can block it in your browser or with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out tool</a>.</li><li>Netlify keeps standard server logs.</li><li>The near me search sends the place or postcode you type to OpenStreetMap's Nominatim service.</li><li>The route planner sends the coordinates of the places on your route to OpenStreetMap's routing service to work out the drive.</li><li>Opening a place sends its coordinates to Open-Meteo to fetch the weather.</li><li>Map tiles and code libraries load from OpenStreetMap, Cloudflare and jsDelivr, which can see your IP address.</li></ul>
 <h2>Your choices</h2><p>You can ask what information we hold about you, or ask us to correct or delete it, through the <a href="/contact/">contact page</a>. You can also complain to the Information Commissioner's Office at ico.org.uk.</p></div></main>
 <a class="home-btn" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h13V9.800M10 20v-5.500h4V20"/></svg></a>
 <footer class="site-foot">
   <p><a href="/locations/">All 509 places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
+<script src="/gp-account.js" defer></script>
 </body>
 </html>

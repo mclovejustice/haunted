@@ -17,6 +17,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css">
+<script src="/gp-config.js"></script>
+<script src="/gp-store.js"></script>
+<link rel="stylesheet" href="/gp-account.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Halsham House","description":"A Georgian country house in the East Riding of Yorkshire with a haunting connected to the Constable family who occupied it for generations. The ghost of a former Lady Constable — seen in the drawing room and on the main staircase — is the primary presence. The hall's remote location in the flat East Riding landscape intensifies the atmosphere, and investigators report an unusual quality of silence in the older rooms that precedes paranormal activity.","url":"https://ghostplanner.app/locations/halsham-house/","image":"https://ghostplanner.app/images/posters/235.webp","address":{"@type":"PostalAddress","addressLocality":"Halsham","addressRegion":"England","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":53.7667,"longitude":-0.1833}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ghostplanner.app/"},{"@type":"ListItem","position":2,"name":"Haunted places","item":"https://ghostplanner.app/locations/"},{"@type":"ListItem","position":3,"name":"England","item":"https://ghostplanner.app/locations/region/england/"},{"@type":"ListItem","position":4,"name":"Halsham House","item":"https://ghostplanner.app/locations/halsham-house/"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
@@ -26,6 +30,7 @@
 <header class="site-head">
   <a class="site-logo" href="/">GhostPlanner</a>
   <nav class="site-nav" aria-label="Main"><a class="nav-link active" href="/locations/">Directory</a><a class="nav-link" href="/haunted-places-map/">Map</a><a class="nav-link opt" href="/route-planner/">Route planner</a><a class="nav-link opt" href="/equipment/">Equipment</a><a class="nav-link" href="/articles/">Articles</a><a class="nav-link opt" href="/#journal">My journal</a></nav>
+  <span class="gp-acct-slot"></span>
 </header>
 <main class="page">
 <p class="crumbs"><a href="/">Home</a> / <a href="/locations/">Haunted places</a> / <a href="/locations/region/england/">England</a> / Halsham House</p>
@@ -56,8 +61,10 @@
 </dl>
 
 
+<div class="gp-place-tools" data-venue="235"></div>
 </aside>
 </div>
+<section class="gp-exp" id="experiences" data-venue="235" data-name="Halsham House"></section>
 <h2>Haunted places nearby</h2>
 <div class="poster-grid"><a class="p-card" href="/locations/malet-lambert-school-hull/"><span class="shot"><img src="/images/locations/Malet%20Lambert%20School.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Malet Lambert School" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/259.webp" width="600" height="400" loading="lazy" alt=""></span><b>Malet Lambert School</b><span>Hull</span><i>About 6 miles away</i></a>
 <a class="p-card" href="/locations/annison-funeral-parlour-hull/"><span class="shot"><img src="/images/locations/Annison%20Funeral%20Parlour.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Annison Funeral Parlour" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/562.webp" width="600" height="400" loading="lazy" alt=""></span><b>Annison Funeral Parlour</b><span>Hull</span><i>About 6 miles away</i></a>
@@ -66,11 +73,13 @@
 <a class="p-card" href="/locations/thorne-workhouse/"><span class="shot"><img src="/images/locations/Thorne%20Workhouse.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Thorne Workhouse" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/260.webp" width="600" height="400" loading="lazy" alt=""></span><b>Thorne Workhouse</b><span>Thorne</span><i>About 34 miles away</i></a>
 <a class="p-card" href="/locations/eden-camp-museum-malton/"><span class="shot"><img src="/images/locations/Eden%20Camp%20Museum.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Eden Camp Museum" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/173.webp" width="600" height="400" loading="lazy" alt=""></span><b>Eden Camp Museum</b><span>Malton</span><i>About 35 miles away</i></a></div>
 </main>
+<script>window.GP_VENUES={"235":{"id":235,"name":"Halsham House","city":"Halsham","region":"England","lat":53.7667,"lng":-0.1833,"type":"House","scare":3}};</script>
 <script src="/share.js"></script>
 <a class="home-btn" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h13V9.800M10 20v-5.500h4V20"/></svg></a>
 <footer class="site-foot">
   <p><a href="/locations/">All 509 places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
+<script src="/gp-account.js" defer></script>
 </body>
 </html>

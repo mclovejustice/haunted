@@ -117,6 +117,7 @@ a{color:var(--navy)}a:hover{color:var(--red)}
 .google-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;background:var(--white);border:2px solid var(--grey2);border-radius:var(--r);font-size:18px;font-weight:600;color:var(--navy);cursor:pointer;transition:all 0.15s;text-decoration:none;}
 .google-btn:hover{border-color:var(--navy);box-shadow:none;}
 .google-btn img{width:20px;height:20px;}
+.shared-list{margin:12px 0 18px 22px;font-size:18px;line-height:1.7}
 .auth-user-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--teal-pale);border-radius:var(--r);border:1px solid #c8ede9;margin-bottom:1.5rem;}
 .auth-user-bar img{width:32px;height:32px;border-radius:50%;object-fit:cover;}
 .auth-user-name{font-size:18px;font-weight:600;color:var(--navy);flex:1;}
@@ -1271,6 +1272,9 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
   gtag('js', new Date());
   gtag('config', 'G-8Q3GDTXMWE');
 </script>
+<script src="/gp-config.js"></script>
+<script src="/gp-store.js"></script>
+<link rel="stylesheet" href="/gp-account.css">
 </head>
 <body>
 
@@ -1316,6 +1320,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
     <a class="nav-link" href="/articles/">Articles</a>
     <button class="nav-link" id="navInvestigator" onclick="switchToInvestigator()">My journal <span class="count-dot" id="headerBadge" style="display:none;"></span></button>
   </nav>
+  <span class="gp-acct-slot"></span>
   <button class="btn head-cta" onclick="openSubmit()">Add a place</button>
   <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
@@ -1570,6 +1575,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 <div id="investigatorPanel">
   <div style="max-width:1400px;margin:0 auto;padding:2rem;">
 
+    <div id="gpDashboard"></div>
     <div id="journalContent">
       <div class="inv-hero">
         <div>
@@ -1630,6 +1636,11 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
         <button class="apply-btn" onclick="saveNotes()" style="margin-bottom:1.5rem;">Save notes</button>
 
         <div class="inv-section-title">Share &amp; export</div>
+        <div class="share-box">
+          <div class="share-box-title">Share my list</div>
+          <div class="share-box-desc">Sends a link with the names of the places you want to visit. Your notes, visited marks and dates stay private.</div>
+          <button class="share-copy-btn" style="width:100%;margin-top:6px;" onclick="shareList()">Copy a link to my list</button>
+        </div>
         <div class="share-box">
           <div class="share-box-title">Download as PDF</div>
           <div class="share-box-desc">A proper ghost hunt plan — your saved locations with scare ratings, prices, notes and booking links, formatted as a shareable PDF.</div>
@@ -1770,6 +1781,14 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
   </div>
 </div>
 
+<!-- SHARED LIST PREVIEW -->
+<div class="modal-overlay" id="sharedListModal">
+  <div class="modal" style="max-width:620px;">
+    <button class="modal-close" onclick="closeModal('sharedListModal')" aria-label="Close">✕</button>
+    <div class="route-body"><h2 class="route-title">A list for you</h2><div id="sharedListBody"></div></div>
+  </div>
+</div>
+
 <!-- REPORT BUILDER MODAL -->
 <div class="modal-overlay" id="reportModal">
   <div class="modal" style="max-width:680px;">
@@ -1850,7 +1869,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 function showJournalContent() {
   applyProfile();
   renderInvestigator();
-  document.getElementById('invNotes').value = localStorage.getItem('veil_notes') || '';
+  document.getElementById('invNotes').value = GP_STORE.get('veil_notes') || '';
 }
 
 // ── DATA ─────────────────────────────────────────────────────────────────────
@@ -9303,9 +9322,9 @@ let currentView = 'grid';
 let activeTab = 'all';
 let selectedStars = 0;
 let nearFilter = null; // {lat, lng, miles} when the directory is limited to a distance
-let bucketList = withoutRepeats(JSON.parse(localStorage.getItem('veil_bucket') || '[]'));
+let bucketList = withoutRepeats(JSON.parse(GP_STORE.get('veil_bucket') || '[]'));
 function saveBucket(){
-  localStorage.setItem('veil_bucket', JSON.stringify(bucketList));
+  GP_STORE.set('veil_bucket', JSON.stringify(bucketList));
 }
 
 const SCARE_LABELS = ['','Mild unease','Unsettling','Frightening','Terrifying','Extreme'];
@@ -9827,9 +9846,9 @@ function getBookingLinks(l){
 }
 
 // Route planner state
-let routeStops = withoutRepeats(JSON.parse(localStorage.getItem('veil_route')||'[]'));
+let routeStops = withoutRepeats(JSON.parse(GP_STORE.get('veil_route')||'[]'));
 function saveRoute(){
-  localStorage.setItem('veil_route', JSON.stringify(routeStops));
+  GP_STORE.set('veil_route', JSON.stringify(routeStops));
   const badge = document.getElementById('routeCount');
   if(badge){
     badge.textContent = routeStops.length;
@@ -9915,26 +9934,19 @@ function openLocation(id){
         <div class="modal-summary-box">${l.summary}
           ${l.source?`<div class="modal-source">Source: ${l.source}</div>`:''}
         </div>`:''}
-      <div class="modal-section-title">Field testimonies ${l.testimonies&&l.testimonies.length?`(${l.testimonies.length})`:''}</div>
+      <div class="gp-place-tools" data-venue="${id}"></div>
+      <div class="modal-section-title">From our research ${l.testimonies&&l.testimonies.length?`(${l.testimonies.length})`:''}</div>
+      <p style="font-size:16px;color:var(--text3);margin:-4px 0 10px;">Accounts collected by Ghost Planner from published sources, not visitor reviews.</p>
       ${l.testimonies&&l.testimonies.length
         ? l.testimonies.map(r=>`<div class="testimony-item">
             <div class="test-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
             <div class="test-header"><span class="test-author">${r.author}</span><span class="test-source">${r.source||''}</span></div>
             <div class="test-text">"${r.text}"</div>
           </div>`).join('')
-        : `<p style="font-size:18px;color:var(--text3);font-style:italic;">No stories yet. Yours could be the first.</p>`}
+        : `<p style="font-size:18px;color:var(--text3);font-style:italic;">We have not collected any accounts for this place yet.</p>`}
       ${renderNearby(l)}
 
-      <div class="add-testimony">
-        <div class="modal-section-title">Been there? Tell us what happened</div>
-        <p class="bot" aria-hidden="true"><input type="text" name="bot-field" tabindex="-1" autocomplete="off"></p>
-        <textarea id="rev_text_${id}" aria-label="What happened" style="height:110px;margin-bottom:8px;" placeholder="What did you see, hear or feel?"></textarea>
-        <input type="text" id="rev_author_${id}" aria-label="Your name" placeholder="Your name (or leave empty)" style="margin-bottom:8px;">
-        <input type="email" id="rev_email_${id}" aria-label="Email" placeholder="Email (optional, never shown)" autocomplete="email">
-        <div class="star-pick" id="starPick_${id}">${[1,2,3,4,5].map(n=>`<button class="star-pick-btn" aria-label="${n} of 5 stars" onclick="pickStar(${id},${n})">★</button>`).join('')}</div>
-        <button class="submit-test-btn" onclick="submitReview(${id})">Send my story</button>
-        <p class="form-note">We read every story before it goes on the site. <a href="/privacy/">Privacy</a></p>
-      </div>
+      <section class="gp-exp" data-venue="${id}" data-name="${String(l.name).replace(/"/g,'&quot;')}"></section>
     </div>`;
 
   document.getElementById('detailModal').classList.add('open');
@@ -9976,20 +9988,11 @@ function pickStar(locId,n){
   selectedStars=n;
   document.querySelectorAll(`#starPick_${locId} .star-pick-btn`).forEach((b,i)=>b.classList.toggle('lit',i<n));
 }
-async function submitReview(locId){
-  const l = LOCATIONS.find(x => x.id === locId), box = document.querySelector('.add-testimony');
-  const story = document.getElementById(`rev_text_${locId}`).value.trim();
-  if(!story){ showToast('Nothing to send yet', 'Tell us what happened first'); return; }
-  const button = box.querySelector('.submit-test-btn');
-  button.disabled = true;
-  try {
-    await sendForm({'form-name':'visitor-story', 'bot-field':box.querySelector('[name=bot-field]').value, place:`${l.name}, ${l.city}`, page:'https://ghostplanner.app' + placePath(l),
-      'your name':document.getElementById(`rev_author_${locId}`).value || 'Anonymous', email:document.getElementById(`rev_email_${locId}`).value, stars:selectedStars || '', story});
-    box.innerHTML = '<div class="modal-section-title">Sent, thank you</div><p>We read every story before it goes on the site.</p>';
-  } catch(e){
-    showToast('Not sent', 'Check your connection and try again. Your text is still here.');
-    button.disabled = false;
-  }
+// Stories used to go to a Netlify form. New visitor reviews go through accounts and moderation instead.
+// The hidden "visitor-story" form below stays so Netlify keeps the submissions it already has.
+function submitReview(locId){
+  const l = LOCATIONS.find(x => x.id === locId);
+  if(window.GP && l) GP.reviewDialog(l, document.querySelector(`.gp-exp[data-venue="${locId}"]`));
 }
 
 // ── INVESTIGATOR ─────────────────────────────────────────────────────────────
@@ -10032,7 +10035,7 @@ function updateNote(id,val){
   if(b){b.note=val;saveBucket();}
 }
 function saveNotes(){
-  localStorage.setItem('veil_notes',document.getElementById('invNotes').value);
+  GP_STORE.set('veil_notes',document.getElementById('invNotes').value);
   showToast('Saved','Your investigation notes have been saved');
 }
 
@@ -10439,28 +10442,56 @@ function exportPDF(){
 function generateShare(){
   showToast('Use PDF export','Download your plan as a PDF using the button above');
 }
-function importShare(){
-  const input=document.getElementById('importLink')?.value?.trim();
-  if(!input) return;
-  try{
-    const param=input.includes('?share=')?input.split('?share=')[1]:input;
-    const data=JSON.parse(decodeURIComponent(escape(atob(param))));
-    if(data.b){
-      data.b.forEach(item=>{
-        const loc=LOCATIONS.find(l=>l&&l.id===item.i);
-        if(!loc||bucketList.find(b=>b.id===item.i)) return;
-        bucketList.push({id:item.i,name:loc.name,city:loc.city,scare:loc.scare,visited:item.v===1,note:item.n||''});
-      });
-      saveBucket();
-      if(data.notes) document.getElementById('invNotes').value=data.notes;
-      renderInvestigator();
-      showToast('Imported!',`${data.b.length} locations loaded`);
-    }
-  }catch(e){showToast('Failed','Invalid share link');}
+// Old shared-list links (?share=...) carried notes in readable base64. Only the place numbers are used now, after a preview.
+function importShare(param){
+  let ids = [];
+  try {
+    const data = JSON.parse(decodeURIComponent(escape(atob(String(param || '').replace(/ /g, '+')))));
+    ids = (Array.isArray(data.b) ? data.b : []).map(item => Number(item && item.i));
+  } catch(e){}
+  openSharedList(ids);
+}
+function sharedIds(list){
+  return [...new Set(list.map(Number).filter(n => Number.isInteger(n) && n > 0 && n < 100000).map(n => REPEATS[n] || n))]
+    .map(id => LOCATIONS.find(l => l.id === id)).filter(Boolean).slice(0, 100);
+}
+function openSharedList(ids){
+  const places = sharedIds(ids || []);
+  if(!places.length){ showToast('Link not recognised', 'That shared list has no places we know.'); return; }
+  const fresh = places.filter(l => !bucketList.some(b => b.id === l.id));
+  const body = document.getElementById('sharedListBody');
+  body.replaceChildren();
+  const intro = document.createElement('p'); intro.className = 'route-sub';
+  intro.textContent = `Someone shared ${places.length} haunted ${places.length === 1 ? 'place' : 'places'} with you. ${fresh.length ? `${fresh.length} ${fresh.length === 1 ? 'is' : 'are'} not on your list yet.` : 'They are all on your list already.'}`;
+  const ul = document.createElement('ul'); ul.className = 'shared-list';
+  places.forEach(l => { const li = document.createElement('li'), a = document.createElement('a'); a.href = placePath(l); a.textContent = l.name; li.append(a, document.createTextNode(`, ${l.city}`)); ul.append(li); });
+  const row = document.createElement('div'); row.className = 'route-actions';
+  const add = document.createElement('button'); add.className = 'route-btn primary'; add.textContent = fresh.length ? `Add ${fresh.length} to my list` : 'Open my journal';
+  add.onclick = () => {
+    fresh.forEach(l => bucketList.push({id:l.id, name:l.name, city:l.city, scare:l.scare, visited:false, note:''}));
+    if(fresh.length){ saveBucket(); showToast('Added', `${fresh.length} ${fresh.length === 1 ? 'place' : 'places'} added. Nothing else on your list changed.`); }
+    closeModal('sharedListModal'); switchToInvestigator();
+  };
+  const no = document.createElement('button'); no.className = 'route-btn'; no.textContent = 'Not now'; no.onclick = () => closeModal('sharedListModal');
+  row.append(add, no); body.append(intro, ul, row);
+  document.getElementById('sharedListModal').classList.add('open');
+}
+// A shared list holds only the numbers of the places you want to visit: ?list=9-8-67
+async function shareList(){
+  const want = bucketList.filter(b => b && !b.visited);
+  if(!want.length){ showToast('Nothing to share', 'Add places you want to visit first'); return; }
+  const url = 'https://ghostplanner.app/?list=' + want.slice(0, 100).map(b => b.id).join('-');
+  try { await navigator.clipboard.writeText(url); showToast('Link copied', `${want.length} place ${want.length === 1 ? 'name' : 'names'}. Notes and dates are not included.`); }
+  catch(e){ window.prompt('Copy this link to share your list', url); }
 }
 function checkShareParam(){
-  const param=new URLSearchParams(window.location.search).get('share');
-  if(param){ importShare(); switchToInvestigator(); }
+  const params = new URLSearchParams(window.location.search);
+  const param = params.get('share'), list = params.get('list');
+  if(!param && !list) return;
+  const url = new URL(location.href); url.searchParams.delete('share'); url.searchParams.delete('list');
+  history.replaceState(null, '', url.pathname + url.search + url.hash);
+  if(list && /^[\d-]{1,700}$/.test(list)) openSharedList(list.split('-'));
+  else if(param) importShare(param);
 }
 
 // ── PRINT / EXPORT ────────────────────────────────────────────────────────────
@@ -10665,7 +10696,7 @@ function toggleRoute(id){ id=Number(id);
   renderRouteModal();
 }
 
-let sharedRoute = null; // a route someone sent, shown without touching the visitor's own
+let sharedRoute = null, sharedTitle = ''; // a route someone sent, shown without touching the visitor's own
 const shownRoute = () => sharedRoute || routeStops;
 
 // Road distances come from OpenStreetMap's free routing service. One request per route, remembered while the page is open.
@@ -10690,8 +10721,12 @@ let routeTimer;
 function renderRouteModal(){
   const el = document.getElementById('routeStopsList'), total = document.getElementById('routeTotalDist'), stops = shownRoute();
   const edit = !sharedRoute;
-  document.getElementById('routeHeading').textContent = sharedRoute ? 'A route for you' : 'Your route';
-  document.getElementById('routeIntro').textContent = sharedRoute ? 'Someone shared this with you. Keep it to change the stops.' : 'Add up to 10 places, put them in order, then share the route or open it in Google Maps.';
+  const trip = !sharedRoute && GP_STORE.signedIn && stops.length ? GP_STORE.activeTrip() : null;
+  document.getElementById('routeHeading').textContent = sharedRoute ? (sharedTitle || 'A route for you') : trip ? trip.title : 'Your route';
+  const intro = document.getElementById('routeIntro');
+  intro.textContent = sharedRoute ? `Someone shared this with you. ${GP_STORE.signedIn ? 'Keep it to add it to your road trips. Your other trips stay as they are.' : 'Keep it to change the stops.'}` : trip ? 'Saved to your account. Changes save as you make them, on every device. ' : 'Add up to 10 places, put them in order, then share the route or open it in Google Maps.';
+  if(trip){ const b = document.createElement('button'); b.className = 'gp-link'; b.textContent = 'Rename'; b.onclick = () => { const t = prompt('Name this road trip', trip.title); if(t && GP_STORE.renameTrip(trip.id, t)) renderRouteModal(); }; intro.append(b); }
+
   el.innerHTML = stops.length ? stops.map((s, i) => `${i ? `<div class="route-connector" id="leg${i}"></div>` : ''}<div class="route-stop">
       <div class="route-stop-num">${i + 1}</div>
       <div class="route-stop-info">
@@ -10703,7 +10738,7 @@ function renderRouteModal(){
   const two = stops.length > 1;
   document.getElementById('routeActions').innerHTML = sharedRoute
     ? `<button class="route-btn primary" onclick="keepSharedRoute()">Keep this route</button><button class="route-btn" onclick="openRouteInMaps()">Open in Google Maps</button>${routeStops.length ? '<button class="route-btn" onclick="leaveSharedRoute()">Back to my own route</button>' : ''}`
-    : stops.length ? `${two ? '<button class="route-btn primary" onclick="shareRoute()">Share route</button><button class="route-btn" onclick="openRouteInMaps()">Open in Google Maps</button>' : ''}<button class="route-btn" onclick="printRoute()">Print</button><button class="route-btn" onclick="clearRoute()">Clear route</button>`
+    : stops.length ? `${two ? '<button class="route-btn primary" onclick="shareRoute()">Share route</button><button class="route-btn" onclick="shareRouteCard()">Poster card</button><button class="route-btn" onclick="openRouteInMaps()">Open in Google Maps</button>' : ''}<button class="route-btn" onclick="printRoute()">Print</button><button class="route-btn" onclick="clearRoute()">${GP_STORE.signedIn ? 'Start a new route' : 'Clear route'}</button>`
     : `<button class="route-btn primary" onclick="closeModal('routeModal');showDirectory()">Find places</button>`;
   total.hidden = true;
   clearTimeout(routeTimer);
@@ -10730,10 +10765,18 @@ function openRouteModal(){
   document.getElementById('routeModal').classList.add('open');
 }
 function clearRoute(){
+  const trip = GP_STORE.signedIn ? GP_STORE.activeTrip() : null;
   routeStops = [];
   saveRoute();
   renderRouteModal();
+  if(trip) showToast('New route', `"${trip.title}" is still saved in your road trips.`);
 }
+function shareRouteCard(){
+  const trip = GP_STORE.signedIn ? GP_STORE.activeTrip() : null;
+  if(window.GP) GP.shareCard({title:trip ? trip.title : '', ids:routeStops.map(s => s.id)});
+  else shareRoute();
+}
+
 
 // A shared link holds only the place numbers, in order: /route-planner/?stops=9-8-67
 async function shareRoute(){
@@ -10745,22 +10788,31 @@ async function shareRoute(){
   try { await navigator.clipboard.writeText(url); showToast('Link copied', 'Paste it to anyone you want to frighten'); }
   catch(e){ window.prompt('Copy this link to share your route', url); }
 }
-function openSharedRoute(text){
+function openSharedRoute(text, title){
   const stops = [...new Set(text.split('-').map(n => REPEATS[n] || Number(n)))].map(id => LOCATIONS.find(l => l.id === id)).filter(Boolean).slice(0, 10)
     .map(l => ({id:l.id, name:l.name, city:l.city, lat:l.lat, lng:l.lng, type:l.type, scare:l.scare}));
   if(!stops.length){ showToast('Route not found', 'None of those places are on the site any more'); return; }
   sharedRoute = stops;
+  sharedTitle = String(title || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
   openRouteModal();
 }
 function keepSharedRoute(){
+  if(GP_STORE.signedIn){ // a new road trip in the account; saved trips are never overwritten
+    GP_STORE.newTrip(sharedTitle || 'Shared road trip', sharedRoute.map(s => s.id));
+    sharedRoute = null; sharedTitle = '';
+    window.GP_APP.reload();
+    showToast('Saved', 'Added to your road trips. Your other trips are unchanged.');
+    return;
+  }
   if(routeStops.length && !confirm('This replaces the route you already have. Keep the shared one?')) return;
+
   routeStops = sharedRoute;
   sharedRoute = null;
   saveRoute();
   renderRouteModal();
   showToast('Saved', 'This is your route now');
 }
-function leaveSharedRoute(){ sharedRoute = null; renderRouteModal(); }
+function leaveSharedRoute(){ sharedRoute = null; sharedTitle = ''; renderRouteModal(); }
 
 function openRouteInMaps(){
   window.open('https://www.google.com/maps/dir/' + shownRoute().map(s => `${s.lat},${s.lng}`).join('/'), '_blank', 'noopener');
@@ -10953,13 +11005,13 @@ saveRoute(); // update badge
 // Open route modal from nav
 document.addEventListener('DOMContentLoaded',()=>{
   // Restore route from localStorage
-  routeStops = withoutRepeats(JSON.parse(localStorage.getItem('veil_route')||'[]'));
+  routeStops = withoutRepeats(JSON.parse(GP_STORE.get('veil_route')||'[]'));
   // Links into the app: /?location=5, /?search=york, /#map, /#location-5
   const params = new URLSearchParams(location.search), hash = location.hash;
   if(params.has('search')){ document.getElementById('searchInput').value = params.get('search'); showDirectory(); }
   const id = Number(params.get('location') || (hash.match(/^#location-(\d+)$/) || [])[1]);
   if(id) openLocation(REPEATS[id] || id);
-  if(id && params.has('story')) setTimeout(() => document.querySelector('.add-testimony')?.scrollIntoView(), 300);
+  if(id && params.has('story')) setTimeout(() => document.querySelector('#modalContent .gp-exp')?.scrollIntoView(), 600);
   const plan = LOCATIONS.find(l => l.id === Number(params.get('plan')));
   if(plan){
     if(routeStops.length < 10 && !routeStops.some(stop => stop.id === plan.id)) routeStops.push({id:plan.id, name:plan.name, city:plan.city, lat:plan.lat, lng:plan.lng, type:plan.type, scare:plan.scare});
@@ -10973,7 +11025,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(hash === '#equipment') location.replace('/equipment/');
   if(hash === '#journal') switchToInvestigator();
   if(hash === '#route') openRouteModal();
-  if(params.has('route')){ openSharedRoute(params.get('route')); history.replaceState(null, '', '/'); }
+  if(params.has('route')){ openSharedRoute(params.get('route'), params.get('t')); history.replaceState(null, '', '/'); }
   const guide = {emf:'emf-meters', evp:'evp-recorders', thermal:'thermal-cameras', spiritbox:'spirit-boxes', trigger:'trigger-objects', fullspectrum:'full-spectrum-cameras', rem:'rem-pods', laser:'laser-grids', catballs:'cat-balls', dowsing:'dowsing-rods'}[(hash.match(/^#article-(\w+)$/) || [])[1]];
   if(guide) location.replace('/equipment/' + guide + '/');
 });
@@ -10984,6 +11036,33 @@ document.addEventListener('DOMContentLoaded',()=>{
 <form name="visitor-story" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="place"><input name="page"><input name="your name"><input name="email"><input name="stars"><textarea name="story"></textarea></form>
 
 <script src="/share.js"></script>
+<script>
+// How the account module talks to this page. Signed in, saveBucket/saveRoute/saveNotes write to the account through GP_STORE.
+window.GP_APP = {
+  reload(){
+    bucketList = withoutRepeats(JSON.parse(GP_STORE.get('veil_bucket') || '[]'));
+    routeStops = withoutRepeats(JSON.parse(GP_STORE.get('veil_route') || '[]'));
+    const notes = document.getElementById('invNotes');
+    if(notes && document.activeElement !== notes) notes.value = GP_STORE.get('veil_notes') || '';
+    const hb = document.getElementById('headerBadge');
+    if(hb){ hb.style.display = bucketList.length ? 'inline' : 'none'; hb.textContent = bucketList.length; }
+    const tb = document.getElementById('tabSavedBadge'); if(tb) tb.textContent = bucketList.length;
+    const rc = document.getElementById('routeCount'); if(rc){ rc.textContent = routeStops.length; rc.style.display = routeStops.length ? 'inline' : 'none'; }
+    const sub = document.getElementById('journalUserSub');
+    if(sub) sub.textContent = GP_STORE.signedIn ? 'Saved to your account, on every device you sign in on. Download the PDF or CSV to keep a copy.' : 'Saved in this browser only. Sign in to keep it on every device, or download the PDF or CSV.';
+    if(document.getElementById('investigatorPanel').classList.contains('active')) renderInvestigator();
+    if(document.getElementById('routeModal').classList.contains('open')) renderRouteModal();
+    const dir = document.getElementById('directoryPage');
+    if(dir && dir.style.display === 'block') applyFilters();
+  },
+  toast:(title, msg) => showToast(title, msg),
+  openLocation:id => openLocation(id),
+  openRoute:() => openRouteModal(),
+  openJournal:() => switchToInvestigator()
+};
+window.GP_APP.reload();
+</script>
+<script src="/gp-account.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 

@@ -17,6 +17,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css">
+<script src="/gp-config.js"></script>
+<script src="/gp-store.js"></script>
+<link rel="stylesheet" href="/gp-account.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Gloucester Prison","description":"Opened 1791, operated for 222 years before closure in 2013. Used the brutal 'separate system' — total isolation for the majority of each sentence. The Lady in Grey, believed to be the spirit of an executed female prisoner, wanders the building. Reports include phantom footsteps, knocking, cold spots near the execution room, and the sensation of being touched or pushed.","url":"https://ghostplanner.app/locations/gloucester-prison/","image":"https://ghostplanner.app/images/posters/36.webp","address":{"@type":"PostalAddress","addressLocality":"Gloucester","addressRegion":"England","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":51.864,"longitude":-2.2444}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ghostplanner.app/"},{"@type":"ListItem","position":2,"name":"Haunted places","item":"https://ghostplanner.app/locations/"},{"@type":"ListItem","position":3,"name":"England","item":"https://ghostplanner.app/locations/region/england/"},{"@type":"ListItem","position":4,"name":"Gloucester Prison","item":"https://ghostplanner.app/locations/gloucester-prison/"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
@@ -26,6 +30,7 @@
 <header class="site-head">
   <a class="site-logo" href="/">GhostPlanner</a>
   <nav class="site-nav" aria-label="Main"><a class="nav-link active" href="/locations/">Directory</a><a class="nav-link" href="/haunted-places-map/">Map</a><a class="nav-link opt" href="/route-planner/">Route planner</a><a class="nav-link opt" href="/equipment/">Equipment</a><a class="nav-link" href="/articles/">Articles</a><a class="nav-link opt" href="/#journal">My journal</a></nav>
+  <span class="gp-acct-slot"></span>
 </header>
 <main class="page">
 <p class="crumbs"><a href="/">Home</a> / <a href="/locations/">Haunted places</a> / <a href="/locations/region/england/">England</a> / Gloucester Prison</p>
@@ -57,9 +62,11 @@
 </dl>
 <p class="links"><a href="https://maps.google.com/?q=Gloucester+Prison,+Gloucester" rel="noopener">Directions on Google Maps</a><br><a href="https://www.hauntedhappenings.co.uk/?s=Gloucester%20Prison" rel="noopener">Ghost hunts with Haunted Happenings</a><br><a href="https://www.hauntedrooms.co.uk/ghost-hunts?search=Gloucester%20Prison" rel="noopener">Ghost hunts with Haunted Rooms</a></p>
 <a class="btn" rel="nofollow" href="/?plan=36">Add to my route</a>
-<a class="btn btn-navy" rel="nofollow" href="/?location=36&amp;story=1">Been there? Tell us</a>
+<a class="btn btn-navy" href="#experiences">Been there? Leave a ghost review</a>
+<div class="gp-place-tools" data-venue="36"></div>
 </aside>
 </div>
+<section class="gp-exp" id="experiences" data-venue="36" data-name="Gloucester Prison"></section>
 <h2>Haunted places nearby</h2>
 <div class="poster-grid"><a class="p-card" href="/locations/garden-reach-gloucester/"><span class="shot"><img src="/images/locations/Garden%20Reach.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Garden Reach" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/527.webp" width="600" height="400" loading="lazy" alt=""></span><b>Garden Reach</b><span>Gloucester</span><i>Under a mile away</i></a>
 <a class="p-card" href="/locations/tudor-house-hotel-tewkesbury/"><span class="shot"><img src="/images/locations/Tudor%20House%20Hotel%20Tewkesbury.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Tudor House Hotel Tewkesbury" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/585.webp" width="600" height="400" loading="lazy" alt=""></span><b>Tudor House Hotel Tewkesbury</b><span>Tewkesbury</span><i>About 9 miles away</i></a>
@@ -68,11 +75,13 @@
 <a class="p-card" href="/locations/clearwell-caves-coleford/"><span class="shot"><img src="/images/locations/Clearwell%20Caves.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Clearwell Caves" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/164.webp" width="600" height="400" loading="lazy" alt=""></span><b>Clearwell Caves</b><span>Coleford</span><i>About 16 miles away</i></a>
 <a class="p-card" href="/locations/berkeley-castle/"><span class="shot"><img src="/images/locations/Berkeley%20Castle.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Berkeley Castle" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/197.webp" width="600" height="400" loading="lazy" alt=""></span><b>Berkeley Castle</b><span>Berkeley</span><i>About 16 miles away</i></a></div>
 </main>
+<script>window.GP_VENUES={"36":{"id":36,"name":"Gloucester Prison","city":"Gloucester","region":"England","lat":51.864,"lng":-2.2444,"type":"Prison","scare":4}};</script>
 <script src="/share.js"></script>
 <a class="home-btn" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h13V9.800M10 20v-5.500h4V20"/></svg></a>
 <footer class="site-foot">
   <p><a href="/locations/">All 509 places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
+<script src="/gp-account.js" defer></script>
 </body>
 </html>

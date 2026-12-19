@@ -6,9 +6,19 @@ const path = require('node:path');
 const { ARTICLES } = require('./articles.js');
 const app = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const data = app.slice(app.indexOf('const LOCATIONS = ['), app.indexOf('// Saved lists may still hold'));
-const { LOCATIONS, placePath, entryCost } = new Function(data + '; return { LOCATIONS, placePath, entryCost };')();
+const { LOCATIONS, placePath, entryCost, REPEATS:REPEATS_FOR_LINKS } = new Function(data + '; return { LOCATIONS, placePath, entryCost, REPEATS };')();
 
 const SITE = 'https://ghostplanner.app', GA = 'G-8Q3GDTXMWE';
+
+// ── accounts: the public Supabase address and publishable key come from Netlify's environment variables ──
+// SUPABASE_URL = https://<ref>.supabase.co, SUPABASE_PUBLISHABLE_KEY = sb_publishable_... Never a secret or service role key.
+// Without them the site builds as before and works for guests only.
+const SB_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, ''), SB_KEY = (process.env.SUPABASE_PUBLISHABLE_KEY || '').trim();
+if(SB_KEY && !/^sb_publishable_[A-Za-z0-9_-]+$/.test(SB_KEY)) throw new Error('SUPABASE_PUBLISHABLE_KEY must be a publishable key (sb_publishable_...). Never put a secret or service role key in a website.');
+if(SB_URL && !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(SB_URL)) throw new Error('SUPABASE_URL must look like https://<project ref>.supabase.co');
+const ACCOUNTS = !!(SB_URL && SB_KEY);
+fs.writeFileSync(path.join(__dirname, 'gp-config.js'), `// Written by build.cjs from Netlify's environment. Public values only.\nwindow.GP_CONFIG=${JSON.stringify({site:'uk', root:'/', url:ACCOUNTS ? SB_URL : null, key:ACCOUNTS ? SB_KEY : null})};\n`);
+const ACCOUNT_HEAD = '<script src="/gp-config.js"></script>\n<script src="/gp-store.js"></script>\n<link rel="stylesheet" href="/gp-account.css">\n';
 const urls = ['/'];
 const N = LOCATIONS.length;
 
@@ -55,6 +65,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 ${extraHead}<link rel="stylesheet" href="/pages.css">
+${ACCOUNT_HEAD}
 ${schema.map(s => `<script type="application/ld+json">${json(s)}</script>\n`).join('')}<script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA}');</script>
 </head>
@@ -62,6 +73,7 @@ ${schema.map(s => `<script type="application/ld+json">${json(s)}</script>\n`).jo
 <header class="site-head">
   <a class="site-logo" href="/">GhostPlanner</a>
   <nav class="site-nav" aria-label="Main">${nav.map(([u, n, opt]) => `<a class="nav-link${opt ? ' opt' : ''}${n === active ? ' active' : ''}" href="${u}">${n}</a>`).join('')}</nav>
+  <span class="gp-acct-slot"></span>
 </header>
 ${body}
 <a class="home-btn" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h13V9.800M10 20v-5.500h4V20"/></svg></a>
@@ -69,6 +81,7 @@ ${body}
   <p><a href="/locations/">All ${N} places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
+<script src="/gp-account.js" defer></script>
 </body>
 </html>
 `);
@@ -160,7 +173,7 @@ ${crumbs(trail)}
 ${l.summary ? `<h2>What people report</h2>\n<p>${e(l.summary)}</p>` : ''}
 ${l.tags.length ? `<ul class="seen">${l.tags.map(t => `<li>${e(t)}</li>`).join('')}</ul>` : ''}
 ${l.source ? `<p class="fine">Sources: ${e(l.source)}</p>` : ''}
-${l.testimonies.length ? `<h2>In their words</h2>\n${l.testimonies.map(t => `<blockquote>${e(t.text)}<footer>${e(t.author)}${t.source ? `, ${e(t.source)}` : ''}</footer></blockquote>`).join('\n')}` : ''}
+${l.testimonies.length ? `<h2>In their words</h2>\n<p class="fine">Accounts collected by Ghost Planner from published sources, not visitor reviews.</p>\n${l.testimonies.map(t => `<blockquote>${e(t.text)}<footer>${e(t.author)}${t.source ? `, ${e(t.source)}` : ''}</footer></blockquote>`).join('\n')}` : ''}
 ${gone || home ? '' : `<h2>What to bring</h2>
 <p>For a place like this: ${KIT[l.type].map(k => `<a href="/equipment/${KIT_URL[k]}/">${KIT_NAME[k]}</a>`).join(', ')}.</p>`}
 ${read.length ? `<h2>Read more</h2>\n<ul class="plain-list">${read.map(a => `<li><a href="/articles/${a.slug}/">${e(a.title)}</a></li>`).join('')}</ul>` : ''}
@@ -176,12 +189,15 @@ ${A_TYPE[l.type] ? `<dt>Type</dt><dd><a href="${typeUrl(l.type)}">${A_TYPE[l.typ
 </dl>
 ${home || gone ? '' : `<p class="links">${[l.bookingUrl && `<a href="${e(l.bookingUrl)}" rel="noopener">Official website</a>`, l.mapsUrl && `<a href="${e(l.mapsUrl)}" rel="noopener">Directions on Google Maps</a>`, `<a href="https://www.hauntedhappenings.co.uk/?s=${q}" rel="noopener">Ghost hunts with Haunted Happenings</a>`, `<a href="https://www.hauntedrooms.co.uk/ghost-hunts?search=${q}" rel="noopener">Ghost hunts with Haunted Rooms</a>`].filter(Boolean).join('<br>')}</p>
 <a class="btn" rel="nofollow" href="/?plan=${l.id}">Add to my route</a>`}
-${home ? '' : `<a class="btn btn-navy" rel="nofollow" href="/?location=${l.id}&amp;story=1">Been there? Tell us</a>`}
+${home ? '' : `<a class="btn btn-navy" href="#experiences">Been there? Leave a ghost review</a>`}
+<div class="gp-place-tools" data-venue="${l.id}"></div>
 </aside>
 </div>
+<section class="gp-exp" id="experiences" data-venue="${l.id}" data-name="${e(l.name)}"></section>
 <h2>Haunted places nearby</h2>
 <div class="poster-grid">${near.map(({x, d}) => card(x).replace(/<i>.*?<\/i>/, `<i>${d < 1 ? 'Under a mile away' : `About ${Math.round(d)} ${Math.round(d) === 1 ? 'mile' : 'miles'} away`}</i>`)).join('\n')}</div>
 </main>
+<script>window.GP_VENUES=${json({[l.id]:{id:l.id, name:l.name, city:l.city, region:l.region, lat:l.lat, lng:l.lng, type:l.type, scare:l.scare}})};</script>
 <script src="/share.js"></script>`);
 }
 
@@ -299,15 +315,15 @@ const tripStops = TRIPS.map(([, , ids]) => ids.map(id => { const l = LOCATIONS.f
 page({title:'Haunted Road Trip Planner: Build and Share a Route | Ghost Planner', description:`Plan a haunted road trip across the UK and Ireland. Pick from ${N} places, see the real drive between them, and share the route with friends. Free, no sign-up.`, url:'/route-planner/', active:'Route planner', image:poster(tripStops[0][0]), schema:[crumbList([['Home','/'],['Route planner','/route-planner/']])],
   extraHead:`<script>
 // A shared route (/route-planner/?stops=9-8-67) opens in the planner
-const stops = new URLSearchParams(location.search).get('stops');
-if(/^[\\d-]+$/.test(stops || '')) location.replace('/?route=' + stops);
+const q = new URLSearchParams(location.search), stops = q.get('stops'), t = (q.get('t') || '').slice(0, 60);
+if(/^[\\d-]+$/.test(stops || '')) location.replace('/?route=' + stops + (t ? '&t=' + encodeURIComponent(t) : ''));
 </script>
 `},
 `<main class="page"><h1>Haunted road trip planner</h1>
 <p class="place-sub">Pick your haunts, see how long the drive is, and send the route to whoever is brave enough to come.</p>
 <p class="btns"><a class="btn" href="/#route">Open my route</a><a class="btn btn-navy" href="/#directory">Find places to add</a></p>
 <h2>How it works</h2>
-<ol class="steps"><li>Press "Add to route" on any place. You can have up to 10.</li><li>Put them in the order you want. You will see the road miles and driving time between each stop.</li><li>Press "Share route" to copy a link. Your friends see the same stops and can change their own copy.</li><li>Open it in Google Maps when you are ready to go, or print it.</li></ol>
+<ol class="steps"><li>Press "Add to route" on any place. You can have up to 10.</li><li>Put them in the order you want. You will see the road miles and driving time between each stop.</li><li>Press "Share route" to copy a link or make a poster card. Your friends see the same stops and can change their own copy. Your notes and dates are never shared.</li><li>Sign in to keep your road trips in your account and open them on any device.</li><li>Open it in Google Maps when you are ready to go, or print it.</li></ol>
 <h2>Try one of these</h2>
 ${TRIPS.map(([name, text, ids], i) => `<section class="trip"><h3>${e(name)}</h3><p>${e(text)}</p><ul class="stops">${tripStops[i].map(l => `<li>${shot(l)}<a href="${placePath(l)}">${e(l.name)}</a></li>`).join('')}</ul><a class="btn" rel="nofollow" href="/?route=${ids.join('-')}">Open this route</a></section>`).join('\n')}</main>`);
 
@@ -318,10 +334,13 @@ simple({title:'Contact | Ghost Planner', description:'Send Ghost Planner a corre
 <label>Your name<input name="name" autocomplete="name"></label><label>Email, so we can reply<input type="email" name="email" required autocomplete="email"></label><label>Message<textarea name="message" rows="7" required></textarea></label><button class="btn">Send message</button>
 <p class="fine" style="margin-top:22px">We only use this to read and answer your message. <a href="/privacy/">Privacy</a></p></form>`);
 simple({title:'Message sent | Ghost Planner', description:'Your message was sent.', url:'/thanks/', noindex:true}, 'Message sent', 'Thanks. We read every one.', '<a class="btn" href="/">Back to Ghost Planner</a>');
-simple({title:'Privacy | Ghost Planner', description:'What Ghost Planner does with the information you give it.', url:'/privacy/'}, 'Privacy', 'Last updated 17 December 2026', `<div class="sheet">
+simple({title:'Privacy | Ghost Planner', description:'What Ghost Planner does with the information you give it.', url:'/privacy/'}, 'Privacy', 'Last updated 19 December 2026', `<div class="sheet">
 <h2>What you send us</h2><p>When you use "Add a place", "Tell us" or the contact form, we receive what you type, including your name and email if you give them. Netlify, which hosts this site, processes the forms and records your IP address with them to catch spam. We use them to read, check and answer what you send. We may publish a story with the name you gave, but never your email. Ask through the <a href="/contact/">contact page</a> to have anything removed.</p>
-<h2>What stays on your device</h2><p>Your list, route, notes and journal are kept in your own browser. They are not sent to us. Clearing your browser data removes them.</p>
-<h2>Services we use</h2><ul><li>Google Analytics counts visits using cookies. You can block it in your browser or with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out tool</a>.</li><li>Netlify keeps standard server logs.</li><li>The near me search sends the place or postcode you type to OpenStreetMap's Nominatim service.</li><li>The route planner sends the coordinates of the places on your route to OpenStreetMap's routing service to work out the drive.</li><li>Opening a place sends its coordinates to Open-Meteo to fetch the weather.</li><li>Map tiles and code libraries load from OpenStreetMap, Cloudflare and jsDelivr, which can see your IP address.</li></ul>
+<h2>What stays on your device</h2><p>If you do not sign in, your list, route, notes and journal are kept in your own browser. They are not sent to us. Clearing your browser data removes them.</p>
+<h2>If you sign in</h2><p>You can sign in with Google or with a link sent to your email. Accounts are run on Supabase (servers in London). We store your email address, the name and picture Google shares, and what you save: places you want to visit or have been to, planned dates, private notes, road trips and your journal. Only you can see these. The same account works on US Ghost Planner. When you sign in, we only bring this browser's saved list into your account if you choose to.</p>
+<h2>Ghost reviews</h2><p>A ghost review is published only after we have read it, under the name you choose, with your rating, what happened and your story. Your email, account and private notes are never shown. You can edit or delete your reviews at any time; an edited review is taken down until it is checked again. If you report a review, only we see the report.</p>
+<h2>Your account</h2><p>Download everything you saved from your dashboard. To delete your account and everything in it, ask through the <a href="/contact/">contact page</a>.</p>
+<h2>Services we use</h2><ul><li>Supabase runs sign-in and stores account data. Google handles "Continue with Google".</li><li>Google Analytics counts visits using cookies. You can block it in your browser or with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out tool</a>.</li><li>Netlify keeps standard server logs.</li><li>The near me search sends the place or postcode you type to OpenStreetMap's Nominatim service.</li><li>The route planner sends the coordinates of the places on your route to OpenStreetMap's routing service to work out the drive.</li><li>Opening a place sends its coordinates to Open-Meteo to fetch the weather.</li><li>Map tiles and code libraries load from OpenStreetMap, Cloudflare and jsDelivr, which can see your IP address.</li></ul>
 <h2>Your choices</h2><p>You can ask what information we hold about you, or ask us to correct or delete it, through the <a href="/contact/">contact page</a>. You can also complain to the Information Commissioner's Office at ico.org.uk.</p></div>`);
 const CREDITS = fs.readFileSync(path.join(__dirname, 'credits-list.html'), 'utf8');
 simple({title:'Artwork credits | Ghost Planner', description:'Photographers behind the poster artwork on the Ghost Planner home page.', url:'/credits.html'}, 'Artwork credits', 'The posters on the home page are drawn from photographs on Wikimedia Commons. Each one was cropped and recoloured, and some have a new sky and moon.',
@@ -353,3 +372,27 @@ for(const u of urls.filter(u => u !== '/')){
 }
 for(const [, link] of app.matchAll(/ href="(\/[^"#?$]*)"/g)) if(link !== '/' && !exists(link)) problems.push(`index.html links to ${link}, which does not exist`);
 if(problems.length) throw new Error('Not published:\n' + [...new Set(problems)].slice(0, 30).join('\n'));
+
+// ── link previews for shared road trips: the edge function looks place names up here ──
+const tripData = Object.fromEntries(LOCATIONS.map(l => [l.id, [l.name, l.city, l.region]]));
+Object.assign(tripData, Object.fromEntries(Object.entries(REPEATS_FOR_LINKS).map(([from, to]) => [from, tripData[to]])));
+fs.mkdirSync(path.join(__dirname, 'netlify/edge-functions/trip-preview'), {recursive:true});
+fs.writeFileSync(path.join(__dirname, 'netlify/edge-functions/trip-preview/trip-data.js'), `// Written by build.cjs. Place number: [name, city, region]\nexport const SITE = ${JSON.stringify({site:'uk', brand:'Ghost Planner', origin:SITE})};\nexport const VENUES = ${JSON.stringify(tripData)};\n`);
+
+// ── accounts: every place on the site must already exist in the database, or saving it would fail ──
+// New places need an additive migration adding (site 'uk', venue_id) to public.gp_venues before they go live.
+if(ACCOUNTS) (async () => {
+  try {
+    const reply = await fetch(`${SB_URL}/rest/v1/gp_venues?select=venue_id&site=eq.uk&limit=5000`, {headers:{apikey:SB_KEY}, signal:AbortSignal.timeout(15000)});
+    if(!reply.ok) throw new Error('HTTP ' + reply.status);
+    const known = new Set((await reply.json()).map(r => r.venue_id));
+    const missing = LOCATIONS.filter(l => !known.has(l.id));
+    if(missing.length) throw Object.assign(new Error(`Not published: ${missing.length} places are not in the accounts database yet (${missing.slice(0, 10).map(l => l.id + ' ' + l.name).join(', ')}). Add them to public.gp_venues with a migration first.`), {fatal:true});
+    const retired = [...known].filter(id => !LOCATIONS.some(l => l.id === id) && !REPEATS_FOR_LINKS[id]);
+    if(retired.length) console.log(`Note: ${retired.length} venue numbers in the database are no longer on the site (${retired.slice(0, 10).join(', ')}). Keep them; saved lists may still point at them.`);
+    console.log(`Accounts: all ${LOCATIONS.length} places are in the database.`);
+  } catch(e){
+    if(e.fatal){ console.error(e.message); process.exitCode = 1; }
+    else console.warn('Accounts: could not check the venue list against the database (' + e.message + '). Building anyway.');
+  }
+})();
