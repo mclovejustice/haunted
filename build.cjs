@@ -100,7 +100,7 @@ const cities = [...byCity].filter(([, list]) => list.length >= 5).map(([c]) => c
 const byScare = list => [...list].sort((a, b) => b.scare - a.scare || b.rating - a.rating || a.name.localeCompare(b.name));
 const inCity = l => byCity.get(l.city).length >= 5;
 const poster = l => `/images/posters/${l.id}.webp`;
-// the real photo leads, with the poster small in the corner
+// the real photo leads; the poster is only shown (by pages.css) when there is no photo or it fails to load
 const shot = l => l.img ? `<span class="shot"><img src="${e(encodeURI(l.img))}" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="${e(l.name)}" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="${poster(l)}" width="600" height="400" loading="lazy" alt=""></span>` : `<span class="shot one"><img class="small" src="${poster(l)}" width="600" height="400" loading="lazy" alt="${e(l.name)}, drawn as a poster"></span>`;
 const card = l => `<a class="p-card" href="${placePath(l)}">${shot(l)}<b>${e(l.name)}</b><span>${e(l.city)}</span><i>${e(short(l.desc, 110))}</i></a>`;
 function miles(a, b){

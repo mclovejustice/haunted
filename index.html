@@ -1113,7 +1113,7 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 @media(max-width:768px){.bl-item,.bl-item.want-item,.bl-item.visited-item{flex-direction:row;align-items:flex-start;gap:12px}.bl-actions{width:auto;margin-left:40px}}
 @media(max-width:600px){
   .modal-pics{display:block;height:auto}.modal-pics .photo{aspect-ratio:3/2;height:auto;display:block}.modal-pics:not(.no-photo)>.art{display:none}
-  .modal-pics:not(.no-photo)~.modal-body .small-poster{display:block;flex:0 0 34%;border:6px solid var(--paper);outline:1px solid var(--navy)}
+  /* no small poster beside the title on phones: the photo is enough */
 }
 @media(max-width:600px){
   .cover-art{height:auto;aspect-ratio:690/815;max-height:none;background-image:url(/images/home/hero-phone.webp)}
@@ -1131,6 +1131,8 @@ aside,.filter-drawer-panel,.loc-list{background:var(--cream)}
 .foot-browse a{margin-right:20px}
 .shot{position:relative;display:block}.shot img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.shot .small{position:absolute;right:8px;bottom:8px;width:33%;box-shadow:0 0 0 3px var(--cream)}.shot.one .small{position:static;width:100%;box-shadow:none}
 .pop .shot{margin-bottom:6px}
+/* the real photo stands alone; the poster only shows when there is no photo or it fails to load */
+.shot:not(.one) .small{display:none}
 .home-btn{display:none}
 @media(max-width:768px){.home-btn{display:grid;place-items:center;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:54px;height:54px;z-index:520;background:var(--gold);color:var(--navy);border:0;border-radius:50%;box-shadow:0 0 0 2px var(--navy),0 5px 12px rgba(0,0,0,.35);cursor:pointer}.site-foot{padding-bottom:96px}.modal-body{padding-bottom:96px}.scroll-top,#scrollTopBtn{left:84px}}
 </style>
