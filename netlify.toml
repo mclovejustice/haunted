@@ -7,3 +7,30 @@
   for = "/images/locations/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Shared road trips get their own title and poster in link previews
+[[edge_functions]]
+  path = "/route-planner/"
+  function = "trip-preview"
+
+# Build and database files are not part of the website
+[[redirects]]
+  from = "/ops/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# The sign-in library and card fonts never change at the same address
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/gp-config.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

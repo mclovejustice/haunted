@@ -17,6 +17,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css">
+<script src="/gp-config.js"></script>
+<script src="/gp-store.js"></script>
+<link rel="stylesheet" href="/gp-account.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Place","name":"Ballyboley Forest","description":"A plantation forest in County Antrim with a reputation for ancient druidic practices and ritual sacrifice. Distinctive formations of stones and trenches run through the woodland. Visitors report hooded figures that elude direct gaze, a persistent sense of being followed, and an oppressive atmosphere that intensifies deeper into the forest.","url":"https://ghostplanner.app/locations/ballyboley-forest-ballyclare/","image":"https://ghostplanner.app/images/posters/73.webp","address":{"@type":"PostalAddress","addressLocality":"Ballyclare","addressRegion":"Northern Ireland","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":54.783,"longitude":-5.965}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ghostplanner.app/"},{"@type":"ListItem","position":2,"name":"Haunted places","item":"https://ghostplanner.app/locations/"},{"@type":"ListItem","position":3,"name":"Northern Ireland","item":"https://ghostplanner.app/locations/region/northern-ireland/"},{"@type":"ListItem","position":4,"name":"Ballyboley Forest","item":"https://ghostplanner.app/locations/ballyboley-forest-ballyclare/"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
@@ -26,6 +30,7 @@
 <header class="site-head">
   <a class="site-logo" href="/">GhostPlanner</a>
   <nav class="site-nav" aria-label="Main"><a class="nav-link active" href="/locations/">Directory</a><a class="nav-link" href="/haunted-places-map/">Map</a><a class="nav-link opt" href="/route-planner/">Route planner</a><a class="nav-link opt" href="/equipment/">Equipment</a><a class="nav-link" href="/articles/">Articles</a><a class="nav-link opt" href="/#journal">My journal</a></nav>
+  <span class="gp-acct-slot"></span>
 </header>
 <main class="page">
 <p class="crumbs"><a href="/">Home</a> / <a href="/locations/">Haunted places</a> / <a href="/locations/region/northern-ireland/">Northern Ireland</a> / Ballyboley Forest</p>
@@ -57,9 +62,11 @@
 </dl>
 <p class="links"><a href="https://maps.google.com/?q=Ballyboley+Forest+Antrim+Northern+Ireland" rel="noopener">Directions on Google Maps</a><br><a href="https://www.hauntedhappenings.co.uk/?s=Ballyboley%20Forest" rel="noopener">Ghost hunts with Haunted Happenings</a><br><a href="https://www.hauntedrooms.co.uk/ghost-hunts?search=Ballyboley%20Forest" rel="noopener">Ghost hunts with Haunted Rooms</a></p>
 <a class="btn" rel="nofollow" href="/?plan=73">Add to my route</a>
-<a class="btn btn-navy" rel="nofollow" href="/?location=73&amp;story=1">Been there? Tell us</a>
+<a class="btn btn-navy" href="#experiences">Been there? Leave a ghost review</a>
+<div class="gp-place-tools" data-venue="73"></div>
 </aside>
 </div>
+<section class="gp-exp" id="experiences" data-venue="73" data-name="Ballyboley Forest"></section>
 <h2>Haunted places nearby</h2>
 <div class="poster-grid"><a class="p-card" href="/locations/ballygally-castle/"><span class="shot"><img src="/images/locations/Ballygally%20Castle.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Ballygally Castle" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/27.webp" width="600" height="400" loading="lazy" alt=""></span><b>Ballygally Castle</b><span>Ballygally</span><i>About 11 miles away</i></a>
 <a class="p-card" href="/locations/belvoir-park-hospital-belfast/"><span class="shot"><img src="/images/locations/Belvoir%20Park%20Hospital.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Belvoir Park Hospital" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/57.webp" width="600" height="400" loading="lazy" alt=""></span><b>Belvoir Park Hospital</b><span>Belfast</span><i>About 16 miles away</i></a>
@@ -68,11 +75,13 @@
 <a class="p-card" href="/locations/st-columbs-cathedral-derry/"><span class="shot"><img src="/images/locations/St%20Columb&#39;s%20Cathedral.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="St Columb&#39;s Cathedral" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/65.webp" width="600" height="400" loading="lazy" alt=""></span><b>St Columb&#39;s Cathedral</b><span>Derry</span><i>About 56 miles away</i></a>
 <a class="p-card" href="/locations/londonderry-workhouse/"><span class="shot"><img src="/images/locations/Londonderry%20Workhouse.jpeg" width="600" height="400" loading="lazy" referrerpolicy="no-referrer" alt="Londonderry Workhouse" onerror="this.parentNode.classList.add('one');this.remove()"><img class="small" src="/images/posters/222.webp" width="600" height="400" loading="lazy" alt=""></span><b>Londonderry Workhouse</b><span>Derry</span><i>About 56 miles away</i></a></div>
 </main>
+<script>window.GP_VENUES={"73":{"id":73,"name":"Ballyboley Forest","city":"Ballyclare","region":"Northern Ireland","lat":54.783,"lng":-5.965,"type":"Woodland","scare":4}};</script>
 <script src="/share.js"></script>
 <a class="home-btn" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.500 12 4l9 7.500M5.500 9.800V20h13V9.800M10 20v-5.500h4V20"/></svg></a>
 <footer class="site-foot">
   <p><a href="/locations/">All 509 places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
+<script src="/gp-account.js" defer></script>
 </body>
 </html>

@@ -17,6 +17,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css">
+<script src="/gp-config.js"></script>
+<script src="/gp-store.js"></script>
+<link rel="stylesheet" href="/gp-account.css">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q3GDTXMWE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8Q3GDTXMWE');</script>
 </head>
@@ -24,6 +28,7 @@
 <header class="site-head">
   <a class="site-logo" href="/">GhostPlanner</a>
   <nav class="site-nav" aria-label="Main"><a class="nav-link" href="/locations/">Directory</a><a class="nav-link" href="/haunted-places-map/">Map</a><a class="nav-link opt" href="/route-planner/">Route planner</a><a class="nav-link opt" href="/equipment/">Equipment</a><a class="nav-link active" href="/articles/">Articles</a><a class="nav-link opt" href="/#journal">My journal</a></nav>
+  <span class="gp-acct-slot"></span>
 </header>
 <div class="articles-hero"><h1 class="articles-hero-title">Ghost hunting guides</h1><p class="articles-hero-sub">30 guides to Britain's haunted places, how to investigate them, and what you need to plan a ghost hunt.</p></div>
 <div class="filter-bar"><div class="filter-bar-inner"><button class="ftab active" data-cat="all">All articles</button><button class="ftab" data-cat="listicle">Best of lists</button><button class="ftab" data-cat="transactional">Plan a visit</button><button class="ftab" data-cat="beginner">Beginners</button><button class="ftab" data-cat="geo">By region</button><button class="ftab" data-cat="seasonal">Seasonal</button><button class="ftab" data-cat="history">History and cases</button><button class="ftab" data-cat="niche">Ghost hunting</button><button class="ftab" data-cat="topical">Deep dives</button></div></div>
@@ -71,5 +76,6 @@ document.querySelectorAll('.ftab').forEach(tab => tab.onclick = () => {
   <p><a href="/locations/">All 509 places</a><a href="/haunted-places-map/">Map</a><a href="/route-planner/">Route planner</a><a href="/articles/">Articles</a><a href="/equipment/">Equipment guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/credits.html">Artwork credits</a></p>
   <p>For research and entertainment. Always respect private property. Some places need a waiver.</p>
 </footer>
+<script src="/gp-account.js" defer></script>
 </body>
 </html>
