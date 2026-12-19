@@ -1,0 +1,31 @@
+name: Ghost Planner database availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify the read-only database probe
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$URL" =~ ^https://[a-z0-9]+\.supabase\.co/?$ || "$KEY" != sb_publishable_* ]]; then
+            echo "::error::Set the Supabase project URL and a publishable key."
+            exit 1
+          fi
+          result=$(curl --silent --show-error --fail --connect-timeout 8 --max-time 25 \
+            --retry 2 --retry-delay 4 --header "apikey: $KEY" \
+            --header 'Cache-Control: no-cache' \
+            "${URL%/}/rest/v1/rpc/ghostplanner_health")
+          if [[ "$result" != 1 ]]; then
+            echo "::error::Unexpected database response."
+            exit 1
+          fi
+          echo "Ghost Planner database responded correctly."
