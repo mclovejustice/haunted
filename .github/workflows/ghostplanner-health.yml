@@ -1,9 +1,14 @@
 name: Ghost Planner database availability
+# One schedule for the shared UK + US backend. Do not copy this workflow into the US repository.
 on:
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
-permissions: {}
+permissions:
+  actions: write # only to keep this schedule switched on (GitHub pauses schedules after 60 quiet days)
+concurrency:
+  group: ghostplanner-health
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -29,3 +34,24 @@ jobs:
             exit 1
           fi
           echo "Ghost Planner database responded correctly."
+
+      # Missed-run alert: a free healthchecks.io check expecting a ping every 6 hours emails you when pings
+      # stop (GitHub paused the schedule, Actions is down) or when this job reports a failure.
+      - name: Tell the missed-run monitor it worked
+        if: success()
+        env:
+          PING: ${{ secrets.HEALTHCHECK_PING_URL }}
+        run: |
+          if [ -n "$PING" ]; then curl -fsS -m 10 --retry 3 "$PING" > /dev/null; else echo "::notice::HEALTHCHECK_PING_URL is not set, so missed runs are not monitored."; fi
+      - name: Tell the missed-run monitor it failed
+        if: failure()
+        env:
+          PING: ${{ secrets.HEALTHCHECK_PING_URL }}
+        run: |
+          if [ -n "$PING" ]; then curl -fsS -m 10 --retry 3 "$PING/fail" > /dev/null || true; fi
+
+      - name: Keep the schedule switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable ghostplanner-health.yml --repo "$GITHUB_REPOSITORY" || echo "::warning::Could not refresh the schedule."
