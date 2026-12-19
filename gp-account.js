@@ -174,7 +174,7 @@
       out.textContent = `We sent a sign-in link to ${email}. Open it in this browser within an hour. Check spam if it is not there in a few minutes.`;
     } catch(e){
       out.className = 'gp-note bad';
-      out.textContent = e.status === 429 || /rate|seconds/i.test(e.message || '') ? 'Too many sign-in emails just now. Wait a minute, then try again, or continue with Google.' : (isNetwork(e) ? 'You seem to be offline. Try again when you are connected.' : (e.message || 'That did not work. Please try again.'));
+      out.textContent = (e.code === 'email_address_not_authorized' || /not authorized/i.test(e.message || '')) ? 'Email sign-in is not switched on for this address yet. Please use "Continue with Google" for now.' : e.status === 429 || /rate|seconds/i.test(e.message || '') ? 'Too many sign-in emails just now. Wait a minute, then try again, or continue with Google.' : (isNetwork(e) ? 'You seem to be offline. Try again when you are connected.' : (e.message || 'That did not work. Please try again.'));
     } finally { setTimeout(() => btn.disabled = false, 3000); }
   }
   async function signOut(){
