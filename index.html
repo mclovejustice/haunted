@@ -38,11 +38,6 @@
     "@type": "Organization",
     "name": "Ghost Planner",
     "url": "https://ghostplanner.app/"
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://ghostplanner.app/?search={search_term_string}",
-    "query-input": "required name=search_term_string"
   }
 }
 </script>
@@ -11011,6 +11006,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   routeStops = withoutRepeats(JSON.parse(GP_STORE.get('veil_route')||'[]'));
   // Links into the app: /?location=5, /?search=york, /#map, /#location-5
   const params = new URLSearchParams(location.search), hash = location.hash;
+  // Internal app actions use fragments. Keep older bookmarks and shared query links working.
+  const action = new URLSearchParams(location.hash.slice(1));
+  for (const key of ['plan', 'route']) {
+    if (action.has(key) && !params.has(key)) params.set(key, action.get(key));
+  }
   if(params.has('search')){ document.getElementById('searchInput').value = params.get('search'); showDirectory(); }
   const id = Number(params.get('location') || (hash.match(/^#location-(\d+)$/) || [])[1]);
   if(id) openLocation(REPEATS[id] || id);
