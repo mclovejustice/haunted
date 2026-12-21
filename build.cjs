@@ -194,7 +194,7 @@ ${A_TYPE[l.type] ? `<dt>Type</dt><dd><a href="${typeUrl(l.type)}">${A_TYPE[l.typ
 <dt>Scare level</dt><dd>${l.scare} of 5 (${SCARE[l.scare]})</dd>
 </dl>
 ${home || gone ? '' : `<p class="links">${[l.bookingUrl && `<a href="${e(l.bookingUrl)}" rel="noopener">Official website</a>`, l.mapsUrl && `<a href="${e(l.mapsUrl)}" rel="noopener">Directions on Google Maps</a>`, `<a href="https://www.hauntedhappenings.co.uk/?s=${q}" rel="noopener">Ghost hunts with Haunted Happenings</a>`, `<a href="https://www.hauntedrooms.co.uk/ghost-hunts?search=${q}" rel="noopener">Ghost hunts with Haunted Rooms</a>`].filter(Boolean).join('<br>')}</p>
-<a class="btn" rel="nofollow" href="/?plan=${l.id}">Add to my route</a>`}
+<a class="btn" href="/#plan=${l.id}">Add to my route</a>`}
 ${home ? '' : `<a class="btn btn-navy" href="#experiences">Been there? Leave a ghost review</a>`}
 <div class="gp-place-tools" data-venue="${l.id}"></div>
 </aside>
@@ -331,7 +331,7 @@ if(/^[\\d-]+$/.test(stops || '')) location.replace('/?route=' + stops + (t ? '&t
 <h2>How it works</h2>
 <ol class="steps"><li>Press "Add to route" on any place. You can have up to 10.</li><li>Put them in the order you want. You will see the road miles and driving time between each stop.</li><li>Press "Share route" to copy a link or make a poster card. Your friends see the same stops and can change their own copy. Your notes and dates are never shared.</li><li>Sign in to keep your road trips in your account and open them on any device.</li><li>Open it in Google Maps when you are ready to go, or print it.</li></ol>
 <h2>Try one of these</h2>
-${TRIPS.map(([name, text, ids], i) => `<section class="trip"><h3>${e(name)}</h3><p>${e(text)}</p><ul class="stops">${tripStops[i].map(l => `<li>${shot(l)}<a href="${placePath(l)}">${e(l.name)}</a></li>`).join('')}</ul><a class="btn" rel="nofollow" href="/?route=${ids.join('-')}">Open this route</a></section>`).join('\n')}</main>`);
+${TRIPS.map(([name, text, ids], i) => `<section class="trip"><h3>${e(name)}</h3><p>${e(text)}</p><ul class="stops">${tripStops[i].map(l => `<li>${shot(l)}<a href="${placePath(l)}">${e(l.name)}</a></li>`).join('')}</ul><a class="btn" href="/#route=${ids.join('-')}">Open this route</a></section>`).join('\n')}</main>`);
 
 // ── contact, privacy, credits, 404 ──
 const simple = (o, h1, sub, body) => page(o, `<main class="page"><h1>${h1}</h1><p class="place-sub">${sub}</p>${body}</main>`);
