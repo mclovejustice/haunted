@@ -5,10 +5,10 @@ const ARTICLES = [
     cat: 'listicle',
     icon: '🏰',
     readTime: '12 min',
-    title: 'The 20 Most Haunted Places in the UK You Can Actually Visit',
-    desc: 'From Chillingham Castle to the Edinburgh Vaults — the definitive guide to Britain\'s most active paranormal hotspots, with booking info and what to expect.',
-    seoTitle: 'The 20 Most Haunted Places in the UK You Can Visit | Ghost Planner',
-    seoDesc: 'The definitive list of the most haunted places in the UK you can actually visit — castles, prisons, pubs and more, with booking info, scare ratings and investigator tips.',
+    title: 'The 19 Most Haunted Places in the UK You Can Actually Visit',
+    desc: 'From Chillingham Castle to the Edinburgh Vaults: 19 haunted places in the UK you can visit, with booking info and what to expect.',
+    seoTitle: 'The 19 Most Haunted Places in the UK You Can Visit | Ghost Planner',
+    seoDesc: 'Nineteen haunted places in the UK you can actually visit, from castles and prisons to pubs, with booking info and what to expect.',
     related: ['most-haunted-scotland','most-haunted-castles','ghost-hunting-events'],
     body: `
 <p>Britain has more documented haunted locations per square mile than almost anywhere else on earth. Centuries of conquest, plague, execution and conflict have left an extraordinary paranormal legacy across every county. But not all haunted places are accessible — many are on private land, or so ruinous they're unsafe. This guide focuses exclusively on places you can actually get through the door.</p>
@@ -67,16 +67,13 @@ const ARTICLES = [
 <h2>16. Highgate Cemetery, London</h2>
 <p>The Highgate Vampire panic of 1970 — in which dozens of witnesses reported a red-eyed entity — was covered by national newspapers. Reports of the same figure have never stopped. The neglected west section is among the most atmospherically intense locations in London. West cemetery guided tours from £12.</p>
 
-<h2>17. Leap Castle, Ireland</h2>
-<p>A dungeon was discovered during renovations containing three cartloads of human remains. The Elemental — a creature described as the size of a sheep with a decomposing human face — has been reported by owners and guests since the 1800s. One of Ireland's most active paranormal sites.</p>
-
-<h2>18. Woodchester Mansion, Gloucestershire</h2>
+<h2>17. Woodchester Mansion, Gloucestershire</h2>
 <p>An unfinished Victorian Gothic mansion abandoned mid-construction in 1873, with tools still in place. The cellar produces consistent apparition reports, equipment failure, and strong physical reactions. Ghost hunts from £35pp.</p>
 
-<h2>19. Warwick Castle</h2>
+<h2>18. Warwick Castle</h2>
 <p>Sir Fulke Greville's murder in the Ghost Tower is historically documented. His apparition has been independently reported by staff working alone in the tower, predating the castle's current entertainment format. From £25pp.</p>
 
-<h2>20. Culloden Battlefield, Inverness</h2>
+<h2>19. Culloden Battlefield, Inverness</h2>
 <p>The site of the last battle on British soil (1746). The sound of battle, pipes, and individual voices crying out are reported more frequently than visual apparitions. Dogs independently refuse to cross certain areas of the moor. NTS grounds free to visit.</p>
 
 <div class="art-verdict">
@@ -147,10 +144,10 @@ const ARTICLES = [
     cat: 'listicle',
     icon: '🍺',
     readTime: '9 min',
-    title: 'Most Haunted Pubs in England — The Ghost Drinker\'s Guide',
+    title: 'Haunted Pubs in England and Wales — The Ghost Drinker\'s Guide',
     desc: 'Britain\'s pub culture and its ghost stories are inseparable. From York\'s Shambles to Belgravia\'s Grenadier — the pubs where something is always lurking last orders.',
-    seoTitle: 'Most Haunted Pubs in England — The Ghost Drinker\'s Guide | Ghost Planner',
-    seoDesc: 'The most haunted pubs in England — Ye Olde Trip to Jerusalem, The Grenadier, The Golden Fleece, The Skirrid Mountain Inn and more. Histories, ghost stories and visiting info.',
+    seoTitle: 'Haunted Pubs in England and Wales — Ghost Drinker\'s Guide | Ghost Planner',
+    seoDesc: 'Haunted pubs in England and Wales, from Ye Olde Trip to Jerusalem to the Skirrid Mountain Inn: the stories, and what a drink, a room or a ghost hunt gets you.',
     related: ['most-haunted-places-uk','free-haunted-places','overnight-stays'],
     body: `
 <p>Britain's pubs have always been places where stories are told and truth gets blurred. But some pubs have ghost stories that predate any commercial interest in the supernatural — accounts documented centuries before ghost tourism existed, from landlords with nothing to gain by fabrication. These are the real ones.</p>
@@ -170,8 +167,8 @@ const ARTICLES = [
 <h2>The Grenadier, London — Cedric's September Haunting</h2>
 <p>Hidden in a Belgravia mews that most Londoners never find, the Grenadier was once the officers' mess of Wellington's regiment. Every September — the month Cedric the young soldier was flogged to death for cheating at cards in the cellar — the pub becomes measurably more active. Beer glasses move across the bar, taps turn themselves on, and successive landlords have maintained the tradition of hanging foreign banknotes from the cellar beams as payment to appease him.</p>
 
-<h2>The Skirrid Mountain Inn, Wales — Britain's Oldest Pub Haunting</h2>
-<p>Licensed since 1110, the Skirrid Mountain Inn served as a courthouse for over 180 executions, with condemned men hanged from the staircase beam. The rope marks are still visible. John Crowther — hanged for sheep stealing — is the most frequently reported ghost, seen at the bar and in the upstairs rooms. The staircase produces documented cold spots and the sensation of a noose tightening around the neck.</p>
+<h2>The Skirrid Mountain Inn, Wales</h2>
+<p>The Skirrid is in Llanfihangel Crucorney, Monmouthshire, which is why this guide now covers England and Wales. Visit Monmouthshire describes it as reputed to be one of the oldest pubs in Wales. The hanging stories told about it are local tradition. It has three letting bedrooms, its restaurant is open to non-residents and it runs separate ghost hunts, so a drink, a room and a ghost hunt are three different bookings (<a href="https://www.visitmonmouthshire.com/accommodation/skirrid-mountain-inn-p1501331" rel="noopener">Visit Monmouthshire</a>, checked 22 December 2026).</p>
 
 <h2>Ye Olde Trip to Jerusalem, Nottingham — The World's Oldest Inn?</h2>
 <p>Claimed to have been serving ale since 1189, carved directly into the sandstone cliff beneath Nottingham Castle. The cellar caves produce strong reports of a female presence, and a ship model in a glass case on the upper floor has allegedly cursed three owners who tried to clean it — each died shortly after. Staff have agreed never to dust it again.</p>
@@ -195,7 +192,7 @@ const ARTICLES = [
 
 <div class="art-verdict">
   <div class="art-verdict-label">Ghost Planner verdict</div>
-  <p>The Golden Fleece and the Skirrid Mountain Inn offer the strongest combination of documented history, consistent modern reports, and overnight accommodation. For London, the Grenadier in September is one of the most reliably active locations in the capital. All are accessible without special booking for a standard drink and experience.</p>
+  <p>Most of these pubs welcome you for a drink without any special booking. If you want to stay the night, rooms and ghost hunts are booked separately, so check what each pub actually offers before you go.</p>
 </div>
     `
   },
@@ -707,6 +704,8 @@ const ARTICLES = [
   <div class="art-verdict-label">The bottom line</div>
   <p>Get permission in writing, from the person who can actually give it, for the specific date and the specific rooms. If you're relying on a point of law rather than a yes from the owner, check it with a solicitor in that part of the UK first. Official sources on this page last checked 22 December 2026.</p>
 </div>
+
+<p class="art-disclaimer"><em>Disclaimer: this page is general information, not legal advice. Laws, access rules and venue policies change, and they differ between England and Wales, Scotland and Northern Ireland. Check the official sources and the site itself before you go, and get advice from a qualified solicitor if you need it for your situation. Ghost Planner can't accept responsibility for how you use this information.</em></p>
     `
   },
   {
@@ -1198,9 +1197,9 @@ const ARTICLES = [
     icon: '🎟️',
     readTime: '8 min',
     title: 'Free Haunted Places in the UK You Can Visit Without Booking',
-    desc: 'Ghost hunting doesn\'t need to cost £60pp. Greyfriars Kirkyard, Culloden, Epping Forest, Highgate Cemetery east — the best free haunted locations in Britain.',
+    desc: 'Ghost hunting doesn\'t need to cost a thing. Greyfriars Kirkyard, Culloden, Epping Forest and more free haunted places in Britain, plus one worth paying for.',
     seoTitle: 'Free Haunted Places UK — No Booking Required | Ghost Planner',
-    seoDesc: 'Free haunted places in the UK you can visit without booking — Greyfriars Kirkyard, Culloden Battlefield, Epping Forest, Highgate Cemetery. Ghost hunting on a budget.',
+    seoDesc: 'Free haunted places in the UK you can visit without booking, including Greyfriars Kirkyard, Culloden Battlefield and Epping Forest. Ghost hunting on a budget.',
     related: ['ghost-hunting-beginners','haunted-near-me','most-haunted-places-uk'],
     body: `
 <p>The best ghost hunting experiences don't necessarily come with a ticket price. Some of Britain's most documented and most consistently active paranormal locations are free to visit — open to anyone with a torch and an interest. Here's the definitive guide to free haunted places across the UK, with travel information and what investigators report at each.</p>
@@ -1213,9 +1212,8 @@ const ARTICLES = [
 <p>The battlefield grounds are free. The NTS visitor centre costs from £13pp. The paranormal phenomena — sounds of battle, moaning on the moor, animals refusing to cross certain areas — are concentrated on the open moor, not in the visitor centre. A free visit at dawn or dusk is the most atmospheric option.</p>
 <p><strong>Getting there:</strong> 5 miles east of Inverness, bus from city centre or walk via Millburn Road.</p>
 
-<h2>Highgate Cemetery East, London — £8pp</h2>
-<p>The east section of Highgate Cemetery is accessible daily without booking at £8pp — substantially cheaper than the guided west section (£12pp). The east contains Karl Marx's tomb and a remarkable concentration of Victorian funerary art. The Highgate Vampire reports, while centred on the west, produce independent visitor accounts from the east section too.</p>
-<p><strong>Getting there:</strong> Northern Line to Archway, 10-minute walk.</p>
+<h2>Not free: Highgate Cemetery, London</h2>
+<p>Highgate Cemetery charges for entry, so it doesn't belong on a free list, but it's worth knowing about. It's open daily, 10am to 4pm from November to February (last entry 3.30pm) and 10am to 5pm from March to October (last entry 4.30pm). It's closed on Christmas Day and Boxing Day, and access may be restricted during funerals and bad weather. Individual visitors don't need to book, though the cemetery recommends a guided tour (<a href="https://highgatecemetery.org/visit" rel="noopener">Highgate Cemetery: visit</a>, checked 22 December 2026). Check current prices on its website.</p>
 
 <h2>Epping Forest, Essex — Free</h2>
 <p>Ancient woodland at the end of the Central Line. Dick Turpin's ghost on horseback, unexplained lights in the deep forest, and the general atmosphere of ancient woodland at dusk — Epping Forest has been producing reports for centuries. Free, publicly accessible, and can be combined with a London day trip.</p>
@@ -1307,6 +1305,8 @@ const ARTICLES = [
   <div class="art-verdict-label">Ghost Planner recommendation</div>
   <p>For a first solo outing, visit a staffed site during its opening hours, or book a hosted event that has told you in writing that it accepts single bookings. Either way, someone knows you're there and someone has the keys.</p>
 </div>
+
+<p class="art-disclaimer"><em>Disclaimer: this page is general information, not legal advice. Laws, access rules and venue policies change, and they differ between England and Wales, Scotland and Northern Ireland. Check the official sources and the site itself before you go, and get advice from a qualified solicitor if you need it for your situation. Ghost Planner can't accept responsibility for how you use this information.</em></p>
     `
   },
   {
@@ -1672,63 +1672,67 @@ const ARTICLES = [
     slug: 'haunted-bristol-southwest',
     cat: 'geo',
     icon: '⛵',
-    readTime: '9 min',
-    title: 'Haunted Places in Bristol and the South West — The Complete Guide',
-    desc: 'The Llandoger Trow, SS Great Britain, Woodchester Mansion, the Ancient Ram Inn — Bristol and the surrounding counties hide some of England\'s most underrated paranormal locations.',
-    seoTitle: 'Haunted Places Bristol & South West England — Guide | Ghost Planner',
-    seoDesc: 'The most haunted places in Bristol and the South West — Llandoger Trow, Woodchester Mansion, Ancient Ram Inn, SS Great Britain. History, scare ratings and visitor information.',
-    related: ['haunted-cornwall-devon','most-haunted-places-uk','ghost-hunting-events'],
+    readTime: '5 min',
+    title: 'A Haunted Bristol Pub Walk, Plus a Separate Day for the Ancient Ram Inn and Woodchester',
+    desc: 'An evening walk from the Llandoger Trow to the Hatchet Inn, with checked opening hours, and a separate car day for the Ancient Ram Inn and Woodchester Mansion.',
+    seoTitle: 'Haunted Bristol: Pub Walk and Ancient Ram Inn Day Trip | Ghost Planner',
+    seoDesc: 'A short haunted pub walk in Bristol, Llandoger Trow to the Hatchet Inn, plus a separate car day for the Ancient Ram Inn and Woodchester Mansion.',
+    related: ['haunted-cornwall-devon','most-haunted-pubs','overnight-stays'],
     body: `
-<p>Bristol and the surrounding counties of Gloucestershire, Somerset and Wiltshire constitute one of England's most paranormally underrated regions. While Cornwall and Devon get the headline attention, the Bristol hinterland contains the Ancient Ram Inn — arguably the most haunted building in England — alongside a remarkable concentration of haunted pubs, industrial heritage sites, and Victorian institutions with dark histories.</p>
+<p>If you've only got an evening in Bristol, leave the Ancient Ram Inn for another day. It's in Wotton-under-Edge, not Bristol. Start with the Llandoger Trow on King Street and finish at the Hatchet Inn on Frogmore Street. Google Maps puts the walk between them at about 11 minutes, or half a mile (checked 22 December 2026).</p>
 
-<h2>Bristol City — Haunted at Every Corner</h2>
-<p>Bristol's maritime history, its role in the slave trade, and its extraordinary concentration of medieval and Georgian architecture have produced a dense paranormal landscape in the city centre. Many of the most documented haunted sites are pubs that have operated continuously for centuries — buildings where the fabric hasn't changed even as the clientele has.</p>
+<h2>The evening walk: two old pubs, one short stroll</h2>
 
-<h3>The Llandoger Trow — Bristol's Most Haunted Pub</h3>
-<p>A 17th-century timber-framed pub on King Street that served as the model for the Admiral Benbow in Treasure Island, and allegedly the meeting place between Daniel Defoe and Alexander Selkirk — the castaway whose story became Robinson Crusoe. Its paranormal history matches its literary significance: a small boy apparition on the staircase, a female figure in the upper rooms, and a persistent cold spot in the oldest part of the bar that has been independently measured on multiple occasions. Still a working pub. Free to visit.</p>
+<h3>Start: the Llandoger Trow, King Street</h3>
+<p>The interesting question here is how much of the story you can trace back to the building itself. Quite a lot, as it happens. Historic England lists it Grade II* and describes it as a row of three houses of about 1665, now one pub, built with a timber box frame. The listing also says the houses were once part of a range of five, and two were lost in the last war (<a href="https://historicengland.org.uk/listing/the-list/list-entry/1202324" rel="noopener">Historic England list entry 1202324</a>). So the three gables you see are the survivors. The Treasure Island and Robinson Crusoe connections, and the ghost stories, are tradition rather than record, so enjoy them as that.</p>
+<p>Opening hours on the pub's own website: Monday and Tuesday 2pm to midnight, Wednesday and Thursday noon to midnight, Friday and Saturday noon to 12.30am, Sunday noon to midnight (<a href="https://www.llandogertrow.co.uk/" rel="noopener">llandogertrow.co.uk</a>, checked 22 December 2026). The website doesn't cover access or children, so ring ahead if either matters.</p>
 
-<h3>The Hatchet Inn</h3>
-<p>Claimed to be Bristol's oldest pub, established 1606. The door is studded with human skin — a leather tanning by-product from a nearby tannery, according to the official account, though the practice was also associated with executed criminals in the period. A figure in period clothing appears in the lower bar area. The building's unbroken 400-year operating history gives it one of the strongest historical accumulations of any Bristol location. Free to visit.</p>
+<h3>The walk</h3>
+<p>From King Street, head north-west through the Old City towards Baldwin Street and on to Frogmore Street. Google Maps suggests two routes of about the same length, either along Baldwin Street or via Baldwin Street and Denmark Street. It's a city-centre walk on pavements, but check the route on a map if you need it to be step-free.</p>
 
-<h3>SS Great Britain — Brunel's Ghost Ship</h3>
-<p>Isambard Kingdom Brunel's revolutionary iron steamship, launched in 1843 and now a museum in Bristol's Great Western Dockyard. The ship spent decades beached in the Falkland Islands before being rescued in 1970. The crew quarters and cargo holds produce consistent reports from museum staff working alone — footsteps, movement, and a sense of occupancy in sealed areas of the ship. From £17pp.</p>
+<h3>Finish: the Hatchet Inn, Frogmore Street</h3>
+<p>The Hatchet calls itself "the oldest pub in Bristol, circa 1606". Its website lists opening hours of 11am to midnight Sunday to Thursday and 11am to 1am on Friday and Saturday. It's over-18s only, except for the Sunday carvery until 6pm (<a href="https://www.jwbpubs.com/pubs/the-hatchet-inn" rel="noopener">JW Bassett Pubs: the Hatchet Inn</a>, checked 22 December 2026). The famous story about a door covered in human skin is exactly that, a story. Ask at the bar and you'll probably hear it.</p>
 
-<h3>Bristol Cathedral</h3>
-<p>Founded as an Augustinian abbey in 1140, the cathedral's crypt and north transept produce the strongest paranormal reports. A monk apparition is reported in the cloisters, and the sound of chanting has been recorded independently by visitors during quiet periods. Free admission, donations welcome.</p>
-
-<h2>Gloucestershire — Woodchester and the Ram Inn</h2>
-
-<h3>The Ancient Ram Inn, Wotton-under-Edge — England's Most Haunted House</h3>
-<p>Built in 1145 on a pagan burial ground at a ley line crossroads. Child skeletons with ritual daggers found beneath the floorboards. The Bishop's Room — where investigators have reported physical attacks, a succubus apparition, and a presence so hostile that experienced investigators have refused to re-enter alone — is considered by many to be the most dangerous room in England. John Humphries lived alone here for decades and documented extraordinary phenomena. Now managed by his daughter. Ghost hunts from £45pp.</p>
-
-<h3>Woodchester Mansion, Stroud</h3>
-<p>An unfinished Victorian Gothic mansion abandoned mid-construction in 1873 — tools still in place, rooms half-rendered, fireplaces installed but never lit. The building's incompleteness creates an atmosphere unlike any finished haunted venue. The cellar and main staircase produce consistent investigator reports. Apparitions are reported in the upper floors, and the building's isolation in a secluded valley adds significantly to the atmosphere. Ghost hunts from £35pp, open for daytime tours occasionally.</p>
-
-<h3>Littledean Jail, Forest of Dean</h3>
-<p>A Roman temple site beneath a Georgian courthouse and jail — one of the most historically layered locations in England. Roman coins, skeletons and artefacts were found during excavation. The building now operates as a privately run museum of crime, punishment and the paranormal, with a collection that matches the building's atmosphere. Ghost events available. From £8pp daytime.</p>
-
-<h2>Somerset — The Levels and Beyond</h2>
-
-<h3>Wookey Hole Caves</h3>
-<p>The cave system inhabited for 50,000 years and home to the Witch of Wookey legend. The innermost accessible chamber produces the strongest reports of a female presence. The extreme age of the site — Palaeolithic human remains have been found — gives it an atmospheric weight that purely historical sites can't match. From £18pp.</p>
-
-<h3>Taunton Castle — The Bloody Assizes</h3>
-<p>Now the Museum of Somerset, this Norman castle was the site of Judge Jeffreys' Bloody Assizes of 1685 — over 300 Monmouth rebels sentenced to death or transportation in a single week of trials. The Great Hall where the trials took place produces consistent paranormal reports from staff working alone after hours. Free admission.</p>
-
-<h3>HMP Shepton Mallet</h3>
-<p>Somerset's historic prison, operational from 1625 to 2013, with a WWII American military prison history layered over its Victorian civilian use. The execution chamber and WWII sections consistently produce the strongest investigator responses. Multiple ghost hunt operators. From £45pp.</p>
-
-<h2>A Bristol & South West Ghost Hunting Weekend</h2>
-<p>A weekend based in Bristol gives convenient access to: The Llandoger Trow and Hatchet Inn (city centre, free), SS Great Britain (20-minute walk from centre), Woodchester Mansion (45 minutes by car), the Ancient Ram Inn (55 minutes), and Wookey Hole Caves (60 minutes via Wells). This circuit covers some of England's strongest paranormal locations at a remarkably low overall cost.</p>
-
-<div class="art-callout">
-  <div class="art-callout-title">Bristol ghost hunting tip</div>
-  <p>Bristol's haunted pubs are particularly accessible — The Llandoger Trow and The Hatchet Inn both welcome visitors without any ghost-specific booking, and both have genuine centuries-old histories. Visiting in the early evening before the pubs get busy gives the most atmospheric experience.</p>
+<div class="art-location-card" onclick="window.location.href='/?location=302'">
+  <div class="art-location-card-name">The Hatchet Inn, Bristol</div>
+  <div class="art-location-card-meta">Bristol · Inn or pub</div>
+  <div class="art-location-card-link">View in directory</div>
 </div>
 
+<h2>A separate day by car: the Ancient Ram Inn and Woodchester Mansion</h2>
+<p>These two are out in Gloucestershire, and they don't fit into an evening. A loop from Bristol Temple Meads to the Ancient Ram Inn, on to the Woodchester Mansion car park and back came out at about 1 hour 43 minutes of driving and 63.5 miles on Google Maps (checked 22 December 2026). Traffic and roadworks will change that.</p>
+
+<h3>The Ancient Ram Inn, Wotton-under-Edge</h3>
+<p>A former inn, now visited through ghost hunts, afternoon hunts and open days run by its owner. Its own website lists adult ghost hunts as over-18s only, with separate junior ghost hunts for younger visitors (<a href="https://ancientraminn.co.uk" rel="noopener">ancientraminn.co.uk</a>). You can't just turn up, so book a date before you plan the day around it.</p>
+
+<div class="art-location-card" onclick="window.location.href='/?location=3'">
+  <div class="art-location-card-name">The Ancient Ram Inn</div>
+  <div class="art-location-card-meta">Wotton-under-Edge · House</div>
+  <div class="art-location-card-link">View in directory</div>
+</div>
+
+<h3>Woodchester Mansion, near Nympsfield</h3>
+<p>A Grade I listed Victorian Gothic house that was never finished, which is why you can see how it was built (<a href="https://www.woodchestermansion.org.uk/history/" rel="noopener">mansion history</a>). It's seasonal. At the time of writing the mansion's website says it is closed for the winter, with a New Year's Day opening and the next public open day on Friday 26 March 2027. From Good Friday it plans to open Fridays, Saturdays and Sundays until 31 October, 11am to 5pm (<a href="https://www.woodchestermansion.org.uk/" rel="noopener">woodchestermansion.org.uk</a>, checked 22 December 2026). Park at the National Trust car park, where an hourly minibus runs on the hour from 11am to 4pm. The mansion warns that the postcode can send your satnav to the wrong end of the valley. If you struggle with stairs, there's a video tour of the upper floors.</p>
+
+<div class="art-location-card" onclick="window.location.href='/?location=101'">
+  <div class="art-location-card-name">Woodchester Mansion</div>
+  <div class="art-location-card-meta">Nympsfield · House</div>
+  <div class="art-location-card-link">View in directory</div>
+</div>
+
+<h2>Which to choose</h2>
+<table class="art-table">
+  <tr><th>If you have</th><th>Do this</th></tr>
+  <tr><td>One evening in Bristol, no car</td><td>Llandoger Trow, then a short walk to the Hatchet</td></tr>
+  <tr><td>A day and a car</td><td>Book the Ancient Ram Inn first, then fit Woodchester around its open days</td></tr>
+  <tr><td>Children with you</td><td>Woodchester on an open day. The Hatchet is over-18s outside the Sunday carvery</td></tr>
+</table>
+
+<p>For more places nearby, see our <a href="/locations/city/bristol/">Bristol directory page</a> or plan your own route with the <a href="/route-planner/">route planner</a>.</p>
+
 <div class="art-verdict">
-  <div class="art-verdict-label">South West summary</div>
-  <p>The Ancient Ram Inn is the unmissable location in this region — the most haunted building in England by most investigators' assessment. For atmosphere without intensity, The Llandoger Trow and Woodchester Mansion offer genuinely extraordinary environments at very low cost. The South West circuit is one of the best value ghost hunting routes in England.</p>
+  <div class="art-verdict-label">The short version</div>
+  <p>Do the two Bristol pubs on foot in an evening. Save the Ancient Ram Inn and Woodchester for a separate day with a car, and check both are open before you set off.</p>
 </div>
     `
   }
