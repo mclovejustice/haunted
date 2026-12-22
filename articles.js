@@ -818,8 +818,8 @@ const ARTICLES = [
     body: `
 <p>Wales is one of the most underrated destinations in UK paranormal investigation. Its mediaeval castles are among the best preserved in Europe, its asylum history is extraordinary, and its landscape — from the Black Mountains to Snowdonia — carries a weight of mythology and documented strange events that other regions can't match. And crucially, the investigation scene here is much less saturated than England, meaning venues are more accessible and prices lower.</p>
 
-<h2>The Skirrid Mountain Inn — Britain's Oldest Documented Haunting</h2>
-<p>Licensed since 1110AD, the Skirrid Mountain Inn in Abergavenny served as a courthouse for over 180 executions — men hanged from the staircase beam over eight centuries. The rope marks are still visible on the wooden beam above the staircase. John Crowther, hanged for sheep stealing, is the most frequently reported apparition. The staircase itself produces a sensation described by multiple independent visitors as a tightening around the neck. Still a working pub and hotel. Rooms from £75 per night.</p>
+<h2>The Skirrid Mountain Inn, Llanfihangel Crucorney</h2>
+<p>Visit Monmouthshire describes the Skirrid as reputed to be one of the oldest pubs in Wales. The hanging stories told about it are local tradition. It has three letting bedrooms, its restaurant is open to non-residents and it runs separate ghost hunts, so a drink, a room and a ghost hunt are three different bookings (<a href="https://www.visitmonmouthshire.com/accommodation/skirrid-mountain-inn-p1501331" rel="noopener">Visit Monmouthshire</a>, checked 22 December 2026).</p>
 
 <h2>Margam Castle, Port Talbot — Wales's Most Haunted Investigation Venue</h2>
 <p>A Tudor Gothic mansion in the grounds of Margam Country Park, now operating almost exclusively as a ghost hunt venue after fire damage. The ghost of Robert Scott the gamekeeper is the most consistently reported entity — described in period clothing, seen in the main corridors by investigators from multiple different companies operating on separate nights. A child apparition on the staircase is independently reported by groups with no prior knowledge of each other's accounts. Ghost hunts from £45pp.</p>
@@ -849,7 +849,7 @@ const ARTICLES = [
 
 <div class="art-verdict">
   <div class="art-verdict-label">Where to start in Wales</div>
-  <p>The Skirrid Mountain Inn is accessible without booking a ghost event and has one of the strongest historically documented hauntings in Britain. Margam Castle offers the best organised investigation experience in Wales. Denbigh Asylum provides the most intense dedicated investigation environment.</p>
+  <p>The Skirrid Mountain Inn is a working pub and restaurant, so you can visit without booking a ghost event. Margam Castle offers the best organised investigation experience in Wales. Denbigh Asylum provides the most intense dedicated investigation environment.</p>
 </div>
     `
   },
@@ -961,51 +961,45 @@ const ARTICLES = [
     slug: 'most-violent-hauntings',
     cat: 'history',
     icon: '💀',
-    readTime: '10 min',
-    title: 'The UK\'s Most Violent Hauntings — Physical Attacks, Poltergeists and Unexplained Injuries',
-    desc: 'Some hauntings don\'t just unsettle — they leave marks. From the Black Monk\'s physical attacks to the Mackenzie Poltergeist\'s 500 victims, the cases where the evidence is physical.',
-    seoTitle: 'Most Violent Hauntings in the UK — Physical Attack Cases | Ghost Planner',
-    seoDesc: 'The UK\'s most violent hauntings — 30 East Drive, Greyfriars Mackenzie Poltergeist, Newsham Park Hospital, Ancient Ram Inn. Physical attacks, documented injuries and investigator accounts.',
+    readTime: '6 min',
+    title: 'The UK\'s "Violent" Hauntings — What\'s Claimed, Who Claims It, and Other Explanations',
+    desc: 'Stories of ghosts that push, scratch or grab: who makes each claim, what you can actually book, and the ordinary explanations researchers have found.',
+    seoTitle: 'Violent Hauntings in the UK: The Claims Checked | Ghost Planner',
+    seoDesc: 'The UK\'s best-known "violent" haunting claims, attributed to who makes them, with what you can book and the research on why haunted places feel scary.',
     related: ['real-history-ghost-stories','most-haunted-places-uk','credible-sightings'],
     body: `
-<p>The vast majority of paranormal phenomena are atmospheric — cold spots, sounds, feelings of unease. But a small category of cases involves physical phenomena: objects thrown by unseen hands, scratches appearing on skin, investigators being pushed, bruised, or worse. These are the cases that are hardest to dismiss — because the evidence is literally on the body.</p>
+<p>Stories of ghosts that push, scratch or grab are the ones that travel furthest, and the hardest to check. On this page we say who makes each claim, what you can actually book, and what the ordinary explanations are. We haven't repeated injury counts we couldn't trace to a record.</p>
 
-<h2>30 East Drive, Pontefract — The Black Monk</h2>
-<p>The Black Monk case is the most extensively documented poltergeist in European history. From 1966 to the present day, the following physical phenomena have been consistently reported by independent visitors with no prior connection to each other:</p>
-<ul>
-  <li>Marbles dropping from the ceiling in rooms with no accessible upper floor</li>
-  <li>Investigators being grabbed, pushed, and thrown from chairs</li>
-  <li>Choking — a feeling of hands closing around the throat — reported by dozens of separate visitors</li>
-  <li>Hair being pulled hard enough to leave scalp marks</li>
-  <li>A green foam-like liquid appearing on surfaces</li>
-  <li>The apparition of a tall dark robed figure seen by multiple family members independently</li>
-</ul>
-<p>Karl Beattie of Most Haunted described the house as "mad — as though the very fabric of the building is alive with something sinister." Owner Bil Bungay actively advises visitors not to come. The waiting list to stay is two years. Scare rating: 5/5.</p>
+<h2>What we mean by "reported"</h2>
+<p>Everything below is a report: something a visitor, owner or event company says happened. None of it has been independently verified, and some of it comes from businesses that sell tickets to the places concerned. That doesn't make it untrue. It does mean you should treat it as a story until someone shows you more.</p>
 
-<h2>Greyfriars Kirkyard — The Mackenzie Poltergeist</h2>
-<p>Over 500 people have reported being physically attacked in or near the Black Mausoleum since 1999. The attacks follow a pattern: sudden intense cold, nausea, and then physical contact — scratches, bruises, burns on skin, and in several cases unconsciousness. At least one visitor required hospital treatment. The phenomena have been investigated formally, including by scientists from Edinburgh University, and no natural explanation has been accepted by all investigators.</p>
+<h2>Greyfriars Kirkyard, Edinburgh</h2>
+<p><strong>The claim:</strong> City of the Dead Tours, which runs tours into a locked section of the kirkyard, attributes "hundreds of 'attacks'" on its tours to the Mackenzie Poltergeist (<a href="https://www.visitscotland.com/info/tours/city-of-the-dead-haunted-graveyard-tour-84d3cebc" rel="noopener">VisitScotland listing</a>). You'll often see a figure of 500 quoted elsewhere. We couldn't trace it to an independent record, so we've left it out.</p>
+<p><strong>What you can do:</strong> book the operator's tour, or visit the kirkyard by day.</p>
 
-<p>Jan-Andrew Henderson, who researched the case extensively, found that the scratches tend to appear on covered skin — not areas exposed to the environment, which makes environmental contamination an unlikely explanation. The physical evidence is one of the strongest aspects of the Mackenzie case.</p>
+<h2>30 East Drive, Pontefract</h2>
+<p><strong>The claim:</strong> the house is known for a poltergeist story dating back decades, and ghost hunt companies describe it in dramatic terms.</p>
+<p><strong>What you can do:</strong> book an organised overnight event, such as those listed by Haunted Happenings (<a href="https://www.hauntedhappenings.co.uk/yorkshire/ghost-hunts-page-6.php" rel="noopener">Haunted Happenings</a>). It's a house on a residential street, so don't go without a booking.</p>
 
-<h2>The Ancient Ram Inn — Demonic Activity</h2>
-<p>Owner John Humphries reported that within his first night at the Ram Inn in 1968, he was grabbed by the arm and pulled from his bed by an unseen force. Subsequent decades have produced consistent reports of investigators being scratched, pushed, and experiencing sudden extreme nausea. The Bishop's Room is the most intense area — a room over which even experienced investigators have refused to spend the night.</p>
+<h2>The Ancient Ram Inn, Wotton-under-Edge</h2>
+<p><strong>The claim:</strong> the family who own the building tell stories of encounters going back to when John Humphries bought it in 1968 to run as a guesthouse (<a href="https://stroudtimes.com/open-day-at-ancient-ram-inn/" rel="noopener">Stroud Times</a>).</p>
+<p><strong>What you can do:</strong> owner-run ghost hunts and open days. Adult hunts are over-18s only (<a href="https://ancientraminn.co.uk" rel="noopener">The Ancient Ram Inn</a>).</p>
 
-<p>The building's history — built on a pagan burial ground at a ley line crossroads, with child skeletons found under the floorboards — provides historical grounding. Whether this history is causally connected to the physical phenomena is unknown.</p>
+<h2>Newsham Park, Liverpool</h2>
+<p><strong>The claim:</strong> event companies describe frightening experiences during overnight hunts.</p>
+<p><strong>What you can do:</strong> book an organised event (<a href="https://www.hauntedhappenings.co.uk/newsham-park-hospital/" rel="noopener">Haunted Happenings</a>). The building was a seamen's orphanage and later a hospital before it closed in 1988 (<a href="https://www.victoriansociety.org.uk/endangered-buildings/royal-liverpool-seamens-orphanage-newsham-park-tuebrook-liverpool/" rel="noopener">Victorian Society</a>). The people who lived and were treated there were real, so tell their story with care.</p>
 
-<h2>Newsham Park Hospital, Liverpool</h2>
-<p>Multiple investigators from different companies operating independently have reported being physically pushed in the ward areas of Newsham Park. One documented account involves an investigator being pushed hard from behind with no possible physical cause — corroborated by other investigators present who saw the investigator stumble without visible cause.</p>
+<h2>Chillingham Castle, Northumberland</h2>
+<p><strong>The claim:</strong> the castle presents itself as one of England's most haunted, and runs its own ghost tours and hunts.</p>
+<p><strong>What you can do:</strong> ghost tours for over-16s, family tours in school holidays, and ghost hunts for over-18s. The castle is closed to day visitors until 26 March 2027 (<a href="https://www.historichouses.org/house/chillingham-castle/" rel="noopener">Historic Houses</a>).</p>
 
-<p>The combination of the building's history — Victorian orphanage, psychiatric hospital — with the specific nature of the physical reports (being pushed rather than scratched) creates a distinctive profile that investigator accounts consistently match.</p>
-
-<h2>Chillingham Castle — The Torture Chamber</h2>
-<p>The physical phenomena at Chillingham are concentrated in the torture chamber, where John Sage executed hundreds of Scottish prisoners in the 14th century. Reports include sudden temperature drops severe enough to cause physical discomfort, investigators experiencing unexplained nausea, and on several documented occasions, equipment being removed from investigators' hands. One investigator reported a camera being snatched from his grip in a room confirmed empty.</p>
-
-<h2>What Do Physical Phenomena Tell Us?</h2>
-<p>Physical phenomena are significant in paranormal investigation for one reason: they produce verifiable evidence. A scratch that appears during an investigation can be photographed before and after. A push witnessed by multiple investigators simultaneously is harder to attribute to suggestion or psychology. This doesn't prove a paranormal cause — it simply places the phenomenon in a different evidential category from atmospheric experiences.</p>
+<h2>The other explanations</h2>
+<p>In two studies at Hampton Court Palace and the Edinburgh vaults, volunteers reported more unusual experiences in areas with a haunted reputation. The researchers concluded that alleged hauntings may be, at least in part, people responding to normal factors in their surroundings (<a href="https://uhra.herts.ac.uk/id/eprint/22901/" rel="noopener">Wiseman et al., British Journal of Psychology, 2003</a>). Darkness, cold, tiredness, a story you heard ten minutes earlier and a group all waiting for something to happen will make anyone jumpy. A scratch you notice at 2am could have come from a doorframe at 10pm.</p>
+<p>If you want your own report to count for something, write down the time, what you were doing, who was with you and what the light was like, before you talk to anyone else about it.</p>
 
 <div class="art-verdict">
-  <div class="art-verdict-label">Investigation caution</div>
-  <p>These locations are not appropriate for first-time investigators, anyone with anxiety disorders, or anyone who isn't genuinely prepared for an intense experience. The Black Monk House in particular has produced accounts of lasting psychological impact on some visitors. Always investigate with an experienced team and have a clear plan for supporting anyone who becomes distressed.</p>
+  <div class="art-verdict-label">Before you book</div>
+  <p>These are adult, late-night experiences. Go with people you trust, agree that anyone can stop at any time, and check the operator's age rules and refund terms. If someone in your group becomes genuinely distressed, the evening is over.</p>
 </div>
     `
   },
@@ -1621,51 +1615,54 @@ const ARTICLES = [
     slug: 'scariest-locations-ranked',
     cat: 'topical',
     icon: '😱',
-    readTime: '9 min',
-    title: 'The UK\'s Scariest Ghost Hunting Locations — Ranked by Investigators',
-    desc: 'Using our scare rating system and investigator consensus across hundreds of accounts — the locations that consistently produce the most intense experiences.',
-    seoTitle: 'Scariest Ghost Hunting Locations UK — Ranked | Ghost Planner',
-    seoDesc: 'The scariest ghost hunting locations in the UK ranked by investigator reports — 30 East Drive, Ancient Ram Inn, Newsham Park, Chillingham Castle, Greyfriars Kirkyard.',
+    readTime: '6 min',
+    title: 'The UK\'s Scariest Ghost Hunting Locations — An Honest Intensity Guide',
+    desc: 'From daytime vault tours to adults-only all-nighters: how intense each experience is designed to be, with each operator\'s own age rules and dates.',
+    seoTitle: 'Scariest Ghost Hunting Locations UK: Intensity Guide | Ghost Planner',
+    seoDesc: 'The UK\'s scariest ghost hunting experiences, sorted from family-friendly to all night, with operator age rules and booking details checked.',
     related: ['most-violent-hauntings','ghost-hunting-events','most-haunted-places-uk'],
     body: `
-<p>Scare ratings are inherently subjective — what terrifies one investigator leaves another unmoved. But across hundreds of documented investigator accounts, patterns emerge. Certain locations consistently produce the most intense experiences, the most physical phenomena, and the reports that make even experienced investigators reluctant to return alone. This is our ranking, based on investigator consensus rather than folklore.</p>
+<p>"Scariest" depends on who's asking. A ten-year-old on a daytime vault tour and a group spending the night in an empty hospital are having very different evenings. So instead of a league table based on "investigator consensus", which we can't show you, here's our own editorial guide to how intense each experience is designed to be, from family-friendly to all night. The access details come from each operator's own pages, checked on 22 December 2026.</p>
 
-<h2>The Ranking Criteria</h2>
-<p>We've weighted: frequency and intensity of physical phenomena, consistency of phenomena across unconnected investigator accounts, incidents that affected even experienced sceptics, and the number of investigators who report not wanting to return. Atmospheric experience and historical intensity count, but physical phenomena rank higher.</p>
+<h2>How we sorted them</h2>
+<p>This is editorial judgement, not a survey. We looked at three things you can check for yourself: whether it's daytime or overnight, the operator's own minimum age, and whether you're on a guided tour or left to investigate. Atmosphere is our opinion, and we've said so where it comes in.</p>
 
-<h2>1. 30 East Drive, Pontefract — </h2>
-<p>Uncontested. The Black Monk is the most physically aggressive paranormal entity in British investigation history. Reports span 60 years and thousands of independent investigators. Investigators who have visited dozens of other five-skull venues consistently rate this differently — as something categorically more intense. The owner warns you not to come. Take the warning seriously. Private hire only, from £350, two-year waiting list.</p>
+<h2>Daytime and family-friendly</h2>
 
-<h2>2. The Ancient Ram Inn, Wotton-under-Edge — </h2>
-<p>Built on a pagan burial ground, child skeletons beneath the floorboards, a succubus in the Bishop's Room, and documented physical attacks on investigators over 50+ years. Multiple experienced investigators rank the Bishop's Room as the most disturbing space they have encountered. Ghost hunts from £45pp.</p>
+<h3>The Edinburgh vaults (Mercat Tours)</h3>
+<p>Mercat Tours runs daytime ghost tours of the Blair Street Underground Vaults for ages 5 and over. It also runs adults-only evening tours, and it doesn't take children under 5 on any tour (<a href="https://mercattours.com/ghost-tours" rel="noopener">Mercat Tours: ghost tours</a>, <a href="https://mercattours.com/faqs" rel="noopener">FAQs</a>). Pick the time of day to match how scared you want to be.</p>
 
-<h2>3. Newsham Park Hospital, Liverpool — </h2>
-<p>The Black Shadow entity, children's voices in empty wards, and physical pushing reported by investigators from multiple independent companies. The combination of orphanage and psychiatric hospital history creates a layered atmosphere that investigators consistently find overwhelming. Ghost hunts from £45pp.</p>
+<h3>Woodchester Mansion, Gloucestershire</h3>
+<p>An unfinished Victorian Gothic house, open on public open days. It's closed for the winter and reopens for open days from Friday 26 March 2027 (<a href="https://www.woodchestermansion.org.uk/" rel="noopener">Woodchester Mansion</a>). In our view the bare, half-built rooms are eerie enough in daylight.</p>
 
-<h2>4. Greyfriars Kirkyard, Edinburgh — </h2>
-<p>Over 500 documented physical attacks in or near the Black Mausoleum since 1999. The most documented aggressive haunting in the world. The specificity of the attacks — scratches on covered skin, people losing consciousness — elevates this beyond atmospheric experience. City of the Dead tours from £15pp.</p>
+<h2>Evening tours</h2>
 
-<h2>5. Chillingham Castle, Northumberland — </h2>
-<p>The torture chamber consistently produces the strongest investigator responses of any castle location in Britain. The Blue Boy discovery — bones behind the wall — provides unusual physical corroboration. Karl Beattie of Most Haunted: "the most frightening location we ever visited." Ghost weekends from £85pp.</p>
+<h3>Chillingham Castle, Northumberland</h3>
+<p>The castle is closed to day visitors until Friday 26 March 2027, but ghost tours and ghost hunts run all year. Its regular ghost tours are for ages 16 and over, family ghost tours run in school holidays for all ages, and ghost hunts, typically 10pm to 2am, are for over-18s (<a href="https://www.historichouses.org/house/chillingham-castle/" rel="noopener">Historic Houses: Chillingham Castle</a>).</p>
 
-<h2>6. Shepton Mallet Prison — </h2>
-<p>The execution chamber produces phenomena that investigators consistently describe as overwhelming rather than merely unsettling. The WWII military prison section adds a layer to the Victorian history that most prison venues lack. From £45pp.</p>
+<h3>Shepton Mallet Prison, Somerset</h3>
+<p>A former prison that opened in 1625 and closed in 2013, now open daily for self-guided and guided visits, with separate evening ghost tours. There's no on-site parking; the prison points visitors to nearby pay-and-display car parks (<a href="https://www.sheptonmalletprison.com/" rel="noopener">Shepton Mallet Prison</a>). Check the ghost tour dates and age guidance when you book.</p>
 
-<h2>7. Woodchester Mansion, Gloucestershire — </h2>
-<p>An unfinished building — construction tools still in place — creates an atmosphere unlike any completed haunted venue. The cellar and main staircase produce consistent reports. The building's incompleteness seems to concentrate rather than diffuse paranormal activity. From £35pp.</p>
+<h3>Greyfriars Kirkyard, Edinburgh (City of the Dead Tours)</h3>
+<p>City of the Dead Tours says its graveyard tour has sole access to the Covenanters' Prison, a locked section of Greyfriars, and attributes "hundreds of 'attacks'" on its tours to the Mackenzie Poltergeist. That's the operator's own description, and we haven't found an independent record of those reports. Tours start on the Royal Mile by St Giles' Cathedral (<a href="https://www.visitscotland.com/info/tours/city-of-the-dead-haunted-graveyard-tour-84d3cebc" rel="noopener">VisitScotland listing</a>). Check the minimum age before you book.</p>
 
-<h2>8. Leap Castle, County Offaly, Ireland — </h2>
-<p>The Elemental — described consistently as the size of a sheep with a decomposing human face — puts Leap in a category of its own among Irish haunted sites. The oubliette containing three cartloads of human remains provides historical grounding. Limited access, private investigation only.</p>
+<h2>All night, adults only</h2>
 
-<h2>9. The Edinburgh Vaults — </h2>
-<p>Mr Boots, the scratches appearing on covered skin, the small boy apparition in a separate chamber — the Vaults produce consistent physical phenomena across thousands of independent tour accounts. More accessible than most high-intensity venues. Tours from £15pp.</p>
+<h3>The Ancient Ram Inn, Wotton-under-Edge</h3>
+<p>Owner-run ghost hunts, afternoon hunts and open days. Adult hunts are over-18s only, with separate junior hunts for younger visitors (<a href="https://ancientraminn.co.uk" rel="noopener">The Ancient Ram Inn</a>).</p>
 
-<h2>10. Muncaster Castle Tapestry Room — </h2>
-<p>Tom Fool's malevolent reputation — based on a real historical figure who caused multiple deaths — distinguishes the Tapestry Room from other castle hauntings. The room can be booked for overnight stays. From £13pp day visits, overnight packages available.</p>
+<h3>Newsham Park, Liverpool</h3>
+<p>A former seamen's orphanage, later a hospital, which closed in 1988 and has become increasingly derelict, according to the Victorian Society (<a href="https://www.victoriansociety.org.uk/endangered-buildings/royal-liverpool-seamens-orphanage-newsham-park-tuebrook-liverpool/" rel="noopener">Victorian Society</a>). The only public way in is a booked event. Haunted Happenings lists overnight ghost hunts there, typically finishing around 3am (<a href="https://www.hauntedhappenings.co.uk/newsham-park-hospital/" rel="noopener">Haunted Happenings</a>). Remember that the people who lived and were treated here were real. The building's history isn't a horror prop.</p>
+
+<h3>30 East Drive, Pontefract</h3>
+<p>An ordinary semi-detached house famous for a poltergeist story. Visits are by booked overnight events from ghost hunt companies, for example Haunted Happenings, which lists late-night hunts with an optional sleepover (<a href="https://www.hauntedhappenings.co.uk/yorkshire/ghost-hunts-page-6.php" rel="noopener">Haunted Happenings: Yorkshire dates</a>). It's in a residential street, so don't turn up without a booking.</p>
+
+<h2>Why the same place feels terrifying to one person and dull to another</h2>
+<p>Researchers from the Universities of Hertfordshire and Edinburgh walked volunteers around Hampton Court Palace and the Edinburgh vaults. People reported more unusual experiences in the areas with a haunted reputation, and the researchers concluded that the reports could be, at least in part, people responding to normal factors in their surroundings (<a href="https://www.research.ed.ac.uk/en/publications/an-investigation-into-alleged-hauntings/" rel="noopener">Wiseman et al., British Journal of Psychology, 2003</a>). Knowing the story makes the place scarier. That's part of the fun, and worth remembering when you compare notes.</p>
 
 <div class="art-verdict">
-  <div class="art-verdict-label">Intensity guide</div>
-  <p>30 East Drive and the Ancient Ram Inn are not appropriate as introductory locations. The Edinburgh Vaults and Shepton Mallet Prison offer intense experiences in a more managed format suitable for investigators with some experience. Greyfriars Kirkyard's managed tours are accessible to anyone — the activity in and near the Black Mausoleum does not require prior investigation experience to encounter.</p>
+  <div class="art-verdict-label">Our take</div>
+  <p>For a first night out, start with a guided evening tour, such as the Edinburgh vaults or Chillingham. Save the adults-only all-nighters for when you know you enjoy it. Whichever you pick, check the operator's own age rules and dates before you book.</p>
 </div>
     `
   }  ,{
