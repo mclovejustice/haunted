@@ -650,58 +650,62 @@ const ARTICLES = [
     slug: 'ghost-hunting-legal',
     cat: 'beginner',
     icon: '⚖️',
-    readTime: '7 min',
-    title: 'Is Ghost Hunting Legal in the UK? What You Need to Know',
-    desc: 'Before you investigate, know the law. Trespassing, private property, photography rights, and how to stay legal while ghost hunting across England, Scotland and Wales.',
-    seoTitle: 'Is Ghost Hunting Legal in the UK? Complete Legal Guide | Ghost Planner',
-    seoDesc: 'Is ghost hunting legal in the UK? Everything paranormal investigators need to know about trespassing, private property, photography rights and staying legal on investigations.',
+    readTime: '6 min',
+    title: 'Is Ghost Hunting Legal in the UK? Access and Permission, Nation by Nation',
+    desc: 'Where you can go, whose permission you need and what to ask before the night, with links to the official access rules for each part of the UK.',
+    seoTitle: 'Is Ghost Hunting Legal in the UK? Access and Permission | Ghost Planner',
+    seoDesc: 'How access works in England and Wales, Scotland and Northern Ireland, and the questions to ask a site before a ghost hunt.',
     related: ['ghost-hunting-beginners','ghost-hunting-events','free-haunted-places'],
     body: `
-<p>Ghost hunting is legal in the UK. Investigating paranormal phenomena is not a crime. However, <em>where</em> you do it and <em>how</em> you do it can put you on the wrong side of the law very quickly. This guide covers everything investigators need to know to stay legal.</p>
+<p>Nobody needs a licence to sit in a dark room listening for footsteps. The awkward part is the room: whose it is, whether you were invited, and what the invitation actually covers. This page is a practical starting point, not legal advice. The rules on access are different in England and Wales, in Scotland and in Northern Ireland, so we deal with each in turn. If your plans depend on a point of law, check it with the site and, where it matters, a qualified solicitor in that part of the UK.</p>
 
-<h2>The Core Legal Principle: Access and Permission</h2>
-<p>The fundamental rule is simple: you may investigate any location where you have lawful access. This means either the location is open to the public during the time you're there, or you have explicit written permission from the owner or occupier to be present.</p>
+<h2>A ghost story is not an invitation</h2>
+<p>A building's reputation gives nobody a right to go inside it. Neither does it looking empty, derelict or forgotten: someone still owns it, and someone is responsible for its loose floors and falling masonry. A daytime admission ticket is not permission to run an investigation either. Venues that welcome ghost hunters usually sell those nights as separate events or private hire, with their own terms.</p>
 
-<p>A building having a ghost story does not give you any right to enter it. A building being derelict or apparently abandoned does not mean it's unowned or that you're permitted to enter. A "No Trespassing" sign is not required — you need permission to enter private property, not a sign to tell you that you don't have it.</p>
+<h2>England and Wales</h2>
+<p>You can use public roads, pavements and public rights of way such as footpaths and bridleways, according to <a href="https://www.gov.uk/right-of-way-open-access-land/use-your-rights-of-way" rel="noopener">GOV.UK</a>. On mapped open access land (mountain, moor, heath, down and registered common land) you also have a right to walk, run, watch wildlife and climb without sticking to paths. GOV.UK points out that some areas inside those maps stay private as 'excepted land', and that you have no right to go there even if they appear on the map (<a href="https://www.gov.uk/right-of-way-open-access-land/use-your-right-to-roam" rel="noopener">use your right to roam</a>). Natural England publishes the access maps for England and Natural Resources Wales the maps for Wales (<a href="https://naturalengland.blog.gov.uk/2025/11/13/celebrating-25-years-of-the-countryside-and-rights-of-way-act-2000-and-20-years-of-public-access-rights/" rel="noopener">Natural England</a>).</p>
+<p>None of this covers buildings, ruins with a gate on them, or the grounds of a house. For those you need the owner's or occupier's permission, or the site has to be open to visitors at the time you're there.</p>
 
-<h2>Trespassing in England and Wales</h2>
-<p>Trespass is a <strong>civil matter</strong> in England and Wales — not a criminal offence in most circumstances. This means that simply being on private land without permission is not automatically something you can be arrested for. However:</p>
+<h2>Scotland</h2>
+<p>Scotland works differently from England and Wales. Under the access rights set out in the Land Reform (Scotland) Act 2003 you can go on to most land, as long as you behave responsibly and follow the Scottish Outdoor Access Code. The Code lists common-sense exceptions, including houses and gardens, other buildings and their yards or compounds, school grounds and places which charge for entry (<a href="https://www.outdooraccess-scotland.scot/node/4284761" rel="noopener">Outdoor Access Scotland</a>). So a walk past a castle ruin on open hillside is one thing. Going inside it, or into a paid attraction's grounds after closing, is not covered.</p>
+
+<h2>Northern Ireland</h2>
+<p>Northern Ireland has no general right to roam. nidirect's Countryside Code says that most land is private property and that access depends on the goodwill and tolerance of the owner (<a href="https://www.nidirect.gov.uk/articles/countryside-code" rel="noopener">nidirect</a>). For questions about a public right of way, nidirect says to contact the relevant council (<a href="https://www.nidirect.gov.uk/articles/public-rights-way" rel="noopener">public rights of way</a>), and walkers have free access to the public forests managed by the Forest Service (<a href="https://www.nidirect.gov.uk/articles/stay-safe-and-be-responsible-public-forests" rel="noopener">public forests</a>). For anything else, including every building, ask the owner first.</p>
+
+<h2>Questions to ask the site manager</h2>
+<p>Whichever nation you're in, these questions settle most of what matters before the night. Ask them of the person who can actually say yes, which is the owner, the venue manager or the event organiser, not someone who once worked there.</p>
 <ul>
-  <li>The landowner can demand you leave immediately, and refusing to leave when asked is an offence</li>
-  <li>Aggravated trespass (disrupting lawful activities on the land) is a <strong>criminal offence</strong></li>
-  <li>Breaking into a building (even derelict) constitutes burglary or criminal damage and is a serious criminal offence</li>
-  <li>Causing damage while on someone else's property is criminal, not civil</li>
+  <li>Is this ordinary admission, a hosted ghost event or exclusive hire, and what does each one include?</li>
+  <li>Which rooms or areas can we use, and which are closed for safety or privacy?</li>
+  <li>What time can we arrive, what time must we leave, and how do we get out once the doors are locked?</li>
+  <li>Can we photograph, record sound and film? Can we post it online, or use it for anything commercial?</li>
+  <li>Is there a minimum age, a maximum group size or anyone we need to name in advance?</li>
+  <li>Who is our contact on the night, and how do we reach them?</li>
+  <li>Can you confirm all of this in writing, with the date?</li>
 </ul>
+<p>Keep the written reply with you on the night. If someone asks why you're there, it does the explaining.</p>
 
-<h2>Trespassing in Scotland</h2>
-<p>Scotland has a different system — the Land Reform (Scotland) Act 2003 gives the public much broader access rights to land than exists in England and Wales. However, this access right <strong>does not extend to buildings</strong>. The same principles apply: you need permission to enter any building that isn't open to the public.</p>
+<h2>Recording and filming</h2>
+<p>We don't give legal assurances about photography or recording. In practice the venue's own rules decide what you can do inside, and many heritage sites treat commercial filming separately from visitors' snaps. If you plan to publish recordings that include other guests or staff, ask them too.</p>
 
-<h2>Getting Permission Properly</h2>
-<p>For any location not open to the public, get permission in writing before you arrive. The letter or email should specify the date, the times, the number of investigators, the purpose of the visit, and any equipment you plan to bring. Keep a copy with you during the investigation.</p>
-<p>Many landowners will say yes if asked politely and professionally. Frame the request around interest in the history of the building and a commitment to leaving no trace and causing no damage. Avoid leading with "we want to hunt ghosts" — lead with genuine historical interest.</p>
+<h2>Booked ghost events</h2>
+<p>A hosted event means the organiser deals with the venue, but it's still worth checking. Look for the event on the venue's own website or ask the venue to confirm it, and read the booking terms for age limits, cancellation and what happens if you need to leave early.</p>
 
-<h2>Photography and Video on Private Land</h2>
-<p>If you have permission to be on private land, you can generally photograph and film what you see. The landowner may impose conditions on this — always ask. Filming people who are on private property without their consent may raise privacy issues.</p>
-<p>In public places, you generally have the right to photograph anything visible from a public space. However, some specific locations — military bases, certain government buildings — have additional restrictions.</p>
-
-<h2>Organised Ghost Events and Legal Protection</h2>
-<p>When you attend an organised ghost hunting event at a commercial venue, the event operator has obtained permission and any necessary licences on your behalf. This is one of the significant practical advantages of organised events — the legal side is handled for you. Always verify that the event operator is legitimate and has actual permission from the venue before booking.</p>
-
-<h2>Common Legal Pitfalls</h2>
+<h2>What to check, situation by situation</h2>
 <table class="art-table">
-  <tr><th>Situation</th><th>Legal status</th></tr>
-  <tr><td>Visiting a public castle during opening hours</td><td>Completely legal</td></tr>
-  <tr><td>Attending an organised ghost event</td><td>Completely legal</td></tr>
-  <tr><td>Walking across open land in Scotland</td><td>Generally legal under Land Reform Act</td></tr>
-  <tr><td>Entering a derelict building without permission</td><td>Civil trespass at minimum, criminal if forced entry</td></tr>
-  <tr><td>Refusing to leave when asked by landowner</td><td>Criminal offence</td></tr>
-  <tr><td>Damaging property during investigation</td><td>Criminal offence</td></tr>
-  <tr><td>Investigating a church during the day</td><td>Generally legal — many are open to visitors</td></tr>
+  <tr><th>Situation</th><th>What to check first</th></tr>
+  <tr><td>Visiting a castle, abbey or museum in opening hours</td><td>Last entry, which areas are open, and the photography rules</td></tr>
+  <tr><td>A booked ghost night</td><td>That the venue confirms the event, the booking terms, and which rooms are included</td></tr>
+  <tr><td>Walking open land in England or Wales</td><td>Whether it's mapped access land or a public right of way, and any local restrictions</td></tr>
+  <tr><td>Walking open land in Scotland</td><td>The Scottish Outdoor Access Code, especially near houses, buildings and paid attractions</td></tr>
+  <tr><td>Walking in Northern Ireland</td><td>Whether it's a public right of way or public forest; otherwise ask the landowner</td></tr>
+  <tr><td>A derelict or closed building</td><td>Don't go in without the owner's written permission for that date</td></tr>
+  <tr><td>A church or churchyard</td><td>Opening times are set locally; ask the church before any evening visit</td></tr>
 </table>
 
 <div class="art-verdict">
   <div class="art-verdict-label">The bottom line</div>
-  <p>Ghost hunting itself is completely legal. Trespassing is not. Always have permission, in writing, before entering any location that isn't explicitly open to the public. When in doubt, book an organised event at a verified haunted venue — the legal side is entirely handled for you.</p>
+  <p>Get permission in writing, from the person who can actually give it, for the specific date and the specific rooms. If you're relying on a point of law rather than a yes from the owner, check it with a solicitor in that part of the UK first. Official sources on this page last checked 22 December 2026.</p>
 </div>
     `
   },
@@ -1250,60 +1254,58 @@ const ARTICLES = [
     slug: 'solo-ghost-hunting',
     cat: 'niche',
     icon: '🕵️',
-    readTime: '9 min',
+    readTime: '5 min',
     title: 'Solo Ghost Hunting in the UK — Is It Safe and Where Can You Go Alone?',
-    desc: 'Thousands of investigators prefer going alone — better evidence capture, no group contamination, pure experience. The complete guide to solo paranormal investigation in the UK.',
-    seoTitle: 'Solo Ghost Hunting UK — Safety Guide & Best Locations | Ghost Planner',
-    seoDesc: 'Solo ghost hunting in the UK — is it safe, where can you go alone, and how to investigate effectively without a team. Complete guide for solo paranormal investigators.',
+    desc: 'Going alone is fine, if someone is expecting you. Staffed opening hours, hosted events that take single bookings, what a hotel room does and does not cover, and what to sort out before you set off.',
+    seoTitle: 'Solo Ghost Hunting in the UK: Where You Can Go Alone | Ghost Planner',
+    seoDesc: 'Visiting haunted places alone in the UK: staffed opening hours, events that take single bookings, hotel rules and a safety checklist.',
     related: ['ghost-hunting-beginners','free-haunted-places','ghost-hunting-legal'],
     body: `
-<p>Solo ghost hunting is a significant and growing practice within paranormal investigation. Many experienced investigators prefer it — there's no group contamination of EVP recordings, no other people generating explanations for anomalous sounds, and the psychological experience is fundamentally different when you're alone. But solo investigation carries risks that group investigations don't. Here's how to do it safely and effectively.</p>
+<p>Plenty of people would rather explore a haunted place on their own: fewer voices on the recording, nobody narrating every creak. Going alone is fine. Going alone somewhere you haven't been let in, after dark, with nobody knowing where you are, is how a ghost story turns into a rescue. This guide sticks to places and times where someone is expecting you.</p>
 
-<h2>Why Investigators Go Solo</h2>
-<p>The most compelling reason is evidence quality. In a group investigation, EVP recordings capture every whisper, shuffle and cough. One investigator's EMF meter may be affected by another's phone. Movement in a building may be another investigator rather than an anomaly. Solo investigation eliminates all of this contamination.</p>
-
-<p>The experiential reason is equally valid: the psychological impact of being completely alone in a documented haunted location at 3am is unlike anything a group investigation produces. Your senses are heightened differently. Sounds that would be ignored in a group become significant when you're alone.</p>
-
-<h2>Safety First — Non-Negotiables for Solo Investigation</h2>
-<p>Solo investigation carries risks that are entirely mundane but genuinely serious:</p>
-
+<h2>The short version</h2>
 <ul>
-  <li><strong>Always tell someone where you're going</strong> and agree a check-in time. If they don't hear from you by that time, they should contact you, then contact the police if no response.</li>
-  <li><strong>Never investigate derelict buildings alone.</strong> Structural collapse, falling through floors, and becoming trapped are real risks in abandoned sites, and without a companion to raise the alarm, a minor injury can become a serious one.</li>
-  <li><strong>Carry a fully charged phone</strong> with emergency contacts saved prominently. Consider a backup battery pack.</li>
-  <li><strong>Know your exit route</strong> before you start investigating. Walk the location in daylight before any night investigation.</li>
-  <li><strong>Medical considerations:</strong> If you have a heart condition, panic disorder, or severe anxiety, solo investigation in intense environments isn't advisable. The physiological response to genuine fear can be significant.</li>
+  <li><strong>Go when the place is staffed and open</strong>, or on a hosted event that accepts single bookings.</li>
+  <li><strong>A hotel room is a room</strong>, not a licence to roam the building at night.</li>
+  <li><strong>Never enter a derelict, closed or private site</strong> without the owner's written permission, alone or in a group.</li>
+  <li><strong>Tell someone</strong> where you're going and when you'll check in.</li>
 </ul>
 
-<h2>Where You Can Legally Investigate Alone</h2>
+<h2>Where going alone works</h2>
 
-<h3>Public outdoor sites</h3>
-<p>Greyfriars Kirkyard, Culloden Battlefield, Pendle Hill, Epping Forest, Highgate Cemetery — all are publicly accessible and appropriate for solo visits during designated opening hours. The kirkyard is accessible during daylight. The battlefield grounds are open access.</p>
+<h3>During public opening hours</h3>
+<p>Castles, abbeys, museums and churches that open to visitors are the easiest solo trip there is. Staff are around, the exits are signed and there's a posted closing time. Check the venue's own website for last entry and which areas are open that day, because they change with the seasons. Our <a href="/locations/">directory</a> and <a href="/haunted-places-map/">map</a> show what kind of entry each place needs.</p>
 
-<h3>Paid admission sites</h3>
-<p>Any site you've paid to enter is appropriate for solo investigation — Whitby Abbey, Wookey Hole, Newstead Abbey, Dover Castle, National Trust properties. The limitation is that most have fixed closing times.</p>
+<h3>Hosted ghost nights that take single bookings</h3>
+<p>If an event sells tickets per person, ask the organiser before you book whether lone guests are welcome, whether there's a minimum age, when the breaks are, whether you can leave early, and what time it finishes. Then work out how you'll get home at that hour: the last train, the taxi number, or whether the car park stays open.</p>
 
-<h3>Hotel bookings</h3>
-<p>Booking a room at a haunted hotel — the Langham, the Golden Fleece, Ettington Park, Borthwick Castle — gives you legitimate access to the location overnight, alone. This is the most effective form of solo investigation: legitimately in the building, unsupervised, for an entire night.</p>
+<h3>Hotels and inns with a story</h3>
+<p>Booking a room gets you the room and the guest areas. Corridors after hours, cellars and staff areas are not yours to explore, and other guests are trying to sleep. If you'd like to leave a recorder running or walk the public rooms late, ask the hotel first and take the answer you're given.</p>
 
-<h2>Equipment for Solo Investigation</h2>
-<p>Solo investigators benefit from equipment that covers more ground autonomously:</p>
+<h3>Outdoors</h3>
+<p>Churchyards, parks and battlefields can make good solo visits in daylight. Many have gates that lock or posted closing times, and the rules on walking over land differ between England and Wales, Scotland and Northern Ireland. Our <a href="/articles/ghost-hunting-legal/">guide to access and permission</a> links to the official rules for each.</p>
+
+<h2>What we don't recommend, alone or otherwise</h2>
+<p>Derelict buildings, sites that are closed for the night, private houses with a famous story, and anywhere you would have to climb a fence or squeeze past a barrier. Loose floors and locked gates don't care how experienced you are, and on your own there is nobody to raise the alarm.</p>
+
+<h2>Before you set off</h2>
 <ul>
-  <li><strong>Multiple digital voice recorders</strong> — place them in different rooms while you're elsewhere</li>
-  <li><strong>Motion-triggered cameras</strong> — record areas you're not physically in</li>
-  <li><strong>Cat balls placed in other rooms</strong> — visual indicators of activity while you're working elsewhere</li>
-  <li><strong>Head torch</strong> — mandatory for solo work, both hands must be free</li>
-  <li><strong>Personal alarm</strong> — for medical emergencies or distress</li>
+  <li><strong>Agree a check-in time</strong> with someone who knows exactly where you'll be, and what they should do if you miss it.</li>
+  <li><strong>Charge your phone</strong> and take a battery pack. Signal can be poor inside thick walls.</li>
+  <li><strong>Know the way out</strong>. Ask staff where the exits are, and walk outdoor routes in daylight first.</li>
+  <li><strong>Check the journey home</strong> before you go, not at midnight.</li>
+  <li><strong>Dress for the cold</strong>. Old buildings and churchyards are chilly long after the weather has turned.</li>
 </ul>
 
-<h2>The Psychological Reality of Solo Investigation</h2>
-<p>Being alone in a genuinely haunted location at night is a different experience to anything you can simulate. Most investigators who have done it report that the first hour involves managing heightened threat-detection — every sound is significant, every shadow is processed rapidly. After that adjustment period, the experience often becomes more focused and more productive than group investigation.</p>
+<h2>Kit for one</h2>
+<p>Alone, you have two hands and no one to hold the torch, so keep it simple: a head torch, a voice recorder, and a notebook to write down the time of anything you hear, so you can check it against the recording later. Ask before leaving any equipment unattended in another room. Some venues will say no, and that's their call.</p>
 
-<p>Know yourself. If you have a tendency toward panic or severe anxiety, build up to solo investigation gradually — first attending group events, then visiting locations solo in daylight, then solo at night. Don't put yourself in a situation where fear overwhelms your ability to investigate calmly.</p>
+<h2>Building up to it</h2>
+<p>If you've never done this before, start with a hosted event among other people, then a daytime visit on your own, then an evening event on your own. If you're anxious, there's no prize for doing it alone. Going with company is still ghost hunting.</p>
 
 <div class="art-verdict">
   <div class="art-verdict-label">Ghost Planner recommendation</div>
-  <p>For a first solo overnight investigation, book a room at the Golden Fleece in York or Ettington Park Hotel. You're legally in the building, there's staff if you need them, and the locations have genuinely documented activity. This is safer and more productive than attempting to access a venue alone after hours.</p>
+  <p>For a first solo outing, visit a staffed site during its opening hours, or book a hosted event that has told you in writing that it accepts single bookings. Either way, someone knows you're there and someone has the keys.</p>
 </div>
     `
   },
