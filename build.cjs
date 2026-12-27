@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ARTICLES } = require('./articles.js');
+const STORIES = require('./stories.js'); // full stories by place id
 const app = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const data = app.slice(app.indexOf('const LOCATIONS = ['), app.indexOf('// Saved lists may still hold'));
 const { LOCATIONS, placePath, entryCost, REPEATS:REPEATS_FOR_LINKS } = new Function(data + '; return { LOCATIONS, placePath, entryCost, REPEATS };')();
@@ -94,6 +95,24 @@ ${body}
 }
 
 // ── places ──
+// A place with a full story has "story":true in LOCATIONS and an entry in stories.js. The two must match.
+for(const id in STORIES){
+  const l = LOCATIONS.find(x => x.id === +id), s = STORIES[id];
+  if(!l) throw new Error(`stories.js has a story for place ${id}, which does not exist or is a hidden repeat`);
+  if(!l.story) throw new Error(`${l.name} (${id}) has a story in stories.js but no "story":true in LOCATIONS`);
+  if(![s.history, s.ghosts, s.sources].every(x => Array.isArray(x) && x.length)) throw new Error(`The story for ${l.name} (${id}) needs history, ghosts and sources`);
+  if(!s.sources.every(x => x.length === 2 && x[0] && /^https?:\/\//.test(x[1]))) throw new Error(`A source for ${l.name} (${id}) is not ["Name", "link"]`);
+}
+for(const l of LOCATIONS) if(l.story && !STORIES[l.id]) throw new Error(`${l.name} (${l.id}) has "story":true but nothing in stories.js`);
+const paras = list => list.map(t => `<p>${e(t)}</p>`).join('\n');
+const sourceLine = s => `<p class="fine sources">Sources: ${[...s.sources, ...(s.wiki ? [['Wikipedia', `https://en.wikipedia.org/wiki/${encodeURIComponent(s.wiki.replace(/ /g, '_'))}`]] : [])].map(([n, u]) => `<a href="${e(u)}" rel="noopener">${e(n)}</a>`).join('; ')}.</p>
+<p class="fine">Spotted a mistake? <a href="/contact/">Tell us</a>.</p>`;
+const story = s => `<h2>The history</h2>
+${paras(s.history)}
+<h2>The ghost stories</h2>
+${paras(s.ghosts)}
+${s.truth ? `<h2>What we know for sure</h2>\n<p>${e(s.truth)}</p>` : ''}`;
+
 const paths = new Map();
 for(const l of LOCATIONS){
   const p = placePath(l);
@@ -174,11 +193,11 @@ ${crumbs(trail)}
 <div class="pics${l.img ? '' : ' one'}">${l.img ? `<img src="${e(encodeURI(l.img))}" referrerpolicy="no-referrer" alt="${e(l.name)}" onerror="this.parentNode.classList.add('one');this.remove()">` : ''}<img src="${poster(l)}" alt="${e(l.name)}, drawn as a poster"></div>
 <div class="place">
 <div>
-<h2>The story</h2>
+<h2>The story${l.story ? ' in short' : ''}</h2>
 <p>${e(l.desc)}</p>
-${l.summary ? `<h2>What people report</h2>\n<p>${e(l.summary)}</p>` : ''}
+${l.story ? story(STORIES[l.id]) : l.summary ? `<h2>What people report</h2>\n<p>${e(l.summary)}</p>` : ''}
 ${l.tags.length ? `<ul class="seen">${l.tags.map(t => `<li>${e(t)}</li>`).join('')}</ul>` : ''}
-${l.source ? `<p class="fine">Sources: ${e(l.source)}</p>` : ''}
+${l.story ? sourceLine(STORIES[l.id]) : l.source ? `<p class="fine">Sources: ${e(l.source)}</p>` : ''}
 ${l.testimonies.length ? `<h2>In their words</h2>\n<p class="fine">Accounts collected by Ghost Planner from published sources, not visitor reviews.</p>\n${l.testimonies.map(t => `<blockquote>${e(t.text)}<footer>${e(t.author)}${t.source ? `, ${e(t.source)}` : ''}</footer></blockquote>`).join('\n')}` : ''}
 ${gone || home ? '' : `<h2>What to bring</h2>
 <p>For a place like this: ${KIT[l.type].map(k => `<a href="/equipment/${KIT_URL[k]}/">${KIT_NAME[k]}</a>`).join(', ')}.</p>`}
