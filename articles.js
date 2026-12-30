@@ -207,7 +207,7 @@ const ARTICLES = [
     seoDesc: 'Find haunted places near you across the UK. Use Ghost Planner\'s location search to discover nearby castles, pubs, prisons and woodland with paranormal activity.',
     related: ['free-haunted-places','ghost-hunting-beginners','most-haunted-places-uk'],
     body: `
-<p>One of the most common questions we receive is simply: what's haunted near me? The answer, wherever you are in Britain, is probably more than you think. Our directory of 509 locations is just the beginning — the UK has thousands of documented haunted sites, and even small market towns typically have at least one building or stretch of road with a well-established ghost story.</p>
+<p>One of the most common questions we receive is simply: what's haunted near me? The answer, wherever you are in Britain, is probably more than you think. Our directory of 510 locations is just the beginning — the UK has thousands of documented haunted sites, and even small market towns typically have at least one building or stretch of road with a well-established ghost story.</p>
 
 <h2>Using Ghost Planner's Location Search</h2>
 <p>The easiest way to find haunted places near you is to use our built-in Near Me tool on the <a href="/">directory page</a>. Enter your town or postcode, set a search radius, and it'll show you every location in our database within range, sorted by distance. You can filter by type (castle, pub, woodland), scare level, and price.</p>
