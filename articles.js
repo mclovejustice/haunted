@@ -1029,11 +1029,11 @@ const ARTICLES = [
 <p>Martindale was so disturbed by the experience that he moved away from York entirely for a period. He never sought money or publicity from the account. He gave his testimony to the York Archaeological Trust, who found it internally consistent with what they knew. This is perhaps the most credible single paranormal account in British history.</p>
 
 <h2>Combermere Abbey, Cheshire — The 1891 Photograph</h2>
-<p>On 5 December 1891, Sybell Corbet took a four-hour exposure photograph of the library at Combermere Abbey. When the plate was developed, it showed a translucent figure sitting in an identifiable chair — the distinctive chair of Viscount Combermere.</p>
+<p>On 5 December 1891, Sybell Corbet took a photograph of the library at Combermere Abbey, leaving the shutter open for an hour. When the plate was developed the next August, it showed a faint man sitting in the tall chair on the left. It was said to be Lord Combermere's favourite chair.</p>
 
-<p>The significant detail: at the time of the exposure, Viscount Combermere's funeral was taking place four miles away, and the house was locked with all servants attending the funeral service. The photograph was examined by the Society for Psychical Research, who noted that the image shows Combermere's distinctive appearance — the head and right hand are most clearly visible, consistent with how he would have sat in his habitual chair.</p>
+<p>That same afternoon, the second Viscount Combermere was being buried at a church four miles away, and most of the household had gone to the funeral. His children thought that the figure looked like him. Other people who had known him saw no likeness.</p>
 
-<p>Sceptical explanations include the possibility that a servant remained at the house and sat in the chair during the exposure. This can't be ruled out. But the specific person, the specific chair, and the specific timing make this one of the most debated spirit photographs in history.</p>
+<p>Sir William Barrett of the Society for Psychical Research tested the picture. He had someone sit briefly in a chair during a long exposure, and the result looked much the same. The library door had not been locked, so a servant could have come in. Nobody ever said that they had, and people have argued about it ever since.</p>
 
 <h2>The Langham Hotel, London — The BBC Broadcasters</h2>
 <p>During the 1970s, the BBC used the Langham Hotel as accommodation for visiting broadcasters and staff. Multiple broadcasters staying in Room 333 independently reported the same apparition: a Victorian gentleman in period dress with a luminous, floating quality, who turned to face them before disappearing.</p>
