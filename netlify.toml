@@ -30,6 +30,13 @@
   status = 404
   force = true
 
+# Falstaffs Experience was the same place as Tudor World, so its old page goes there
+[[redirects]]
+  from = "/locations/falstaffs-experience-stratford-upon-avon/*"
+  to = "/locations/tudor-world-museum-stratford-upon-avon/"
+  status = 301
+  force = true
+
 # The sign-in library and card fonts never change at the same address
 [[headers]]
   for = "/vendor/*"
