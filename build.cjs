@@ -264,7 +264,7 @@ for(const a of ARTICLES){
     lastmod.set(url, a.updated);
     page({title:a.seoTitle, description:a.seoDesc, url, type:'article', active:'Articles', image:ogImage(hero), imageAlt:`${hero.name}, drawn as a vintage travel poster`, schema:[
       {'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.seoDesc,mainEntityOfPage:SITE + url,image:[SITE + poster(hero)],dateModified:a.updated,author:{'@type':'Organization',name:'Ghost Planner',url:SITE + '/'},publisher:{'@type':'Organization',name:'Ghost Planner',url:SITE + '/'}},
-      {'@context':'https://schema.org','@type':'ItemList',numberOfItems:a.cases.length,itemListElement:a.cases.map((c, i) => ({'@type':'ListItem',position:i + 1,name:FH.place(c.id).name,url:SITE + placePath(FH.place(c.id))}))},
+      ...(a.cases.length ? [{'@context':'https://schema.org','@type':'ItemList',numberOfItems:a.cases.length,itemListElement:a.cases.map((c, i) => ({'@type':'ListItem',position:i + 1,name:FH.place(c.id).name,url:SITE + placePath(FH.place(c.id))}))}] : []),
       crumbList([['Home','/'],['Articles','/articles/'],[a.title, url]])]},
   `<main class="article-page active ft">
 <header class="ft-hero"><img src="${poster(hero)}" width="600" height="400" alt="${e(hero.name)}, drawn as a vintage travel poster" fetchpriority="high"><div class="ft-title"><p class="crumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a></p><p class="ft-kicker">${e(a.kicker)}</p><h1>${e(a.title)}</h1><p class="ft-stand">${e(a.desc)}</p><p class="ft-by">Updated ${day}. ${mins} minute read</p></div></header>
