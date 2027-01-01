@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ARTICLES } = require('./articles.js');
+const FEATURE = require('./feature.cjs');
 const STORIES = require('./stories.js'); // full stories by place id
 const app = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const data = app.slice(app.indexOf('const LOCATIONS = ['), app.indexOf('// Saved lists may still hold'));
@@ -20,7 +21,7 @@ if(SB_URL && !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(SB_URL)) throw new E
 const ACCOUNTS = !!(SB_URL && SB_KEY);
 fs.writeFileSync(path.join(__dirname, 'gp-config.js'), `// Written by build.cjs from Netlify's environment. Public values only.\nwindow.GP_CONFIG=${JSON.stringify({site:'uk', root:'/', url:ACCOUNTS ? SB_URL : null, key:ACCOUNTS ? SB_KEY : null})};\n`);
 const ACCOUNT_HEAD = '<script src="/gp-config.js"></script>\n<script src="/gp-store.js"></script>\n<link rel="stylesheet" href="/gp-account.css">\n';
-const urls = ['/'];
+const urls = ['/'], lastmod = new Map();
 const N = LOCATIONS.length;
 
 const e = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -173,6 +174,12 @@ function linkPlaces(a){
   }
   return html;
 }
+// features: reported long reads from features/, drawn with each place's own poster
+FEATURE.load(ARTICLES);
+const FH = {e, contact:'/contact/', link:placePath, visit:l => dots(l.priceNote || l.price || 'Check opening times before you go') + '.',
+  place:id => { const l = LOCATIONS.find(x => x.id === id); if(!l) throw new Error(`A feature names place ${id}, which does not exist`); return l; },
+  story:id => STORIES[id], picture:(l, {small}) => `<img src="${poster(l)}" width="600" height="400" loading="lazy" alt="${small ? '' : e(`${l.name}, drawn as a vintage travel poster`)}">`};
+for(const a of ARTICLES.filter(a => a.feature)) a.body = FEATURE.render(a, FH);
 const bodies = new Map(ARTICLES.map(a => [a.slug, linkPlaces(a)]));
 
 wipe('locations');
@@ -252,6 +259,20 @@ const bySlug = new Map(ARTICLES.map(a => [a.slug, a]));
 wipe('articles');
 for(const a of ARTICLES){
   const url = `/articles/${a.slug}/`, related = a.related.map(s => bySlug.get(s)).filter(Boolean);
+  if(a.feature){
+    const hero = FH.place(a.hero), mins = Math.max(3, Math.round(FEATURE.words(bodies.get(a.slug)) / 230)), day = new Date(a.updated + 'T12:00:00Z').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+    lastmod.set(url, a.updated);
+    page({title:a.seoTitle, description:a.seoDesc, url, type:'article', active:'Articles', image:ogImage(hero), imageAlt:`${hero.name}, drawn as a vintage travel poster`, schema:[
+      {'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.seoDesc,mainEntityOfPage:SITE + url,image:[SITE + poster(hero)],dateModified:a.updated,author:{'@type':'Organization',name:'Ghost Planner',url:SITE + '/'},publisher:{'@type':'Organization',name:'Ghost Planner',url:SITE + '/'}},
+      {'@context':'https://schema.org','@type':'ItemList',numberOfItems:a.cases.length,itemListElement:a.cases.map((c, i) => ({'@type':'ListItem',position:i + 1,name:FH.place(c.id).name,url:SITE + placePath(FH.place(c.id))}))},
+      crumbList([['Home','/'],['Articles','/articles/'],[a.title, url]])]},
+  `<main class="article-page active ft">
+<header class="ft-hero"><img src="${poster(hero)}" width="600" height="400" alt="${e(hero.name)}, drawn as a vintage travel poster" fetchpriority="high"><div class="ft-title"><p class="crumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a></p><p class="ft-kicker">${e(a.kicker)}</p><h1>${e(a.title)}</h1><p class="ft-stand">${e(a.desc)}</p><p class="ft-by">Updated ${day}. ${mins} minute read</p></div></header>
+<div class="art-body">${bodies.get(a.slug)}</div>
+${related.length ? `<div class="art-related"><h2 class="art-related-title">Read next</h2><div class="art-related-links">${related.map(r => `<a class="art-related-link" href="/articles/${r.slug}/">${e(r.title)}</a>`).join('')}</div></div>` : ''}
+</main>`);
+    continue;
+  }
   page({title:a.seoTitle, description:a.seoDesc, url, type:'article', active:'Articles', schema:[{'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.seoDesc,mainEntityOfPage:SITE + url,image:SITE + '/og-image.png',author:{'@type':'Organization',name:'Ghost Planner',url:SITE + '/'},publisher:{'@type':'Organization',name:'Ghost Planner',url:SITE + '/'}}, crumbList([['Home','/'],['Articles','/articles/'],[a.title, url]])]},
   `<main class="article-page active">
 <p class="crumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a></p>
@@ -372,7 +393,7 @@ simple({title:'Artwork credits | Ghost Planner', description:'Photographers behi
 `<div class="sheet">${CREDITS}<p>Each poster is shared under the same licence as the photograph it came from. The typeface is <a href="/fonts/LICENSE.txt">Cabin</a>, under the SIL Open Font License.</p></div>`);
 simple({title:'Page not found | Ghost Planner', description:'This page has vanished.', url:'/404.html', noindex:true}, 'This page has vanished', 'It was here a minute ago.', '<a class="btn" href="/">Home page</a> <a class="btn btn-navy" href="/locations/">All haunted places</a>');
 
-fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc>${lastmod.has(u) ? `<lastmod>${lastmod.get(u)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${N} places, ${REGIONS.length} regions, ${Object.keys(TYPES).length} types, ${cities.length} cities, ${ARTICLES.length} articles, ${guides.length} equipment guides. ${urls.length} addresses in the sitemap.`);
 
 // ── checks: stop the update rather than publish something broken ──
