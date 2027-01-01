@@ -32,3 +32,7 @@ UK: any new place number must be in the database table `gp_venues` (site 'uk') b
 
 ## Log
 - 1 Jan 2027: format built; London, beginners' guide (UK) and Savannah (US) written and live. 80 left.
+- 1 Jan 2027, second run: UK most-haunted-places-uk, haunted-hotels, most-haunted-castles, most-haunted-scotland; US most-haunted-usa (took in haunted-locations-america), haunted-hotels-america (took in haunted-hotels-us), haunted-castles-usa. Not live yet. No new place numbers. 71 left (24 UK, 47 US). Next: New Orleans, pubs, near me (both), Gettysburg, Salem.
+  - Heroes used so far: UK 103, 125, 102, 573, 9, 130. US 505, 5, 532, 324.
+  - New facts went into the place stories first: UK 1, 4, 10, 82, 102, 154; US 2, 3, 4, 20, 103, 109, 219, 403, 562.
+  - US photos come straight from Wikimedia, which the cloud workspace can't reach, so they can't be seen there. This run checked with the Commons API that each file exists with the licence we credit. Look at the three US pages once before they go live.
